@@ -141,4 +141,9 @@ alimento o integratore + "faz mal / engorda / serve?". Mai: esercizi, stagionali
 - **Spagnolo:** quando sarà pubblicato; se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `jejum-intermitente`
 - **Ricerche:** jejum intermitente; jejum intermitente funciona; jejum intermitente 16 8; jejum intermitente faz mal; o que comer no jejum intermitente
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (25/11/2026, hl=pt-BR&gl=br):
+  - **jejum intermitente**: Quantos dias de jejum intermitente para perder 5 kg?; Qual a forma correta de fazer jejum intermitente?; Quantas horas é considerado jejum intermitente?; O que acontece com o corpo com 16 horas de jejum?
+  - **jejum intermitente funciona**: Quantas horas de jejum intermitente são necessárias para perder peso?; Quantos kg se perde em 1 semana de jejum intermitente?; Quanto tempo o jejum intermitente começa a fazer efeito?; É bom fazer jejum de 16 horas todos os dias?
+  - **jejum intermitente 16 8**: Quantos quilos se perde no jejum intermitente de 16 horas?; Como fazer jejum intermitente 16 por 8?; Pode fazer jejum de 16h todos os dias?; Quantas horas de jejum intermitente para perder 10 kg?
+  - **jejum intermitente faz mal**: O que os médicos dizem sobre jejum intermitente?; Quantas horas é ideal fazer o jejum intermitente?; Quantas horas de jejum intermitente para perder 10 kg?; Quantos quilos se perde fazendo jejum intermitente de 24 horas?
+  - **o que comer no jejum intermitente**: O que comer depois de 16 horas de jejum?; Qual alimento não quebra o jejum intermitente?; Quantos quilos se perde com jejum de 16 horas?; Como perder 5 kg fazendo jejum intermitente?
