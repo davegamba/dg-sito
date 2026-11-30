@@ -120,7 +120,8 @@ temi medici come Ozempic.
 - **Note:** i grammi di fibra delle tabelle da USDA (o BEDCA per la Spagna), verificati.
 
 ## 9. cortisolo-alto
-- **Stato:** da fare
+- **Stato:** fatto 2026-11-30
+- **URL:** https://www.davegamba.com/es/cortisol-alto-sintomas
 - **Italiano:** `content/blog/cortisolo-alto.mdx`
 - **Slug spagnolo proposto:** `cortisol-alto-sintomas`
 - **Ricerche:** cortisol alto; cortisol alto síntomas; cómo bajar el cortisol; cortisol y grasa abdominal; cortisol alto causas

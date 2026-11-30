@@ -25,6 +25,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "vitamina-d", es: "vitamina-d-sintomas-deficit" },
   { it: "digiuno-intermittente", es: "ayuno-intermitente" },
   { it: "fibre-solubili-insolubili", es: "fibra-soluble-insoluble" },
+  { it: "cortisolo-alto", es: "cortisol-alto-sintomas" },
 ];
 
 /** true per /es e /es/<qualsiasi>: le pagine in spagnolo. Non usare
