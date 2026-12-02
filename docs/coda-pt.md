@@ -58,7 +58,7 @@ alimento o integratore + "faz mal / engorda / serve?". Mai: esercizi, stagionali
   - **creatina efeitos colaterais**: Quem deve evitar tomar creatina?; Quais são os primeiros sintomas da creatina?; O que a creatina faz no coração?; Qual o efeito que a creatina faz no corpo?
 
 ## 4. manteiga ghee
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-02 · https://www.davegamba.com/pt/manteiga-ghee-beneficios-faz-mal
 - **Italiano:** `content/blog/burro-chiarificato-proprieta.mdx`
 - **Spagnolo:** `content/es/ghee-mantequilla-clarificada.mdx`
 - **Slug portoghese proposto:** `manteiga-ghee-beneficios-faz-mal`
