@@ -133,7 +133,8 @@ temi medici come Ozempic.
   - **cortisol alto causas**: ¿Qué puede producir el cortisol alto?; ¿Cómo se corrige el cortisol alto?; ¿Qué tomar para bajar el cortisol?; ¿A qué hora sube más el cortisol?
 
 ## 10. dieta-detox
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-03
+- **URL:** https://www.davegamba.com/es/dieta-detox
 - **Italiano:** `content/blog/dieta-detox.mdx`
 - **Slug spagnolo proposto:** `dieta-detox`
 - **Ricerche:** dieta detox; dieta detox funciona; cómo desintoxicar el cuerpo; jugos detox; desinflamar el cuerpo
