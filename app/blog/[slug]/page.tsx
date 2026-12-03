@@ -12,7 +12,7 @@ import { ArticleCta } from "@/components/ArticleCta";
 import { ClubCta } from "@/components/ClubCta";
 import { QuizCta } from "@/components/QuizCta";
 import { QuizCtaMid } from "@/components/QuizCtaMid";
-import { QuizCtaTop } from "@/components/QuizCtaTop";
+import { SchedaStartCta } from "@/components/SchedaStartCta";
 import { ClubCtaMid } from "@/components/ClubCtaMid";
 import { CalcCtaMid } from "@/components/CalcCtaMid";
 import { VideoYoutube } from "@/components/VideoYoutube";
@@ -319,7 +319,7 @@ export default async function PostPage({
                    Senza Succo il banner finirebbe incollato al titolo, cioe'
                    proprio in quello slot: in quel caso scende sotto l'indice,
                    che fa da blocco di valore al suo posto (vedi sotto). */}
-              {succo && <QuizCtaTop />}
+              {succo && <SchedaStartCta />}
 
               {/* 3. INDICE — dopo il succo, prima del corpo */}
               {/* Niente card bianca: l'indice e' navigazione, non contenuto.
@@ -350,7 +350,7 @@ export default async function PostPage({
                   (come-dormire-meglio, creatina-a-cosa-serve,
                   esercizi-addominali, esercizi-pettorali, pancake-proteici):
                   il banner va dopo l'indice, non prima. */}
-              {!succo && <QuizCtaTop />}
+              {!succo && <SchedaStartCta />}
 
               {/* 4. CORPO ARTICOLO */}
               <div className="mdx-content">
