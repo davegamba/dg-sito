@@ -1,35 +1,173 @@
-# Coda articoli alimenti (1 a settimana)
+# Coda articoli alimenti (1 a settimana, martedì)
 
-Decisa il 06/12/2026. Ogni articolo nuovo va aggiunto alla tabella dell'hub `/blog/alimenti-fanno-male-o-ingrassare` (e al conteggio "N Alimenti" nel titolo dell'hub) e deve avere la riga "→ Tutti gli alimenti:" verso l'hub.
+Decisa il 06/12/2026, automazione approvata da Dave lo stesso giorno. Ordine dall'alto in basso.
 
-## Come è fatta la classifica
+**Chi fa cosa:**
+- **Mac di Dave** (routine locale `domande-google-giornaliere`, punto 7d, ogni mattina): per le prime voci senza domande raccoglie le domande Google (`hl=it&gl=it`) e genera la copertina con `bash strumenti/copertina_alimento.sh <slug> "<prompt copertina>"`. Max 2 voci per giro.
+- **Cloud** (routine "Blog IT: alimento del martedì", skill `.claude/skills/articolo-alimento/`): ogni martedì 9:00 scrive e pubblica la prima voce `da fare` che ha domande e copertina, aggiorna la pagina hub e questa coda nello stesso commit, manda la mail.
 
-- **Domanda:** varianti di dubbio che Google completa da solo (fa male, fa ingrassare, controindicazioni, tutti i giorni, la sera, a dieta). Più varianti = più gente che cerca. È un indicatore, non il volume esatto: Google Trends e Ahrefs erano bloccati il 06/12.
-- **Segnale da Search Console:** skyr è l'unico alimento nuovo per cui Google già ci mostra (con la pagina dello yogurt greco).
-- **Coerenza:** alimenti di chi fa dieta e si allena, utili anche per la sezione Pasti del Club.
-- **Stagione:** a gennaio si cerca "a dieta", quindi pane, pasta e patate vanno prima.
+Stati: `da fare` · `fatto AAAA-MM-GG` · `saltato AAAA-MM-GG: motivo`. Copertina: `da fare` · `pronta` (file in `public/images/blog/<slug>-davegamba.jpeg`).
 
-## Ordine
+Come è nata la classifica: varianti di dubbio nell'autocompletamento Google (fa male, fa ingrassare, controindicazioni, tutti i giorni, la sera, a dieta) + Search Console (skyr già visibile con la pagina dello yogurt) + stagione (a gennaio si cerca "a dieta"). Volumi esatti non verificati: Trends e Ahrefs erano bloccati il 06/12.
 
-| # | Alimento | Varianti di dubbio | Ricerche tipo da coprire | Stato |
-|---|---|---|---|---|
-| 1 | Pasta | 65 | la pasta fa ingrassare, pasta la sera, pasta a dieta quanti grammi | da scrivere |
-| 2 | Pane | 60 | il pane fa ingrassare, pane a dieta quale scegliere, pane bianco o integrale | da scrivere |
-| 3 | Skyr | 17 (+ GSC) | skyr cos'è, skyr o yogurt greco, skyr fa andare in bagno, controindicazioni | da scrivere |
-| 4 | Patate | 51 | le patate fanno ingrassare, patate a dieta quante, patate dolci | da scrivere |
-| 5 | Frutta | 50 | la frutta fa ingrassare, frutta la sera, quale frutta a dieta | da scrivere |
-| 6 | Riso | 49 | riso basmati fa ingrassare, riso bianco, riso a dieta quanti grammi | da scrivere |
-| 7 | Banana | 46 | la banana fa ingrassare, banana a dieta si o no, controindicazioni | da scrivere |
-| 8 | Avena | 32 | l'avena fa ingrassare, avena a colazione, controindicazioni | da scrivere |
-| 9 | Cioccolato fondente | 37 | fa ingrassare, quanto a dieta, 70/85/90% | da scrivere |
-| 10 | Olio extravergine | 49 | quanto olio a dieta, olio crudo fa ingrassare, tutti i giorni | da scrivere |
-| 11 | Pizza | 47 | pizza a dieta una volta a settimana, quale pizza, fa ingrassare | da scrivere |
-| 12 | Legumi | 36 | i legumi fanno ingrassare, a cena, quante volte a settimana | da scrivere |
-| 13 | Mandorle e frutta secca | 41 | quante mandorle al giorno, fanno ingrassare, controindicazioni | da scrivere |
-| 14 | Avocado | 43 | avocado a dieta, fa ingrassare, controindicazioni | da scrivere |
-| 15 | Miele | 38 | il miele fa ingrassare, miele a dieta, miele o zucchero | da scrivere |
-| 16 | Mozzarella | 40 | la mozzarella fa ingrassare, a cena, bufala | da scrivere |
+Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelato, salmone, castagne (autunno), gallette di riso, fette biscottate, bresaola.
 
-Riserve: semi di chia (46), gelato (41), salmone (38), castagne (36, stagionale autunno), gallette di riso (30), fette biscottate (35), bresaola (29).
+---
 
-Prima di programmare: se possibile verificare i volumi veri con Google Trends (bloccato il 06/12 per troppe ricerche) o con Keyword Planner di Google Ads.
+## 1. Pasta
+- **Stato:** da fare
+- **Slug:** `pasta-fa-ingrassare`
+- **Ricerche:** la pasta fa ingrassare; pasta la sera fa ingrassare; pasta a dieta quanti grammi; pasta tutti i giorni fa male
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** pronta
+- **Prompt copertina:** A woman in her 30s at a rustic kitchen table twirling a modest portion of spaghetti with tomato sauce and basil, a kitchen scale with dry pasta beside the plate. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 2. Pane
+- **Stato:** da fare
+- **Slug:** `pane-fa-ingrassare`
+- **Ricerche:** il pane fa ingrassare; pane a dieta quale scegliere; pane bianco o integrale; pane la sera fa ingrassare
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** pronta
+- **Prompt copertina:** Still life on a wooden board: a sliced loaf of wholemeal bread next to a white sourdough loaf, a few slices, a linen cloth, crumbs. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 3. Skyr
+- **Stato:** da fare
+- **Slug:** `skyr-cos-e`
+- **Ricerche:** skyr cos'è; skyr o yogurt greco; skyr fa ingrassare; skyr controindicazioni
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Overhead shot of two plain white bowls side by side, one with thick Icelandic skyr and one with Greek yogurt, a spoon, blueberries, on a light stone counter. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 4. Patate
+- **Stato:** da fare
+- **Slug:** `patate-fanno-ingrassare`
+- **Ricerche:** le patate fanno ingrassare; patate a dieta quante; patate dolci o patate; patate la sera
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Rustic still life: boiled potatoes with skin and roasted sweet potato wedges on a ceramic plate, rosemary, olive oil in a small dish. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 5. Frutta
+- **Stato:** da fare
+- **Slug:** `frutta-fa-ingrassare`
+- **Ricerche:** la frutta fa ingrassare; frutta la sera fa ingrassare; quale frutta a dieta; frutta dopo i pasti
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A man in his 50s with grey beard in a bright kitchen picking an apple from a bowl of mixed seasonal fruit (oranges, apples, kiwi, grapes). Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 6. Riso
+- **Stato:** da fare
+- **Slug:** `riso-fa-ingrassare`
+- **Ricerche:** il riso fa ingrassare; riso basmati fa ingrassare; riso a dieta quanti grammi; riso bianco o integrale
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Three small bowls of cooked rice (white, basmati, brown) on a wooden table with chopsticks and a measuring cup of raw rice. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 7. Banana
+- **Stato:** da fare
+- **Slug:** `banana-fa-ingrassare`
+- **Ricerche:** la banana fa ingrassare; banana a dieta si o no; banana prima dell'allenamento; banana controindicazioni
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A young woman in gym clothes peeling a banana in a sunny kitchen, sports bottle on the counter. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 8. Avena
+- **Stato:** da fare
+- **Slug:** `avena-fa-ingrassare`
+- **Ricerche:** l'avena fa ingrassare; fiocchi d'avena a colazione; avena controindicazioni; quanta avena al giorno
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Overhead shot of a bowl of oatmeal porridge with sliced strawberries and a sprinkle of seeds, a jar of rolled oats beside it, morning light. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 9. Cioccolato fondente
+- **Stato:** da fare
+- **Slug:** `cioccolato-fondente-fa-ingrassare`
+- **Ricerche:** il cioccolato fondente fa ingrassare; cioccolato fondente a dieta quanto; cioccolato fondente 85 benefici; cioccolato fondente la sera
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Close-up of broken squares of dark chocolate on a slate board with cocoa beans and a cup of espresso. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 10. Olio extravergine
+- **Stato:** da fare
+- **Slug:** `olio-extravergine-fa-ingrassare`
+- **Ricerche:** l'olio fa ingrassare; quanto olio a dieta; olio crudo o cotto fa ingrassare; olio extravergine tutti i giorni
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A hand pouring a measured tablespoon of golden extra virgin olive oil over a fresh salad, olive branch and glass cruet on the table. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 11. Pizza
+- **Stato:** da fare
+- **Slug:** `pizza-a-dieta`
+- **Ricerche:** pizza a dieta una volta a settimana; la pizza fa ingrassare; quale pizza a dieta; pizza la sera fa ingrassare
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A couple in their 40s sharing a Neapolitan margherita pizza at a trattoria table, wood oven glow in the background. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 12. Legumi
+- **Stato:** da fare
+- **Slug:** `legumi-fanno-ingrassare`
+- **Ricerche:** i legumi fanno ingrassare; legumi a cena; legumi quante volte a settimana; legumi gonfiore
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Still life of bowls with chickpeas, lentils and borlotti beans, cooked and dry, on a rustic wooden table with a spoon. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 13. Mandorle e frutta secca
+- **Stato:** da fare
+- **Slug:** `mandorle-frutta-secca-quante-al-giorno`
+- **Ricerche:** quante mandorle al giorno; la frutta secca fa ingrassare; mandorle controindicazioni; frutta secca a dieta
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A small handful of almonds, walnuts and pistachios in an open palm above a bowl of mixed nuts, kitchen background softly blurred. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 14. Avocado
+- **Stato:** da fare
+- **Slug:** `avocado-fa-ingrassare`
+- **Ricerche:** l'avocado fa ingrassare; avocado a dieta; avocado controindicazioni; mezzo avocado al giorno
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A halved avocado with the pit and a slice of wholegrain toast topped with avocado and a poached egg on a light plate. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 15. Miele
+- **Stato:** da fare
+- **Slug:** `miele-fa-ingrassare`
+- **Ricerche:** il miele fa ingrassare; miele o zucchero; miele a dieta; miele controindicazioni
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A wooden honey dipper dripping honey into a cup of tea next to a glass jar of honey and a few sugar cubes. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 16. Mozzarella
+- **Stato:** da fare
+- **Slug:** `mozzarella-fa-ingrassare`
+- **Ricerche:** la mozzarella fa ingrassare; mozzarella a cena; mozzarella di bufala calorie; mozzarella a dieta
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A fresh mozzarella ball torn open on a plate with cherry tomatoes and basil, caprese style, on a linen tablecloth. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
