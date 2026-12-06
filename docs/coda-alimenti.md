@@ -18,7 +18,11 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `pasta-fa-ingrassare`
 - **Ricerche:** la pasta fa ingrassare; pasta la sera fa ingrassare; pasta a dieta quanti grammi; pasta tutti i giorni fa male
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (06/12/2026, hl=it):
+  - **la pasta fa ingrassare**: Che succede se si mangia pasta tutti i giorni?; Quanta pasta si può mangiare al giorno per non ingrassare?; La pasta fa gonfiare la pancia?; Chi è a dieta può mangiare la pasta?
+  - **pasta la sera fa ingrassare**: Cosa succede se si mangia la pasta la sera?; È meglio mangiare la pasta a pranzo o a cena?; Qual è meglio mangiare la sera, pane o pasta?; Cosa mangiare insieme alla pasta per non ingrassare?
+  - **pasta a dieta quanti grammi**: È consigliabile mangiare 100 grammi di pasta al giorno?; 200 grammi di pasta sono troppi?; È possibile mangiare 500 grammi di pasta al giorno?; 120 grammi di pasta sono troppi?
+  - **pasta tutti i giorni fa male**: Quante volte posso mangiare la pasta a settimana?; Qual è più salutare, il pane o la pasta?; Cosa succede al corpo se elimino la pasta?; È possibile mangiare 500 grammi di pasta al giorno?
 - **Copertina:** pronta
 - **Prompt copertina:** A woman in her 30s at a rustic kitchen table twirling a modest portion of spaghetti with tomato sauce and basil, a kitchen scale with dry pasta beside the plate. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
@@ -28,7 +32,11 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `pane-fa-ingrassare`
 - **Ricerche:** il pane fa ingrassare; pane a dieta quale scegliere; pane bianco o integrale; pane la sera fa ingrassare
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (06/12/2026, hl=it):
+  - **il pane fa ingrassare**: Quanto pane al giorno per non ingrassare?; Qual è meglio per dimagrire, il pane o la pasta?; Cosa succede se mangio pane ogni giorno?; Cosa succede se elimino il pane dalla dieta?
+  - **pane a dieta quale scegliere**: Qual è il pane migliore per dimagrire?; Qual è il pane con meno calorie in assoluto?; Qual è il pane che non fa gonfiare la pancia?; Qual è il pane più salutare in assoluto?
+  - **pane bianco o integrale**: Qual è il pane più salutare?; Cosa si intende con pane bianco?; Cosa succede mangiare pane integrale tutti i giorni?; Il pane integrale è meno calorico del pane bianco?
+  - **pane la sera fa ingrassare**: Quanto pane mangiare la sera per non ingrassare?; Qual è meglio mangiare la sera, pane o pasta?; Cosa è meglio mangiare la sera per dimagrire?; Qual è il pane che fa dimagrire di più?
 - **Copertina:** pronta
 - **Prompt copertina:** Still life on a wooden board: a sliced loaf of wholemeal bread next to a white sourdough loaf, a few slices, a linen cloth, crumbs. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
