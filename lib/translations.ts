@@ -27,6 +27,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "fibre-solubili-insolubili", es: "fibra-soluble-insoluble" },
   { it: "cortisolo-alto", es: "cortisol-alto-sintomas" },
   { it: "dieta-detox", es: "dieta-detox" },
+  { it: "quali-integratori-prendere", es: "que-suplementos-tomar" },
 ];
 
 /** true per /es e /es/<qualsiasi>: le pagine in spagnolo. Non usare

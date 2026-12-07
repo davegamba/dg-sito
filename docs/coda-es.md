@@ -146,7 +146,8 @@ temi medici come Ozempic.
   - **desinflamar el cuerpo**: ¿Cómo puedo desinflamar mi cuerpo rápidamente?; ¿Qué es bueno tomar para desinflamar todo el cuerpo?; ¿Qué tomar para deshincharse rápido?; ¿Qué hacer cuando se inflama el cuerpo?
 
 ## 11. quali-integratori-prendere
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-07
+- **URL:** https://www.davegamba.com/es/que-suplementos-tomar
 - **Italiano:** `content/blog/quali-integratori-prendere.mdx`
 - **Slug spagnolo proposto:** `que-suplementos-tomar`
 - **Ricerche:** qué suplementos tomar; suplementos necesarios; magnesio para qué sirve; suplementos inútiles; multivitamínico sirve
