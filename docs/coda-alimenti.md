@@ -15,7 +15,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 1. Pasta
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-08 · https://www.davegamba.com/blog/pasta-fa-ingrassare
 - **Slug:** `pasta-fa-ingrassare`
 - **Ricerche:** la pasta fa ingrassare; pasta la sera fa ingrassare; pasta a dieta quanti grammi; pasta tutti i giorni fa male
 - **Domande Google** (06/12/2026, hl=it):
