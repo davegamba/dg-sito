@@ -226,9 +226,12 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
 /* ─── BOX SUCCO DELLA GUIDA ─────────────────────────────────────────── */
 
 .mdx-content .succo-box {
-  background: #00C8DB;
+  background: #3DD3E3;
   border-radius: 18px;
-  padding: 1.9rem 1.5rem 1.4rem 1.5rem;
+  border: 4px solid #F0C040;
+  /* Ombra interna: il bordo giallo sembra in rilievo e proietta ombra dentro il riquadro */
+  box-shadow: inset 0 4px 10px rgba(0,0,0,0.32), inset 0 0 22px rgba(0,0,0,0.2);
+  padding: 1.9rem 2rem 1.4rem 2rem;
   margin: 0 0 2.5rem;
   text-align: center;
 }
@@ -255,8 +258,9 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
 
 .mdx-content .succo-box ul li {
   color: #111 !important;
-  margin-bottom: 0.75rem;
-  line-height: 1.65;
+  margin-bottom: 0.7rem;
+  font-size: 0.95rem !important;
+  line-height: 1.4;
 }
 
 .mdx-content .succo-box ul li::before {
