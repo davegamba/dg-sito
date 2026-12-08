@@ -46,8 +46,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `skyr-cos-e`
 - **Ricerche:** skyr cos'è; skyr o yogurt greco; skyr fa ingrassare; skyr controindicazioni
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (07/12/2026, hl=it):
+  - **skyr cos'è**: Che differenza c'è tra lo yogurt e lo skyr?; Chi non deve mangiare lo skyr?; A cosa fa bene lo skyr?; Come si chiama lo skyr in Italia?
+  - **skyr o yogurt greco**: Perché fa bene lo skyr?; Chi non deve mangiare lo skyr?; Quale alimento contiene più proteine, lo skyr o lo yogurt greco?; Quando è meglio mangiare lo skyr?
+  - **skyr fa ingrassare**: Posso mangiare lo skyr tutti i giorni?; Lo skyr fa gonfiare la pancia?; Quali sono le controindicazioni dello skyr?; Quando è meglio mangiare lo skyr?
+  - **skyr controindicazioni**: Chi non deve mangiare lo skyr?; Posso mangiare lo skyr tutti i giorni?; Chi ha il colesterolo alto può mangiare lo skyr?; Qual è meglio, lo skyr o lo yogurt greco?
+- **Copertina:** pronta
 - **Prompt copertina:** Overhead shot of two plain white bowls side by side, one with thick Icelandic skyr and one with Greek yogurt, a spoon, blueberries, on a light stone counter. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
@@ -56,8 +60,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `patate-fanno-ingrassare`
 - **Ricerche:** le patate fanno ingrassare; patate a dieta quante; patate dolci o patate; patate la sera
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (07/12/2026, hl=it):
+  - **le patate fanno ingrassare**: Quando sei a dieta si possono mangiare le patate?; Cosa fa ingrassare di più, il pane o le patate?; Quante patate si possono mangiare in un giorno a dieta?; Come mangiare le patate per non ingrassare?
+  - **patate a dieta quante**: Qual è più calorico, il pane o le patate?; Quando sei a dieta puoi mangiare le patate?; Quante calorie hanno 4 patate lesse?; Quante patate sono 100 g di patate?
+  - **patate dolci o patate**: Cosa cambia tra patata e patata dolce?; Le patate dolci sono meglio delle patate normali?; Perché sono meglio le patate dolci?; La patata dolce è un carboidrato o una verdura?
+  - **patate la sera**: È consigliabile mangiare patate prima di dormire?; Quante patate mangiare la sera?; Cosa mangiare tardi la sera?; Quante patate lesse si possono mangiare a cena?
+- **Copertina:** pronta
 - **Prompt copertina:** Rustic still life: boiled potatoes with skin and roasted sweet potato wedges on a ceramic plate, rosemary, olive oil in a small dish. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---

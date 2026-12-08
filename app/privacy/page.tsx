@@ -216,7 +216,20 @@ const sections = [
     ),
   },
   {
-    title: "13. Modifiche alla presente informativa",
+    title: "13. Provenienza delle iscrizioni e degli acquisti (club.davegamba.com)",
+    content: (
+      <>
+        <p>Quando arrivi sul sito del Club da un link con parametri (ad esempio un annuncio Meta, un link nei messaggi diretti di Instagram o un link con UTM), il sito salva nel tuo browser, per 90 giorni, la sola fonte di provenienza: il codice della campagna e l&apos;indicazione &quot;clic da annuncio Meta&quot;. Non salva identificativi personali né il codice di clic di Meta.</p>
+        <p className="mt-3">Se ti iscrivi a un contenuto gratuito o al Club, la fonte viene registrata insieme alla tua email nel database del Club su Supabase. Viene poi associata agli eventuali pagamenti, nel database del Club e nei dati dell&apos;abbonamento su Stripe.</p>
+        <p className="mt-3"><strong className="text-[#F0F0F0]">Finalità:</strong> misurare quanto costa acquisire un iscritto o un cliente per ciascun canale di marketing (statistiche interne).</p>
+        <p className="mt-3"><strong className="text-[#F0F0F0]">Base giuridica:</strong> legittimo interesse del titolare a misurare l&apos;efficacia delle proprie campagne (art. 6.1.f GDPR).</p>
+        <p className="mt-3">I dati restano interni: non vengono ceduti né usati per profilarti.</p>
+        <p className="mt-3"><strong className="text-[#F0F0F0]">Conservazione:</strong> finché resta la tua iscrizione, oppure per la durata dei dati contabili collegati al pagamento.</p>
+      </>
+    ),
+  },
+  {
+    title: "14. Modifiche alla presente informativa",
     content: (
       <p>Ci riserviamo il diritto di aggiornare questa informativa in qualsiasi momento. Le modifiche sostanziali saranno comunicate via email agli iscritti. La data di ultimo aggiornamento è sempre indicata in cima al documento.</p>
     ),
@@ -240,7 +253,7 @@ export default function PrivacyPage() {
             Ai sensi dell&apos;art. 13 Reg. UE n. 679/2016
           </p>
           <h1 className="font-serif text-4xl md:text-5xl text-[#F0F0F0] mb-3">Privacy Policy</h1>
-          <p className="text-[#444444] text-sm mb-16">Ultimo aggiornamento: 20 novembre 2026</p>
+          <p className="text-[#444444] text-sm mb-16">Ultimo aggiornamento: 8 dicembre 2026</p>
 
           {/* Warning sanitaria */}
           <div className="mb-8 p-6 rounded-2xl border border-yellow-500/20 bg-yellow-500/5">
