@@ -19,12 +19,12 @@ const WHATSAPP =
 const FEATURES = [
   "Consulenza personale con Dave",
   "Analisi completa: blocchi, obiettivi, stile di vita",
+  "Piano Strategico su misura",
   "Piano d'Allenamento Breve-Intenso-Mirato stilato da Dave",
   "Piano Alimentare con biologa nutrizionista",
   "Video esecuzione per ogni esercizio",
   "Check settimanale con Dave",
-  "Supporto WhatsApp per tutta la durata",
-  "Card regalo con il suo nome, da stampare",
+  "Affiancamento fino all'obiettivo",
 ];
 
 const PACCHETTI = [
@@ -50,15 +50,15 @@ export default function RegalaCoachingPage() {
         .gc-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#0a0a0a 0%,rgba(10,10,10,0.8) 45%,rgba(10,10,10,0.2) 100%)}
         .gc-hero-in{position:relative;z-index:2;max-width:780px;padding:0 24px 56px;text-align:center}
         .gc-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#000;background:var(--gold);border-radius:100px;padding:6px 16px;margin-bottom:18px}
-        .gc-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-0.02em;margin:0 0 18px}
-        .gc-title em{font-style:italic;color:var(--accent)}
+        .gc-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(38px,5.4vw,68px);font-weight:700;line-height:1.05;letter-spacing:-0.01em;margin:0 0 18px}
+        .gc-title em{font-style:normal;color:var(--accent)}
         .gc-sub{font-size:clamp(15px,1.8vw,19px);color:rgba(255,255,255,0.85);line-height:1.6;margin:0 auto 28px;max-width:600px}
         .gc-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(to bottom,#F7E27A 0%,#F0C040 100%);color:#000;font-size:15px;font-weight:800;padding:18px 38px;border-radius:14px;text-decoration:none;letter-spacing:0.04em;text-transform:uppercase}
         .gc-btn:hover{filter:brightness(1.06)}
         .gc-section{max-width:1100px;margin:0 auto;padding:72px 24px}
         .gc-alt{background:#141414;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-        .gc-h2{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(30px,4vw,48px);line-height:1.1;text-align:center;margin:0 0 12px}
-        .gc-h2 em{font-style:italic;color:var(--accent)}
+        .gc-h2{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.1;text-align:center;margin:0 0 12px}
+        .gc-h2 em{font-style:normal;color:var(--accent)}
         .gc-lead{font-size:16px;color:var(--gray-4);text-align:center;max-width:600px;margin:0 auto;line-height:1.7}
         .gc-quote{max-width:640px;margin:0 auto;text-align:center;font-size:clamp(18px,2.2vw,22px);line-height:1.7;color:var(--gray-3)}
         .gc-quote strong{color:#fff}
@@ -70,15 +70,20 @@ export default function RegalaCoachingPage() {
         .gc-card.best{background:var(--card-ft);border-color:var(--gold)}
         .gc-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#000;background:var(--gold);border-radius:100px;padding:4px 12px;white-space:nowrap}
         .gc-dur{font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)}
-        .gc-name{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:30px;margin:6px 0 16px}
-        .gc-price{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:40px;line-height:1}
-        .gc-mese{font-size:13px;color:var(--gray-4);margin:6px 0 22px;flex:1}
+        .gc-name{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:30px;font-weight:700;margin:6px 0 16px}
+        .gc-price{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:40px;font-weight:700;line-height:1}
+        .gc-mese{font-size:13px;color:var(--gray-4);margin:6px 0 0}
+        .gc-div{height:1px;background:rgba(255,255,255,0.08);margin:20px 0 16px}
+        .gc-list{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:9px;text-align:left;flex:1}
+        .gc-list li{display:flex;gap:9px;font-size:13px;color:var(--gray-3);line-height:1.45}
+        .gc-list .ck{color:var(--accent);flex-shrink:0}
+        .gc-list .hl{color:var(--gold);font-weight:700}
         .gc-buy{display:block;background:linear-gradient(to bottom,#4ADE80 0%,#16A34A 100%);color:#fff;font-size:14px;font-weight:800;padding:14px;border-radius:12px;text-decoration:none}
         .gc-buy:hover{filter:brightness(1.08)}
         .gc-note{text-align:center;font-size:13px;color:var(--gray-4);margin-top:24px;line-height:1.8}
         .gc-steps{display:flex;flex-direction:column;gap:14px;max-width:660px;margin:40px auto 0}
         .gc-step{display:flex;gap:20px;align-items:flex-start;background:var(--card);border:1px solid rgba(0,203,219,0.25);border-radius:18px;padding:24px}
-        .gc-step-n{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:40px;line-height:1;color:var(--gold);width:40px;flex-shrink:0}
+        .gc-step-n{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:40px;font-weight:700;line-height:1;color:var(--gold);width:40px;flex-shrink:0}
         .gc-step-t{font-size:16px;font-weight:700;margin-bottom:4px}
         .gc-step-x{font-size:14px;color:var(--gray-4);line-height:1.6}
         .gc-cta{text-align:center;max-width:640px;margin:0 auto;padding:88px 24px}
@@ -104,11 +109,11 @@ export default function RegalaCoachingPage() {
           <div className="gc-hero-in">
             <div className="gc-eyebrow">🎁 Gift Card 2027</div>
             <h1 className="gc-title">
-              Regala il <em>coaching personale</em> con Dave a chi vuoi bene.
+              Regala il <em>Coaching Personale</em> con Dave a chi vuoi tu.
             </h1>
             <p className="gc-sub">
-              O a chi vuoi tu. Un percorso su misura, seguito da me, con una card regalo
-              con il suo nome da stampare e mettere sotto l&apos;albero.
+              Un percorso su misura, seguito personalmente da Dave, in una card regalo
+              con il suo nome da stampare e mettere sotto l&apos;albero. 💌
             </p>
             <a href="#pacchetti" className="gc-btn">Scegli il regalo →</a>
           </div>
@@ -127,7 +132,7 @@ export default function RegalaCoachingPage() {
           <h2 className="gc-h2">Cosa <em>riceve</em></h2>
           <p className="gc-lead">Lo stesso coaching che seguo ogni giorno con i miei clienti. A casa o in palestra.</p>
           <div className="gc-feat">
-            {FEATURES.map((f) => (
+            {[...FEATURES, "Supporto WhatsApp per tutta la durata", "Card regalo con il suo nome, da stampare"].map((f) => (
               <div key={f}><span>✓</span>{f}</div>
             ))}
           </div>
@@ -145,6 +150,14 @@ export default function RegalaCoachingPage() {
                   <div className="gc-name">{p.name}</div>
                   <div className="gc-price">{p.price}</div>
                   <div className="gc-mese">{p.mese}</div>
+                  <div className="gc-div" />
+                  <ul className="gc-list">
+                    {FEATURES.map((f) => (
+                      <li key={f}><span className="ck">✓</span>{f}</li>
+                    ))}
+                    <li><span className="ck">✓</span>Supporto WhatsApp per&nbsp;<span className="hl">{p.dur}</span></li>
+                    <li><span className="ck">✓</span>Card regalo con il suo nome, da stampare</li>
+                  </ul>
                   <a href={p.stripe} target="_blank" rel="noopener noreferrer" className="gc-buy">
                     Regala {p.dur} →
                   </a>
