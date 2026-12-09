@@ -20,7 +20,7 @@ export default function ExitPopup() {
     // Checkout e grazie: mai interrompere chi sta pagando o ha appena pagato.
     // Login e auth: sono passaggi tecnici, non pagine da cui "uscire".
     const ESCLUSE = [
-      "/club", "/links", "/coaching", "/piani-coaching", "/questionario-acquisto",
+      "/club", "/links", "/coaching", "/piani-coaching", "/regala-coaching", "/questionario-acquisto",
       "/start-coaching", "/protocollo", "/quiz", "/checkout", "/grazie", "/login", "/auth",
     ];
     if (ESCLUSE.some((p) => path.startsWith(p))) return;
