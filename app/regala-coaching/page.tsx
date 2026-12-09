@@ -28,14 +28,14 @@ const FEATURES = [
 ];
 
 const PACCHETTI = [
-  { dur: "3 mesi", name: "Starter", price: "420€", mese: "≈ 140€/mese", stripe: "https://buy.stripe.com/fZu3cw01gc5E1Vo6pm1Nu09" },
-  { dur: "6 mesi", name: "Accelerator", price: "650€", mese: "≈ 108€/mese", stripe: "https://buy.stripe.com/3cI8wQdS6c5EarU6pm1Nu0a", best: true },
-  { dur: "12 mesi", name: "Exclusive", price: "1.100€", mese: "≈ 92€/mese", stripe: "https://buy.stripe.com/14AbJ29BQedMdE62961Nu0b" },
+  { dur: "3 mesi", name: "Starter", price: "420€", mese: "≈ 140€/mese", stripe: "https://buy.stripe.com/5kQ9AU29o2v48jM7tq1Nu0f" },
+  { dur: "6 mesi", name: "Accelerator", price: "650€", mese: "≈ 108€/mese", stripe: "https://buy.stripe.com/6oU8wQ9BQb1AeIadRO1Nu0g", best: true },
+  { dur: "12 mesi", name: "Exclusive", price: "1.100€", mese: "≈ 92€/mese", stripe: "https://buy.stripe.com/7sYfZi01g2v46bEeVS1Nu0h" },
 ];
 
 const PASSI = [
-  { n: "1", title: "Scegli il pacchetto", text: "3, 6 o 12 mesi. Paghi in sicurezza con Stripe." },
-  { n: "2", title: "Scrivici su WhatsApp", text: "Dicci a chi lo regali. Ti mandiamo la card regalo con il suo nome, pronta da stampare." },
+  { n: "1", title: "Scegli il pacchetto", text: "3, 6 o 12 mesi. Al pagamento scrivi il nome di chi lo riceve e, se vuoi, una dedica." },
+  { n: "2", title: "Ricevi la card", text: "Entro 24 ore ti mandiamo su WhatsApp la card regalo con il suo nome, pronta da stampare." },
   { n: "3", title: "La consegni tu", text: "In una busta, sotto l'albero, o per messaggio. Quando è pronta a partire, ci pensiamo noi." },
 ];
 
@@ -166,7 +166,7 @@ export default function RegalaCoachingPage() {
             </div>
             <p className="gc-note">
               🔐 Pagamento sicuro con Stripe, anche a rate.<br />
-              Dopo l&apos;acquisto <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>scrivici su WhatsApp</a> il nome di chi lo riceve.
+              Al pagamento scrivi il nome di chi riceve il regalo: la card arriva su WhatsApp entro 24 ore.
             </p>
           </div>
         </div>
