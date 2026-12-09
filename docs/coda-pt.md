@@ -71,7 +71,7 @@ alimento o integratore + "faz mal / engorda / serve?". Mai: esercizi, stagionali
   - **manteiga clarificada**: O que é uma manteiga clarificada?; A manteiga clarificada é saudável?; Como fazer manteiga clarificada?; Qual a diferença entre manteiga clarificada e ghee?
 
 ## 5. ômega 3
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-09 · https://www.davegamba.com/pt/omega-3-para-que-serve
 - **Italiano:** `content/blog/omega-3.mdx`
 - **Spagnolo:** `content/es/omega-3-beneficios-efectos-secundarios.mdx`
 - **Slug portoghese proposto:** `omega-3-para-que-serve`
