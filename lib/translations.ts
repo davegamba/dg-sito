@@ -28,6 +28,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "cortisolo-alto", es: "cortisol-alto-sintomas" },
   { it: "dieta-detox", es: "dieta-detox" },
   { it: "quali-integratori-prendere", es: "que-suplementos-tomar" },
+  { it: "deficit-calorico", es: "deficit-calorico" },
 ];
 
 /** true per /es e /es/<qualsiasi>: le pagine in spagnolo. Non usare

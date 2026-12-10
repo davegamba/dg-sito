@@ -158,7 +158,8 @@ temi medici come Ozempic.
   - **suplementos inútiles**: ¿Es realmente necesario tomar suplementos?; ¿Cuáles son los 5 mejores suplementos?; ¿Qué suplementos no se pueden tomar a la vez?; ¿Qué suplementos pueden dañar el hígado?
 
 ## 12. deficit-calorico
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-10
+- **URL:** https://www.davegamba.com/es/deficit-calorico
 - **Italiano:** `content/blog/deficit-calorico.mdx`
 - **Slug spagnolo proposto:** `deficit-calorico`
 - **Ricerche:** déficit calórico; cómo calcular el déficit calórico; cuántas calorías para bajar de peso; déficit calórico qué comer; déficit calórico y músculo
