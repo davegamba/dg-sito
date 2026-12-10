@@ -74,8 +74,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `frutta-fa-ingrassare`
 - **Ricerche:** la frutta fa ingrassare; frutta la sera fa ingrassare; quale frutta a dieta; frutta dopo i pasti
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (10/12/2026, hl=it):
+  - **la frutta fa ingrassare**: Quali sono i frutti che fanno più ingrassare?; Che frutta fa bene per dimagrire?; Quanta frutta bisogna mangiare al giorno per non ingrassare?; 3 frutti al giorno sono troppi?
+  - **frutta la sera fa ingrassare**: Quale frutto evitare la sera?; Quale frutta mangiare la sera per dimagrire?; Cosa succede se si mangia solo frutta la sera?; Qual è il frutto migliore da mangiare alla sera?
+  - **quale frutta a dieta**: Qual è la frutta migliore per perdere peso?; Quale frutta è consigliata per dimagrire?; Qual è il frutto che fa più dimagrire?; Qual è il frutto più dietetico in assoluto?
+  - **frutta dopo i pasti**: Quale frutta si può mangiare dopo i pasti?; È meglio mangiare la frutta prima o dopo i pasti?; Qual è l'ora migliore per mangiare la frutta?; Quanto tempo deve passare per mangiare la frutta dopo i pasti?
+- **Copertina:** pronta
 - **Prompt copertina:** A man in his 50s with grey beard in a bright kitchen picking an apple from a bowl of mixed seasonal fruit (oranges, apples, kiwi, grapes). Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
@@ -84,8 +88,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `riso-fa-ingrassare`
 - **Ricerche:** il riso fa ingrassare; riso basmati fa ingrassare; riso a dieta quanti grammi; riso bianco o integrale
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (10/12/2026, hl=it):
+  - **il riso fa ingrassare**: Quanto riso si può mangiare se si è a dieta?; Come mangiare il riso per non ingrassare?; Cosa succede se mangi riso tutti i giorni?; Perché il riso sgonfia la pancia?
+  - **riso basmati fa ingrassare**: Quanto riso basmati posso mangiare se sono a dieta?; Qual è il riso che fa dimagrire di più?; Perché il riso basmati fa dimagrire?; Cosa mangiare insieme al riso per dimagrire?
+  - **riso a dieta quanti grammi**: Come posso perdere 4 kg con la dieta del riso in 7 giorni?; Cosa è più dietetico, il riso o la pasta?; Come mangiare il riso se si è a dieta?; Quante kcal hanno 50 g di riso?
+  - **riso bianco o integrale**: Qual è il riso più salutare?; Quali sono le controindicazioni del riso integrale?; Qual è il riso che fa dimagrire di più?; Perché è meglio il riso integrale?
+- **Copertina:** pronta
 - **Prompt copertina:** Three small bowls of cooked rice (white, basmati, brown) on a wooden table with chopsticks and a measuring cup of raw rice. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
