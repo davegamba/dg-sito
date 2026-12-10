@@ -9,7 +9,7 @@ import Testimonials from "@/components/home/Testimonials";
 export const metadata: Metadata = {
   title: "Gift Card 2027: regala il Coaching personale con Dave Gamba",
   description:
-    "Regala il coaching personale con Dave a chi vuoi bene: card regalo con il suo nome, da stampare e mettere sotto l'albero. Percorsi da 3, 6 o 12 mesi.",
+    "Regala il coaching personale con Dave a chi vuoi tu: card regalo da scaricare, stampare e mettere sotto l'albero. Percorsi da 3, 6 o 12 mesi.",
   robots: { index: false, follow: true },
 };
 
@@ -34,8 +34,8 @@ const PACCHETTI = [
 ];
 
 const PASSI = [
-  { n: "1", title: "Scegli il pacchetto", text: "3, 6 o 12 mesi. Al pagamento scrivi il nome di chi lo riceve e, se vuoi, una dedica." },
-  { n: "2", title: "Ricevi la card", text: "Entro 24 ore ti mandiamo su WhatsApp la card regalo con il suo nome, pronta da stampare." },
+  { n: "1", title: "Scegli il pacchetto", text: "3, 6 o 12 mesi. Paghi in sicurezza con Stripe." },
+  { n: "2", title: "Scarica la card", text: "Subito dopo il pagamento scarichi il PDF: la card e la lettera per chi la riceve. La stampi e scrivi il suo nome a mano." },
   { n: "3", title: "La consegni tu", text: "In una busta, sotto l'albero, o per messaggio. Quando è pronta a partire, ci pensiamo noi." },
 ];
 
@@ -113,7 +113,7 @@ export default function RegalaCoachingPage() {
             </h1>
             <p className="gc-sub">
               Un percorso su misura, seguito personalmente da Dave, in una card regalo
-              con il suo nome da stampare e mettere sotto l&apos;albero. 💌
+              da stampare, con il suo nome scritto da te, e mettere sotto l&apos;albero. 💌
             </p>
             <a href="#pacchetti" className="gc-btn">Scegli il regalo →</a>
           </div>
@@ -132,7 +132,7 @@ export default function RegalaCoachingPage() {
           <h2 className="gc-h2">Cosa <em>riceve</em></h2>
           <p className="gc-lead">Lo stesso coaching che seguo ogni giorno con i miei clienti. A casa o in palestra.</p>
           <div className="gc-feat">
-            {[...FEATURES, "Supporto WhatsApp per tutta la durata", "Card regalo con il suo nome, da stampare"].map((f) => (
+            {[...FEATURES, "Supporto WhatsApp per tutta la durata", "Card regalo da stampare, con il suo nome scritto da te"].map((f) => (
               <div key={f}><span>✓</span>{f}</div>
             ))}
           </div>
@@ -156,7 +156,7 @@ export default function RegalaCoachingPage() {
                       <li key={f}><span className="ck">✓</span>{f}</li>
                     ))}
                     <li><span className="ck">✓</span>Supporto WhatsApp per&nbsp;<span className="hl">{p.dur}</span></li>
-                    <li><span className="ck">✓</span>Card regalo con il suo nome, da stampare</li>
+                    <li><span className="ck">✓</span>Card regalo da stampare, con il suo nome scritto da te</li>
                   </ul>
                   <a href={p.stripe} target="_blank" rel="noopener noreferrer" className="gc-buy">
                     Regala {p.dur} →
@@ -166,7 +166,7 @@ export default function RegalaCoachingPage() {
             </div>
             <p className="gc-note">
               🔐 Pagamento sicuro con Stripe, anche a rate.<br />
-              Al pagamento scrivi il nome di chi riceve il regalo: la card arriva su WhatsApp entro 24 ore.
+              Dopo il pagamento scarichi subito la card regalo in PDF, pronta da stampare.
             </p>
           </div>
         </div>
