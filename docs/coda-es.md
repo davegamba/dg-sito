@@ -169,3 +169,63 @@ temi medici come Ozempic.
   - **cuántas calorías para bajar de peso**: ¿Cuántas calorías debo comer diario si quiero bajar de peso?; ¿Qué pasa si como 1500 calorías al día?; ¿Cuántas calorías hay que quemar para bajar 1 kilo?; ¿Cuánto adelgazo quemando 400 calorías diarias?
   - **déficit calórico qué comer**: ¿Cuáles son 10 alimentos que ayudan a perder peso?; ¿Cómo hacer un menú para déficit calórico?; ¿Cómo hacer déficit calórico para bajar de peso?; ¿Qué alimentos dejar de consumir para el déficit calórico?
   - **déficit calórico y músculo**: ¿Cuando se hace déficit calórico se pierde masa muscular.?; ¿Qué pasa si estoy en déficit calórico y hago pesas?; ¿Es posible ganar músculo estando en déficit calórico?; ¿Cómo hacer un déficit calórico para ganar masa muscular?
+
+## 13. kefir
+- **Stato:** da fare
+- **Italiano:** `content/blog/kefir-benefici-controindicazioni.mdx`
+- **Slug spagnolo proposto:** `kefir-beneficios-contraindicaciones`
+- **Ricerche:** kéfir beneficios; kéfir contraindicaciones; kéfir engorda; kéfir de leche o de agua
+- **Domande Google:** (da raccogliere dal Mac)
+
+## 14. atún en lata
+- **Stato:** da fare
+- **Italiano:** `content/blog/tonno-in-scatola-fa-male.mdx`
+- **Slug spagnolo proposto:** `atun-en-lata-es-malo`
+- **Ricerche:** atún en lata es malo; atún en lata mercurio; cuántas latas de atún a la semana; atún al natural o en aceite
+- **Domande Google:** (da raccogliere dal Mac)
+
+## 15. cuanta proteina al dia (mujer)
+- **Stato:** da fare
+- **Italiano:** `content/blog/quante-proteine-al-giorno.mdx`
+- **Slug spagnolo proposto:** `cuantas-proteinas-al-dia`
+- **Ricerche:** cuántas proteínas al día; cuántas proteínas al día para adelgazar; cuántas proteínas al día mujer; cuántos gramos de proteína por kilo
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** nell'articolo `proteinas-danan-rinones` c'è già il calcolo g/kg: link e non ripetizione. Mai prescrizioni al singolo lettore.
+
+## 16. creatina mujeres
+- **Stato:** da fare
+- **Italiano:** `content/blog/creatina-donne.mdx`
+- **Slug spagnolo proposto:** `creatina-mujeres`
+- **Ricerche:** creatina mujeres; creatina mujeres beneficios; creatina menopausia; creatina mujeres engorda
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** link a `/es/creatina-para-que-sirve`.
+
+## 17. mantequilla de cacahuete
+- **Stato:** da fare
+- **Italiano:** `content/blog/burro-di-arachidi-fa-ingrassare.mdx`
+- **Slug spagnolo proposto:** `mantequilla-de-cacahuete-engorda`
+- **Ricerche:** mantequilla de cacahuete engorda; mantequilla de cacahuete es mala; mantequilla de cacahuete colesterol; mantequilla de cacahuete cuál elegir
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** in Spagna "mantequilla de cacahuete", in America Latina anche "mantequilla de maní": spiegalo una volta.
+
+## 18. requesón
+- **Stato:** da fare
+- **Italiano:** `content/blog/ricotta-fa-ingrassare.mdx`
+- **Slug spagnolo proposto:** `requeson-engorda`
+- **Ricerche:** requesón engorda; requesón o queso fresco; requesón colesterol; requesón para adelgazar
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** verifica con le domande se in Spagna/LatAm la gente cerca "requesón", "ricota" o "cuajada"; scegli il termine più cercato.
+
+## 19. queso cottage
+- **Stato:** da fare
+- **Italiano:** `content/blog/fiocchi-di-latte-fanno-male.mdx`
+- **Slug spagnolo proposto:** `queso-cottage-es-malo`
+- **Ricerche:** queso cottage es malo; queso cottage engorda; queso cottage beneficios; queso cottage o yogur griego
+- **Domande Google:** (da raccogliere dal Mac)
+
+## 20. queso parmesano
+- **Stato:** da fare
+- **Italiano:** `content/blog/parmigiano-colesterolo.mdx`
+- **Slug spagnolo proposto:** `queso-parmesano-colesterol`
+- **Ricerche:** queso parmesano colesterol; queso parmesano engorda; queso parmesano lactosa; queso parmesano todos los días
+- **Domande Google:** (da raccogliere dal Mac)

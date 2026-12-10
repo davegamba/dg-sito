@@ -147,3 +147,46 @@ alimento o integratore + "faz mal / engorda / serve?". Mai: esercizi, stagionali
   - **jejum intermitente 16 8**: Quantos quilos se perde no jejum intermitente de 16 horas?; Como fazer jejum intermitente 16 por 8?; Pode fazer jejum de 16h todos os dias?; Quantas horas de jejum intermitente para perder 10 kg?
   - **jejum intermitente faz mal**: O que os médicos dizem sobre jejum intermitente?; Quantas horas é ideal fazer o jejum intermitente?; Quantas horas de jejum intermitente para perder 10 kg?; Quantos quilos se perde fazendo jejum intermitente de 24 horas?
   - **o que comer no jejum intermitente**: O que comer depois de 16 horas de jejum?; Qual alimento não quebra o jejum intermitente?; Quantos quilos se perde com jejum de 16 horas?; Como perder 5 kg fazendo jejum intermitente?
+
+## 11. kefir
+- **Stato:** da fare
+- **Italiano:** `content/blog/kefir-benefici-controindicazioni.mdx`
+- **Spagnolo:** quando sarà pubblicato (`content/es/kefir-beneficios-contraindicaciones.mdx`); se non esiste ancora, parti solo dall'italiano
+- **Slug portoghese proposto:** `kefir-beneficios-contraindicacoes`
+- **Ricerche:** kefir benefícios; kefir faz mal; kefir engorda; kefir de leite ou de água
+- **Domande Google:** (da raccogliere dal Mac)
+
+## 12. atum em lata
+- **Stato:** da fare
+- **Italiano:** `content/blog/tonno-in-scatola-fa-male.mdx`
+- **Spagnolo:** quando sarà pubblicato (`content/es/atun-en-lata-es-malo.mdx`); se non esiste ancora, parti solo dall'italiano
+- **Slug portoghese proposto:** `atum-em-lata-faz-mal`
+- **Ricerche:** atum em lata faz mal; atum em lata mercúrio; quantas latas de atum por semana; atum ao natural ou no óleo
+- **Domande Google:** (da raccogliere dal Mac)
+
+## 13. quanta proteína por dia
+- **Stato:** da fare
+- **Italiano:** `content/blog/quante-proteine-al-giorno.mdx`
+- **Spagnolo:** quando sarà pubblicato (`content/es/cuantas-proteinas-al-dia.mdx`); se non esiste ancora, parti solo dall'italiano
+- **Slug portoghese proposto:** `quanta-proteina-por-dia`
+- **Ricerche:** quanta proteína por dia; quanta proteína por dia para emagrecer; quanta proteína por dia mulher; quantos gramas de proteína por kg
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** nell'articolo `proteina-faz-mal-para-os-rins` c'è già il calcolo g/kg: link e non ripetizione. Mai prescrizioni al singolo lettore.
+
+## 14. creatina para mulheres
+- **Stato:** da fare
+- **Italiano:** `content/blog/creatina-donne.mdx`
+- **Spagnolo:** quando sarà pubblicato (`content/es/creatina-mujeres.mdx`); se non esiste ancora, parti solo dall'italiano
+- **Slug portoghese proposto:** `creatina-para-mulheres`
+- **Ricerche:** creatina para mulheres; creatina mulher engorda; creatina menopausa; creatina mulher benefícios
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** link a `/pt/creatina-para-que-serve`.
+
+## 15. pasta de amendoim
+- **Stato:** da fare
+- **Italiano:** `content/blog/burro-di-arachidi-fa-ingrassare.mdx`
+- **Spagnolo:** quando sarà pubblicato (`content/es/mantequilla-de-cacahuete-engorda.mdx`); se non esiste ancora, parti solo dall'italiano
+- **Slug portoghese proposto:** `pasta-de-amendoim-engorda`
+- **Ricerche:** pasta de amendoim engorda; pasta de amendoim faz mal; pasta de amendoim colesterol; qual pasta de amendoim escolher
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** in Brasile "pasta de amendoim" (a volte "manteiga de amendoim"): scegli il termine più cercato.
