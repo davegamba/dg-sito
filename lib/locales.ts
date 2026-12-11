@@ -31,6 +31,11 @@ export type LocaleConfig = {
   t: {
     /** Testata (components/lang/LangNav.tsx) */
     nav: { freebie: string; articles: string; menu: string };
+    /** Box lista d'attesa negli articoli (components/lang/LangWaitlistCta.tsx) */
+    waitlist: {
+      title: string; text: string; placeholder: string; button: string;
+      consent: string; ok: string; error: string; imageAlt: string;
+    };
     toc: string;
     readingTime: string;
     aiCover: string;
@@ -62,6 +67,16 @@ export const LOCALES: Record<LangCode, LocaleConfig> = {
     freebieUrl: "",
     t: {
       nav: { freebie: "Rutina gratis", articles: "Artículos", menu: "Menú" },
+      waitlist: {
+        title: "El programa Breve-Intenso-Específico llega en español",
+        text: "Entrenamientos de menos de 30 minutos, con mi método. Apúntate a la lista: te aviso el primero y tendrás el precio de fundador, reservado a quien se apunta antes.",
+        placeholder: "Tu email",
+        button: "Quiero el acceso anticipado",
+        consent: "Al apuntarte aceptas recibir mis emails sobre el programa. Puedes darte de baja cuando quieras.",
+        ok: "¡Listo! Estás en la lista. Te escribiré en cuanto abra.",
+        error: "Algo ha fallado. Revisa el email e inténtalo de nuevo.",
+        imageAlt: "El programa de Dave Gamba en el teléfono",
+      },
       toc: "Índice",
       readingTime: "min de lectura",
       aiCover: "Imagen de portada generada con inteligencia artificial",
@@ -98,6 +113,16 @@ export const LOCALES: Record<LangCode, LocaleConfig> = {
     freebieUrl: "",
     t: {
       nav: { freebie: "Treino grátis", articles: "Artigos", menu: "Menu" },
+      waitlist: {
+        title: "O programa Breve-Intenso-Específico chega em português",
+        text: "Treinos de menos de 30 minutos, com o meu método. Entre na lista: eu aviso você primeiro e você terá o preço de fundador, reservado a quem entra antes.",
+        placeholder: "Seu e-mail",
+        button: "Quero o acesso antecipado",
+        consent: "Ao se inscrever, você aceita receber meus e-mails sobre o programa. Pode cancelar quando quiser.",
+        ok: "Pronto! Você está na lista. Vou te escrever assim que abrir.",
+        error: "Algo deu errado. Confira o e-mail e tente de novo.",
+        imageAlt: "O programa de Dave Gamba no celular",
+      },
       toc: "Índice",
       readingTime: "min de leitura",
       aiCover: "Imagem de capa gerada com inteligência artificial",

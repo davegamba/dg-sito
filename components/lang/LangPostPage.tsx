@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import ReadingProgress from "@/components/ReadingProgress";
 import HtmlLang from "@/components/HtmlLang";
 import { LangFooter, LangHeader, LangPostCard, otherVersions } from "@/components/lang/LangChrome";
+import LangWaitlistCta from "@/components/lang/LangWaitlistCta";
 import { getAllPosts, getAllSlugs, getPostBySlug, postsDirFor, splitContent } from "@/lib/posts";
 import { BASE_URL } from "@/lib/site";
 import { LOCALES, slugifyHeading, type LangCode, type LocaleConfig } from "@/lib/locales";
@@ -241,6 +242,10 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
                 </div>
               )}
 
+              {/* Lista d'attesa: stesso posto della Scheda Start italiana
+                  (dopo "Lo esencial"; senza, dopo l'indice). Dave, 11/12/2026. */}
+              {succo && <LangWaitlistCta locale={locale} slug={post.slug} />}
+
               {post.toc.length > 5 && (
                 <div className="mb-8">
                   <h3 className="text-xs font-bold text-[#8a8175] tracking-[0.18em] uppercase mb-3">{locale.t.toc}</h3>
@@ -256,6 +261,8 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
                   </ol>
                 </div>
               )}
+
+              {!succo && <LangWaitlistCta locale={locale} slug={post.slug} />}
 
               <div className="mdx-content">
                 <MDXRemote source={body || post.content} components={mdxComponents} options={mdxOptions} />
