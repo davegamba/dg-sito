@@ -102,8 +102,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `banana-fa-ingrassare`
 - **Ricerche:** la banana fa ingrassare; banana a dieta si o no; banana prima dell'allenamento; banana controindicazioni
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (11/12/2026, hl=it):
+  - **la banana fa ingrassare**: Quando si è a dieta si può mangiare la banana?; Quante banane si possono mangiare al giorno per dimagrire?; Cosa succede a mangiare una banana tutti i giorni?; La banana fa gonfiare la pancia?
+  - **banana a dieta si o no**: Quante banane si possono mangiare al giorno a dieta?; Chi sta a dieta può mangiare la banana?; Come mangiare la banana per dimagrire?; Cosa abbinare alla banana per non ingrassare?
+  - **banana prima dell'allenamento**: Quanto tempo prima dell'allenamento mangiare la banana?; Che frutto mangiare prima di allenarsi?; Cosa mangiare 30 minuti prima di palestra?; Perché i palestrati mangiano le banane?
+  - **banana controindicazioni**: Quando è sconsigliato mangiare la banana?; Che effetti ha la banana sull'intestino?; Quante volte a settimana si possono mangiare le banane?; A quale organo fa bene la banana?
+- **Copertina:** pronta
 - **Prompt copertina:** A young woman in gym clothes peeling a banana in a sunny kitchen, sports bottle on the counter. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
