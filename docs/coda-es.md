@@ -176,14 +176,22 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Italiano:** `content/blog/kefir-benefici-controindicazioni.mdx`
 - **Slug spagnolo proposto:** `kefir-beneficios-contraindicaciones`
 - **Ricerche:** kéfir beneficios; kéfir contraindicaciones; kéfir engorda; kéfir de leche o de agua
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (11/12/2026, hl=es):
+  - **kéfir beneficios**: ¿Qué pasa si tomo el kéfir todos los días?; ¿Cuándo no se debe tomar kéfir?; ¿Qué cantidad de kéfir se debe tomar al día?; ¿Qué es más sano, yogur o kéfir?
+  - **kéfir contraindicaciones**: ¿Quién no debe consumir kéfir?; ¿Qué no mezclar con el kéfir?; ¿Qué pasa si tomo kéfir a diario?; ¿Cuándo no se debe consumir el kéfir?
+  - **kéfir engorda**: ¿Qué pasa si se toma kéfir todos los días?; ¿Cómo se debe consumir el kéfir para adelgazar?; ¿Qué efectos negativos tiene el kéfir?; ¿Qué es más sano, yogur o kéfir?
+  - **kéfir de leche o de agua**: ¿Qué es mejor, el kéfir de leche o el de agua?; ¿Qué tipo de kéfir es el mejor?; ¿Qué le pasa a mi cuerpo si tomo kéfir de agua todos los días?; ¿Qué es mejor, tomar el kéfir en la noche o en la mañana?
 
 ## 14. atún en lata
 - **Stato:** da fare
 - **Italiano:** `content/blog/tonno-in-scatola-fa-male.mdx`
 - **Slug spagnolo proposto:** `atun-en-lata-es-malo`
 - **Ricerche:** atún en lata es malo; atún en lata mercurio; cuántas latas de atún a la semana; atún al natural o en aceite
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (11/12/2026, hl=es):
+  - **atún en lata es malo**: ¿Qué pasa si todos los días comer atún en lata?; ¿Es dañino el atún en lata?; ¿Cuál es el atún más sano en lata?; ¿Cuántas veces a la semana se puede comer atún en lata?
+  - **atún en lata mercurio**: ¿Cuánto mercurio tiene la lata de atún?; ¿Qué tipo de atún en lata tiene menos mercurio?; ¿Cuántas veces a la semana se puede comer atún en lata?; ¿Qué marcas de atún tienen mercurio?
+  - **cuántas latas de atún a la semana**: ¿Es bueno comer atún en lata a diario?; ¿Qué tiene más proteína, 2 huevos o 1 lata de atún?; ¿Qué tipo de atún en lata tiene menos mercurio?; ¿Qué es más sano, comer atún o sardina?
+  - **atún al natural o en aceite**: ¿Qué es más sano, el atún al natural o en aceite?; ¿Es mejor el atún al natural o en aceite?; ¿Qué tipo de atún es más saludable?; ¿Qué es más sano, atún en agua o en aceite?
 
 ## 15. cuanta proteina al dia (mujer)
 - **Stato:** da fare
