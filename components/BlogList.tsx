@@ -5,11 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import Fuse from "fuse.js";
 import type { PostMeta } from "@/lib/posts";
+import piuLetti from "@/lib/piu-letti.json";
 
-const CATEGORIE = ["Tutti", "Allenamento", "Nutrizione", "Dimagrimento", "Longevità", "Testosterone"];
+// "Più letti": classifica da Search Console (clic, poi impressioni), aggiornata ogni lunedì
+// da strumenti/aggiorna_piu_letti.py nella cartella DAVE CLAUDE.
+const PIU_LETTI = "Più letti";
+const CATEGORIE = [PIU_LETTI, "Tutti", "Allenamento", "Nutrizione", "Dimagrimento", "Longevità", "Testosterone"];
 
 export default function BlogList({ posts }: { posts: PostMeta[] }) {
-  const [cat, setCat] = useState("Tutti");
+  const [cat, setCat] = useState(PIU_LETTI);
   const [query, setQuery] = useState("");
 
   const fuse = useMemo(
@@ -21,7 +25,17 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
     ? fuse.search(query.trim()).map((r) => r.item)
     : posts;
 
-  const filtered = cat === "Tutti" ? bySearch : bySearch.filter((p) => p.category === cat);
+  const searching = query.trim() !== "";
+  const filtered =
+    cat === PIU_LETTI
+      ? searching
+        ? bySearch
+        : piuLetti.slugs
+            .map((slug) => posts.find((p) => p.slug === slug))
+            .filter((p): p is PostMeta => Boolean(p))
+      : cat === "Tutti"
+        ? bySearch
+        : bySearch.filter((p) => p.category === cat);
 
   return (
     <>
