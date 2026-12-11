@@ -8,9 +8,10 @@ Le domande di Google sono raccolte in anticipo dal Mac di Dave (`hl=es&gl=es`)
 e copiate qui così come le scrive la gente. Ordine e scelta approvati da Dave
 il 27/10/2026 (crema solare tolta).
 
-Criterio di scelta: alimento o integratore + "fa bene / fa male / serve?".
-Mai: esercizi, articoli stagionali, articoli tarati solo sull'uomo over 40,
-temi medici come Ozempic.
+Dal 11/12/2026 la coda si riempie da sola: quando restano meno di 4 voci `da fare`, la skill
+aggiunge i prossimi articoli italiani più forti (`docs/classifica-it.json`, clic e impressioni,
+aggiornata ogni lunedì dal Mac). Entra tutto, allenamento compreso; fuori solo stagionali,
+farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le domande di Google.
 
 ## Già pubblicati a mano (modelli)
 

@@ -23,12 +23,51 @@ Modello di tono e struttura: `content/pt/iogurte-grego-beneficios-faz-mal-engord
 ## 0. Prima di tutto
 
 1. `git pull --rebase` (sul repository lavorano anche altre sessioni).
-2. Leggi `docs/coda-pt.md`. Prendi la **prima voce con stato `da fare`**.
-   - Coda vuota → non scrivere niente, manda la mail "coda finita" (sezione 7) e fermati.
+2. Leggi `docs/coda-pt.md`. Prendi la **prima voce con stato `da fare` che ha già le domande
+   di Google** (riga `- **Domande Google** (<data>, hl=..):` con l'elenco).
+   - Mai un'uscita saltata: se nessuna voce `da fare` ha le domande, prendi comunque la prima
+     `da fare` e segui il ripiego della sezione 1. Scrivilo nella mail.
+   - Se hai preso una voce che non è la prima `da fare`, le voci sopra restano `da fare`
+     (le prenderai quando il Mac avrà raccolto le domande).
+   - Coda vuota → prima riempila (punto 0b), poi prendi la prima voce nuova e vai avanti.
 3. Leggi l'articolo italiano di partenza in `content/blog/<slug-it>.mdx`, la sua
    versione spagnola in `content/es/<slug-es>.mdx` (indicata nella coda) e gli
    articoli già pubblicati in `content/pt/` per tono e formato.
 4. Leggi `AGENTS.md`: questa è una versione di Next.js diversa da quella che conosci.
+
+## 0b. Coda che si riempie da sola
+
+Dopo aver scelto la voce del giorno, conta le altre voci `da fare` in `docs/coda-pt.md`.
+**Se sono meno di 3**, aggiungi in fondo alla coda **4 voci nuove**, scelte dall'alto di `docs/classifica-it.json` (articoli italiani in ordine di clic e impressioni, aggiornata ogni lunedì dal Mac di Dave), **prendendo prima quelli già pubblicati in spagnolo** (in `lib/translations.ts` hanno `es:` ma non `pt:`): il portoghese parte dall'italiano e dallo spagnolo già controllato. Solo se non ne restano, prendi anche articoli senza versione spagnola (allora parti solo dall'italiano).
+
+Salta un articolo se:
+- è già nella coda (qualsiasi stato: cerca lo slug italiano nelle righe `Italiano:`);
+- è già tradotto (`lib/translations.ts` ha già `pt:` per quello slug, o esiste in `content/pt/`);
+- è stagionale o legato a una data (estate, settembre, Natale, Black Friday, "dopo le feste"...);
+- parla di farmaci (Ozempic e simili);
+- è una pagina-raccolta che rimanda ad altri articoli (es. `alimenti-fanno-male-o-ingrassare`).
+
+Tutto il resto entra, **allenamento ed esercizi compresi** (deciso da Dave l'11/12/2026).
+
+Formato di ogni voce nuova (numerazione che continua dall'ultima):
+
+```
+## <N>. <tema come lo cerca la gente in Brasile>
+- **Stato:** da fare
+- **Italiano:** `content/blog/<slug-it>.mdx`
+- **Spagnolo:** `content/es/<slug-es>.mdx` (oppure: non ancora pubblicato, parti solo dall'italiano)
+- **Slug portoghese proposto:** `<slug>`
+- **Ricerche:** <4 ricerche, separate da punto e virgola>
+- **Domande Google:** (da raccogliere dal Mac)
+```
+
+Le 4 ricerche sono le frasi che la gente scrive davvero su Google, nella lingua del posto,
+non traduzioni dell'italiano (es. `kefir benefícios; kefir faz mal; kefir engorda; kefir de leite ou de água`). La prima è la ricerca principale.
+Lo slug segue la ricerca principale (minuscole, trattini, niente accenti).
+Il Mac di Dave raccoglie le domande (hl=pt-BR&gl=br) nei giorni successivi.
+
+Le voci nuove vanno nello **stesso commit** dell'articolo (il file della coda è già nel `git add`).
+Se `docs/classifica-it.json` non esiste o non ti fa trovare 4 articoli validi, aggiungi quelli che trovi e scrivilo nella mail.
 
 ## 1. Domande vere della gente
 
@@ -203,7 +242,7 @@ Con il connettore Gmail, a **davept.info@gmail.com**, oggetto
 - URL dell'articolo
 - "Ricordati: richiesta di indicizzazione in Search Console per <URL>"
 - fonti corrette o tolte rispetto all'italiano, domande non raccolte, dubbi
-- quante voci restano in coda (se ≤ 2: "la coda sta finendo, servono nuovi articoli")
+- quante voci restano in coda, quante hanno già le domande, e quali voci nuove hai aggiunto (punto 0b)
 
 Se il connettore Gmail non c'è, scrivi lo stesso riepilogo come ultimo
 messaggio della sessione.

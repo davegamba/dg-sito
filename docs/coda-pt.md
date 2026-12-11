@@ -7,8 +7,10 @@ Stati: `da fare` · `fatto AAAA-MM-GG` · `saltato AAAA-MM-GG: motivo`.
 Le domande di Google sono raccolte in anticipo dal Mac di Dave (`hl=pt-BR&gl=br`, routine
 `domande-google-giornaliere`) e copiate qui così come le scrive la gente. Ordine approvato da Dave il 10/11/2026.
 
-Criterio di scelta: solo temi già pubblicati in spagnolo (articolo base controllato due volte),
-alimento o integratore + "faz mal / engorda / serve?". Mai: esercizi, stagionali, temi medici.
+Dal 11/12/2026 la coda si riempie da sola: quando restano meno di 3 voci `da fare`, la skill
+aggiunge i prossimi articoli italiani più forti (`docs/classifica-it.json`), prima quelli già
+pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali, farmaci
+(Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le domande di Google.
 
 ## Già pubblicati a mano (modelli)
 
