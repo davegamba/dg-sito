@@ -116,8 +116,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `avena-fa-ingrassare`
 - **Ricerche:** l'avena fa ingrassare; fiocchi d'avena a colazione; avena controindicazioni; quanta avena al giorno
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (12/12/2026, hl=it):
+  - **l'avena fa ingrassare**: Cosa succede se si mangia l'avena tutti i giorni?; Come usare l'avena per perdere peso?; Quanta avena mangiare al giorno per non ingrassare?; L'avena fa gonfiare la pancia?
+  - **fiocchi d'avena a colazione**: Come si mangiano i fiocchi di avena a colazione?; Come si prepara l'avena per colazione?; Quanti cucchiai di fiocchi d'avena al mattino?; A cosa fanno bene i fiocchi d'avena a colazione?
+  - **avena controindicazioni**: Per chi non va bene l'avena?; Quante volte a settimana posso mangiare l'avena?; L'avena alza la glicemia?; Chi soffre di colon irritabile può mangiare l'avena?
+  - **quanta avena al giorno**: Si può mangiare l'avena tutti i giorni?; Quanti cucchiai sono 30 g di avena?; Quanti grammi di avena mangiare al mattino?; L'avena è meglio cruda o cotta?
+- **Copertina:** pronta
 - **Prompt copertina:** Overhead shot of a bowl of oatmeal porridge with sliced strawberries and a sprinkle of seeds, a jar of rolled oats beside it, morning light. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
