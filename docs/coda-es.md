@@ -198,7 +198,11 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Italiano:** `content/blog/quante-proteine-al-giorno.mdx`
 - **Slug spagnolo proposto:** `cuantas-proteinas-al-dia`
 - **Ricerche:** cuántas proteínas al día; cuántas proteínas al día para adelgazar; cuántas proteínas al día mujer; cuántos gramos de proteína por kilo
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (12/12/2026, hl=es):
+  - **cuántas proteínas al día**: ¿Cómo comer 60 gramos de proteína al día?; ¿Cuánto es 2 huevos en proteína?; ¿Qué pasa si consumo 50 g de proteína al día?; ¿Cómo llegar a 100 g de proteína al día?
+  - **cuántas proteínas al día para adelgazar**: ¿Cómo comer 60 gramos de proteína al día?; ¿Qué pasa si consumo 50 g de proteína al día?; ¿Cómo se debe tomar la proteína para bajar de peso?; ¿Cuántas proteínas debo consumir al día si peso 70 kilos?
+  - **cuántas proteínas al día mujer**: ¿Cómo comer 60 gramos de proteína al día?; ¿Cuánto es 2 huevos en proteína?; ¿Qué pasa si consumo 50 g de proteína al día?; ¿Cuál es la mejor proteína para mujeres de 60 años?
+  - **cuántos gramos de proteína por kilo**: ¿Cuántos gramos de proteína por kg de peso para ganar músculo?; ¿Cuántos gramos de proteína por kilo de peso comer?; ¿Qué pasa si consumo 200 g de proteína al día?; ¿Cómo comer 60 gramos de proteína al día?
 - **Note:** nell'articolo `proteinas-danan-rinones` c'è già il calcolo g/kg: link e non ripetizione. Mai prescrizioni al singolo lettore.
 
 ## 16. creatina mujeres
@@ -206,7 +210,11 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Italiano:** `content/blog/creatina-donne.mdx`
 - **Slug spagnolo proposto:** `creatina-mujeres`
 - **Ricerche:** creatina mujeres; creatina mujeres beneficios; creatina menopausia; creatina mujeres engorda
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (12/12/2026, hl=es):
+  - **creatina mujeres**: ¿Qué hace la creatina en el cuerpo de una mujer?; ¿Cuándo una mujer debe tomar creatina?; ¿Qué efectos secundarios tiene la creatina en la mujer?; ¿Qué pasa si tomo creatina mujer y no hago ejercicio?
+  - **creatina mujeres beneficios**: ¿Qué le pasa al cuerpo de una mujer cuando toma creatina?; ¿Qué pasa si una mujer toma creatina y no hace ejercicio?; ¿Cómo cambia tu cuerpo con creatina?; ¿Cuánto tiempo tarda en hacer efecto la creatina en la mujer?
+  - **creatina menopausia**: ¿Qué beneficios tiene la creatina en la menopausia?; ¿Cómo se toma la creatina en menopausia?; ¿Cuál es la mejor creatina para la menopausia?; ¿Cuál es el mejor suplemento para la menopausia?
+  - **creatina mujeres engorda**: ¿Qué le pasa al cuerpo de una mujer cuando toma creatina?; ¿Por qué la creatina te hace subir de peso?; ¿Cuáles son las desventajas de la creatina para las mujeres?; ¿Qué pasa si tomo creatina y quiero adelgazar?
 - **Note:** link a `/es/creatina-para-que-sirve`.
 
 ## 17. mantequilla de cacahuete
