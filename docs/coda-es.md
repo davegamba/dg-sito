@@ -222,7 +222,11 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Italiano:** `content/blog/burro-di-arachidi-fa-ingrassare.mdx`
 - **Slug spagnolo proposto:** `mantequilla-de-cacahuete-engorda`
 - **Ricerche:** mantequilla de cacahuete engorda; mantequilla de cacahuete es mala; mantequilla de cacahuete colesterol; mantequilla de cacahuete cuál elegir
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (13/12/2026, hl=es):
+  - **mantequilla de cacahuete engorda**: ¿Cuánto engorda la mantequilla de cacahuete?; ¿Qué pasa si como crema de cacahuate todos los días?; ¿Cómo de sano es la mantequilla de cacahuete?; ¿Es bueno cenar pan con crema de cacahuate?
+  - **mantequilla de cacahuete es mala**: ¿Qué pasa si como mantequilla de cacahuete todos los días?; ¿Qué es más sano, mantequilla o crema de cacahuete?; ¿Qué contraindicaciones tiene la crema de cacahuete?; ¿Qué es más sano, la nocilla o la crema de cacahuete?
+  - **mantequilla de cacahuete colesterol**: ¿Es malo el cacahuate para el colesterol alto?; ¿Qué mantequilla puedo consumir si tengo colesterol alto?; ¿Es buena la crema de cacahuete para el colesterol?; ¿Qué pasa si como mantequilla de cacahuete todos los días?
+  - **mantequilla de cacahuete cuál elegir**: ¿Cuáles son las marcas de crema de cacahuate más recomendadas?; ¿Cuál es la mejor marca de mantequilla de maní?; ¿Cuál es la crema de cacahuate más saludable?; ¿Es buena la crema de cacahuete de Mercadona?
 - **Note:** in Spagna "mantequilla de cacahuete", in America Latina anche "mantequilla de maní": spiegalo una volta.
 
 ## 18. requesón
@@ -230,7 +234,11 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Italiano:** `content/blog/ricotta-fa-ingrassare.mdx`
 - **Slug spagnolo proposto:** `requeson-engorda`
 - **Ricerche:** requesón engorda; requesón o queso fresco; requesón colesterol; requesón para adelgazar
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (13/12/2026, hl=es):
+  - **requesón engorda**: ¿Qué engorda más, el requesón o el queso fresco?; ¿Cuáles son las desventajas del requesón?; ¿Cuántos requesón se pueden comer al día?; ¿Qué es más sano, el requesón o el yogur?
+  - **requesón o queso fresco**: ¿Qué es más sano, el requesón o el queso fresco?; ¿Es bueno comer requesón todos los días?; ¿Qué engorda más, el queso o el requesón?; ¿Qué marca de requesón es mejor?
+  - **requesón colesterol**: ¿Es malo el requesón para el colesterol alto?; ¿Qué contraindicaciones tiene el requesón?; ¿Qué es más sano, el requesón o el queso fresco?; ¿Qué cantidad de requesón se puede comer al día?
+  - **requesón para adelgazar**: ¿Cómo tomar el requesón para adelgazar?; ¿Engorda el requesón de noche?; ¿Qué engorda más, el queso o el requesón?; ¿Qué cantidad de requesón se puede comer al día?
 - **Note:** verifica con le domande se in Spagna/LatAm la gente cerca "requesón", "ricota" o "cuajada"; scegli il termine più cercato.
 
 ## 19. queso cottage
