@@ -130,8 +130,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `cioccolato-fondente-fa-ingrassare`
 - **Ricerche:** il cioccolato fondente fa ingrassare; cioccolato fondente a dieta quanto; cioccolato fondente 85 benefici; cioccolato fondente la sera
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (13/12/2026, hl=it):
+  - **il cioccolato fondente fa ingrassare**: Quanto cioccolato fondente si può mangiare quando si è a dieta?; Cosa succede se mangio cioccolato fondente tutti i giorni?; Perché mangiare cioccolato fondente la sera?; Perché mangiare cioccolato fondente?
+  - **cioccolato fondente a dieta quanto**: Posso mangiare cioccolato fondente se sono a dieta?; Quanti sono 20 g di cioccolato fondente?; Il cioccolato fondente può aiutare a dimagrire?; Il cioccolato fondente la sera fa dimagrire?
+  - **cioccolato fondente 85 benefici**: Quanto cioccolato fondente al 85% si può mangiare al giorno?; Quanto cioccolato fondente si può mangiare al giorno?; Qual è il cioccolato fondente più sano?; Qual è l'orario migliore per mangiare cioccolato fondente?
+  - **cioccolato fondente la sera**: Perché mangiare il cioccolato fondente?; Quando non mangiare cioccolato fondente?; Qual è l'orario migliore per mangiare cioccolato fondente?; Si può mangiare cioccolato fondente dopo cena?
+- **Copertina:** pronta
 - **Prompt copertina:** Close-up of broken squares of dark chocolate on a slate board with cocoa beans and a cup of espresso. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
