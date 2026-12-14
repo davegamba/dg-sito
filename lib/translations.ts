@@ -29,6 +29,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "dieta-detox", es: "dieta-detox" },
   { it: "quali-integratori-prendere", es: "que-suplementos-tomar" },
   { it: "deficit-calorico", es: "deficit-calorico" },
+  { it: "kefir-benefici-controindicazioni", es: "kefir-beneficios-contraindicaciones" },
 ];
 
 /** true per /es e /es/<qualsiasi>: le pagine in spagnolo. Non usare

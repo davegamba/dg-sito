@@ -172,7 +172,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
   - **déficit calórico y músculo**: ¿Cuando se hace déficit calórico se pierde masa muscular.?; ¿Qué pasa si estoy en déficit calórico y hago pesas?; ¿Es posible ganar músculo estando en déficit calórico?; ¿Cómo hacer un déficit calórico para ganar masa muscular?
 
 ## 13. kefir
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-14
+- **URL:** https://www.davegamba.com/es/kefir-beneficios-contraindicaciones
 - **Italiano:** `content/blog/kefir-benefici-controindicazioni.mdx`
 - **Slug spagnolo proposto:** `kefir-beneficios-contraindicaciones`
 - **Ricerche:** kéfir beneficios; kéfir contraindicaciones; kéfir engorda; kéfir de leche o de agua
