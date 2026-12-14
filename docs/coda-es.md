@@ -247,11 +247,19 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Italiano:** `content/blog/fiocchi-di-latte-fanno-male.mdx`
 - **Slug spagnolo proposto:** `queso-cottage-es-malo`
 - **Ricerche:** queso cottage es malo; queso cottage engorda; queso cottage beneficios; queso cottage o yogur griego
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (14/12/2026, hl=es):
+  - **queso cottage es malo**: ¿Quién no debe comer queso cottage?; ¿Cuáles son las desventajas del queso cottage?; ¿Qué tan sano es comer queso cottage?; ¿Qué es más sano, queso cottage o queso fresco?
+  - **queso cottage engorda**: ¿Qué pasa si comes queso cottage todos los días?; ¿Cuáles son las desventajas del queso cottage?; ¿Es bueno comer queso cottage por la noche?; ¿Qué queso debo consumir si quiero bajar de peso?
+  - **queso cottage beneficios**: ¿Qué pasa si como queso cottage diario?; ¿Qué es mejor, el queso cottage o el yogur griego?; ¿Cómo se debe consumir el queso cottage?; ¿Es bueno comer queso cottage por la noche?
+  - **queso cottage o yogur griego**: ¿Qué es mejor, el yogur griego o el queso cottage?; ¿Es bueno comer queso cottage todos los días?; ¿Qué queso reemplaza el queso cottage?; ¿Cómo se le llama al queso cottage en España?
 
 ## 20. queso parmesano
 - **Stato:** da fare
 - **Italiano:** `content/blog/parmigiano-colesterolo.mdx`
 - **Slug spagnolo proposto:** `queso-parmesano-colesterol`
 - **Ricerche:** queso parmesano colesterol; queso parmesano engorda; queso parmesano lactosa; queso parmesano todos los días
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (14/12/2026, hl=es):
+  - **queso parmesano colesterol**: ¿Qué queso se puede consumir con colesterol alto?; ¿Qué queso no es bueno para el colesterol?; ¿Qué embutido puedo comer si tengo colesterol?; ¿Es bueno comer queso parmesano?
+  - **queso parmesano engorda**: ¿Es bueno el queso parmesano para la dieta?; ¿Cuál es el mejor queso para no engordar?; ¿Es dañino el queso parmesano?; ¿Qué es mejor, el queso parmesano o la mozzarella?
+  - **queso parmesano lactosa**: ¿Qué tipo de quesos no tienen lactosa?; ¿El queso Parmesano contiene lactosa?; ¿Por qué el Grana Padano no tiene lactosa?; ¿Cuál es el queso que tiene más lactosa?
+  - **queso parmesano todos los días**: ¿Qué tan sano es comer queso parmesano?; ¿Qué pasa si consumo queso todos los días?; ¿El queso parmesano es malo para el colesterol?; ¿Cuál es el queso más sano para consumir?
