@@ -144,8 +144,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `olio-extravergine-fa-ingrassare`
 - **Ricerche:** l'olio fa ingrassare; quanto olio a dieta; olio crudo o cotto fa ingrassare; olio extravergine tutti i giorni
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (14/12/2026, hl=it):
+  - **l'olio fa ingrassare**: Perché l'olio fa ingrassare?; Quanti cucchiai di olio al giorno per non ingrassare?; L'olio d'oliva fa gonfiare la pancia?; Cosa succede se mangio troppo olio?
+  - **quanto olio a dieta**: Quanto olio in una dieta ipocalorica?; A cosa corrispondono 30 g di olio?; Quante calorie sono 20 g di olio?; Quanti cucchiai d'olio al giorno per dimagrire?
+  - **olio crudo o cotto fa ingrassare**: Qual è l'olio migliore per la dieta?; Perché è meglio l'olio a crudo?; Un cucchiaio di olio extravergine di oliva al giorno fa ingrassare?; L'olio cotto aumenta le calorie?
+  - **olio extravergine tutti i giorni**: È consigliabile bere olio d'oliva tutti i giorni?; Quali sono i sintomi di un eccesso di olio extravergine?; Quali sono gli effetti collaterali dell'olio extravergine di oliva?; Quanto olio extravergine si può mangiare al giorno?
+- **Copertina:** pronta
 - **Prompt copertina:** A hand pouring a measured tablespoon of golden extra virgin olive oil over a fresh salad, olive branch and glass cruet on the table. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
