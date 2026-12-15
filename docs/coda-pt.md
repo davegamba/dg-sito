@@ -156,7 +156,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Spagnolo:** quando sarà pubblicato (`content/es/kefir-beneficios-contraindicaciones.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `kefir-beneficios-contraindicacoes`
 - **Ricerche:** kefir benefícios; kefir faz mal; kefir engorda; kefir de leite ou de água
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (15/12/2026, hl=pt-BR):
+  - **kefir benefícios**: Pode consumir kefir todos os dias?; Qual a maneira correta de consumir kefir?; Qual é a contraindicação do kefir?; O que é melhor, yakult ou kefir?
+  - **kefir faz mal**: Faz bem tomar kefir todos os dias?; Quais os efeitos colaterais do kefir?; O que é melhor, yakult ou kefir?; Quantos dias eu posso deixar o kefir no leite?
+  - **kefir engorda**: O que acontece se tomar kefir todos os dias?; Quais são os efeitos colaterais do kefir?; Como tomar o kefir para emagrecer?; O que é melhor, yakult ou kefir?
+  - **kefir de leite ou de água**: Qual o melhor kefir de leite ou kefir de água?; É saudável comer kefir todos os dias?; O kefir pode causar inchaço na barriga?; Qual o tempo máximo que o kefir pode ficar no leite?
 
 ## 12. atum em lata
 - **Stato:** da fare
@@ -164,7 +168,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Spagnolo:** quando sarà pubblicato (`content/es/atun-en-lata-es-malo.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `atum-em-lata-faz-mal`
 - **Ricerche:** atum em lata faz mal; atum em lata mercúrio; quantas latas de atum por semana; atum ao natural ou no óleo
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (15/12/2026, hl=pt-BR):
+  - **atum em lata faz mal**: É saudável consumir atum em lata?; O que é mais saudável, atum ou sardinha em lata?; Quantas vezes por semana posso comer atum em lata?; O que o atum pode causar?
+  - **atum em lata mercúrio**: Tem mercúrio no atum em lata?; É seguro comer atum em lata?; Qual o atum em lata mais saudável?; Quais alimentos têm muito mercúrio?
+  - **quantas latas de atum por semana**: Quantos ovos equivalem a 1 lata de atum?; É bom comer atum em lata todos os dias?; Qual é mais saudável, a sardinha em lata ou atum em lata?; O atum enlatado é inflamatório?
+  - **atum ao natural ou no óleo**: Qual é o tipo de atum mais saudável?; Qual a melhor forma de consumir atum?; O atum ralado ao natural é saudável?; Quantas vezes por semana é bom comer atum?
 
 ## 13. quanta proteína por dia
 - **Stato:** da fare
