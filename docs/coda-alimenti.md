@@ -29,7 +29,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 2. Pane
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-15 · https://www.davegamba.com/blog/pane-fa-ingrassare
 - **Slug:** `pane-fa-ingrassare`
 - **Ricerche:** il pane fa ingrassare; pane a dieta quale scegliere; pane bianco o integrale; pane la sera fa ingrassare
 - **Domande Google** (06/12/2026, hl=it):
