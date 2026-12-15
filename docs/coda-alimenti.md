@@ -158,8 +158,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `pizza-a-dieta`
 - **Ricerche:** pizza a dieta una volta a settimana; la pizza fa ingrassare; quale pizza a dieta; pizza la sera fa ingrassare
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (15/12/2026, hl=it):
+  - **pizza a dieta una volta a settimana**: Fa male mangiare la pizza una volta a settimana?; Quanta pizza posso mangiare se sono a dieta?; Come mangiare la pizza se si è a dieta?; È possibile mangiare solo pizza per una settimana?
+  - **la pizza fa ingrassare**: Quando si è a dieta si può mangiare la pizza?; Cosa ingrassa di più, la pizza o la pasta?; Perché peso due kg in più dopo aver mangiato la pizza?; Quanta pizza si può mangiare in dieta?
+  - **quale pizza a dieta**: Qual è il tipo di pizza con meno calorie?; Come mangiare la pizza se sei a dieta?; Quali sono le pizze con meno calorie?; Quali pizze dietetiche posso mangiare in pizzeria?
+  - **pizza la sera fa ingrassare**: Qual è meglio mangiare la sera, pasta o pizza?; Quando si è a dieta si può mangiare la pizza?; È consigliabile mangiare la pizza la sera?; Quante volte mangiare la pizza per non ingrassare?
+- **Copertina:** pronta
 - **Prompt copertina:** A couple in their 40s sharing a Neapolitan margherita pizza at a trattoria table, wood oven glow in the background. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
