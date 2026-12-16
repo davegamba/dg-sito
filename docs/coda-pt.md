@@ -86,7 +86,7 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **ômega 3 efeitos colaterais**: O que acontece quando tomamos ômega 3 todos os dias?; O ômega 3 aumenta o risco de AVC?; O ômega 3 é bom para dor nas pernas?; Quantos comprimidos de ômega 3 devo tomar por dia?
 
 ## 6. café da manhã proteico
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-16 · https://www.davegamba.com/pt/cafe-da-manha-proteico
 - **Italiano:** `content/blog/colazione-proteica-cosa-mangiare.mdx` (+ `pancake-proteici.mdx`, ricetta 3)
 - **Spagnolo:** `content/es/desayuno-proteico-tortitas-avena.mdx`
 - **Slug portoghese proposto:** `cafe-da-manha-proteico`

@@ -16,7 +16,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "creatina-a-cosa-serve", es: "creatina-para-que-sirve", pt: "creatina-para-que-serve" },
   // La versione spagnola unisce colazione-proteica e pancake-proteici (ricetta 3):
   // un URL ha una sola gemella per lingua, l'hreflang va sulla colazione.
-  { it: "colazione-proteica-cosa-mangiare", es: "desayuno-proteico-tortitas-avena" },
+  { it: "colazione-proteica-cosa-mangiare", es: "desayuno-proteico-tortitas-avena", pt: "cafe-da-manha-proteico" },
   { it: "omega-3", es: "omega-3-beneficios-efectos-secundarios", pt: "omega-3-para-que-serve" },
   { it: "quante-uova-al-giorno", es: "cuantos-huevos-al-dia", pt: "quantos-ovos-por-dia" },
   { it: "latte-fa-male", es: "la-leche-es-mala", pt: "leite-faz-mal" },
