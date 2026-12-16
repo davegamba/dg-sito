@@ -180,7 +180,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Spagnolo:** quando sarà pubblicato (`content/es/cuantas-proteinas-al-dia.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `quanta-proteina-por-dia`
 - **Ricerche:** quanta proteína por dia; quanta proteína por dia para emagrecer; quanta proteína por dia mulher; quantos gramas de proteína por kg
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (16/12/2026, hl=pt-BR):
+  - **quanta proteína por dia**: Quem tem 70 kg tem que comer quanto de proteína por dia?; Quanta proteína há em 2 ovos?; Como consumir 50 g de proteína por dia?; Como atingir 200 g de proteína por dia?
+  - **quanta proteína por dia para emagrecer**: Quem tem 70 kg tem que comer quanto de proteína por dia?; 30g de proteína equivalem a quantos ovos?; Quantas gramas de proteína por dia para perder gordura?; Como conseguir 100 g de proteína por dia?
+  - **quanta proteína por dia mulher**: Quem tem 70 kg tem que comer quanto de proteína por dia?; Como consumir 50 g de proteína por dia?; Como atingir 200 g de proteína por dia?; Como comer 300 g de proteína por dia?
+  - **quantos gramas de proteína por kg**: Como atingir 200 g de proteína por dia?; Como consumir 50 g de proteína por dia?; Quem tem 70 kg tem que comer quanto de proteína por dia?; Como comer 300 g de proteína por dia?
 - **Note:** nell'articolo `proteina-faz-mal-para-os-rins` c'è già il calcolo g/kg: link e non ripetizione. Mai prescrizioni al singolo lettore.
 
 ## 14. creatina para mulheres
@@ -189,7 +193,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Spagnolo:** quando sarà pubblicato (`content/es/creatina-mujeres.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `creatina-para-mulheres`
 - **Ricerche:** creatina para mulheres; creatina mulher engorda; creatina menopausa; creatina mulher benefícios
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (16/12/2026, hl=pt-BR):
+  - **creatina para mulheres**: O que a creatina faz no corpo feminino?; Uma mulher de 40 anos pode tomar creatina?; Qual o lado negativo da creatina?; A creatina engrossa a voz feminina?
+  - **creatina mulher engorda**: Como fica o corpo da mulher tomando creatina?; Eu comecei a tomar creatina e engordei. Isso é normal?; A creatina ajuda a perder barriga?; O que a creatina faz no rosto?
+  - **creatina menopausa**: É bom tomar creatina depois dos 50 anos?; Qual o melhor suplemento para quem está na menopausa?; Qual a melhor creatina para se tomar na menopausa?; O que a creatina faz no rosto?
+  - **creatina mulher benefícios**: Como fica o corpo da mulher tomando creatina?; O que a creatina faz no rosto?; Qual é o ponto negativo da creatina?; A creatina faz aumentar o peso?
 - **Note:** link a `/pt/creatina-para-que-serve`.
 
 ## 15. pasta de amendoim
