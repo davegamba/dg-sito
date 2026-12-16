@@ -172,8 +172,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `legumi-fanno-ingrassare`
 - **Ricerche:** i legumi fanno ingrassare; legumi a cena; legumi quante volte a settimana; legumi gonfiore
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (16/12/2026, hl=it):
+  - **i legumi fanno ingrassare**: Quali sono i legumi che fanno dimagrire?; Cosa succede se mangio tutti i giorni i legumi?; Qual è il legume più dietetico?; Quali sono i legumi che fanno gonfiare la pancia?
+  - **legumi a cena**: Quali legumi mangiare la sera?; Si possono mangiare i legumi a cena?; Se a pranzo mangio legumi, cosa posso mangiare a cena?; Cosa non associare ai legumi?
+  - **legumi quante volte a settimana**: Cosa comporta mangiare legumi tutti i giorni?; A cosa non abbinare i legumi?; Qual è il legume che fa più bene?; Quante volte alla settimana si possono mangiare i ceci?
+  - **legumi gonfiore**: Quali legumi fanno gonfiare la pancia?; Come evitare il gonfiore dopo i legumi?; Quali legumi fanno più aria?; Quanto dura il gonfiore dai legumi?
+- **Copertina:** pronta
 - **Prompt copertina:** Still life of bowls with chickpeas, lentils and borlotti beans, cooked and dry, on a rustic wooden table with a spoon. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
