@@ -184,7 +184,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
   - **kéfir de leche o de agua**: ¿Qué es mejor, el kéfir de leche o el de agua?; ¿Qué tipo de kéfir es el mejor?; ¿Qué le pasa a mi cuerpo si tomo kéfir de agua todos los días?; ¿Qué es mejor, tomar el kéfir en la noche o en la mañana?
 
 ## 14. atún en lata
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-17
+- **URL:** https://www.davegamba.com/es/atun-en-lata-es-malo
 - **Italiano:** `content/blog/tonno-in-scatola-fa-male.mdx`
 - **Slug spagnolo proposto:** `atun-en-lata-es-malo`
 - **Ricerche:** atún en lata es malo; atún en lata mercurio; cuántas latas de atún a la semana; atún al natural o en aceite
