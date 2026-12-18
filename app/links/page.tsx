@@ -51,7 +51,7 @@ export default function LinksPage() {
     <>
       <style>{`
         html,body{background:#080C0F;overflow-x:hidden;margin:0;padding:0;}
-        body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(0,203,219,0.10) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0;}
+        body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(0,190,219,0.10) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0;}
         .links-page{width:100%;max-width:480px;margin:0 auto;overflow-x:hidden;}
         .yt-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-ms-overflow-style:none;margin:0 -20px;padding-left:20px;padding-right:20px;}
         .yt-scroll::-webkit-scrollbar{display:none;}
@@ -86,7 +86,7 @@ export default function LinksPage() {
           <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "75%", background: "linear-gradient(to top, rgba(8,12,15,1) 0%, rgba(8,12,15,0.9) 35%, rgba(8,12,15,0.5) 65%, transparent 100%)", pointerEvents: "none" }} />
           <div className="hero-content" style={{ position: "absolute", bottom: 14, left: 0, right: 0, zIndex: 2, padding: "0 20px", display: "flex", flexDirection: "column", alignItems: "center" }}>
             <div style={{ fontFamily: "var(--font-dm-serif, 'DM Serif Display', serif)", fontWeight: 600, fontSize: "2.2rem", lineHeight: 1, color: "#fff", letterSpacing: "0.02em", marginBottom: 4 }}>
-              DAVE<span style={{ color: "#00CBDB" }}>GAMBA</span>
+              DAVE<span style={{ color: "#00BEDB" }}>GAMBA</span>
             </div>
             <div style={{ fontSize: "0.64rem", fontWeight: 300, color: "#fff", letterSpacing: "0.13em", textTransform: "uppercase", textAlign: "center", marginBottom: 12 }}>
               Sistema Breve-Intenso-Mirato<br />Per un fisico atletico, asciutto e scolpito.
@@ -112,7 +112,7 @@ export default function LinksPage() {
           <div style={{ margin: "28px 0 28px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
               <span style={{ color: "#ff0000", fontSize: "1rem" }}>▶</span>
-              <a href="https://www.youtube.com/@DaveGambaFitness" style={{ fontFamily: "var(--font-dm-serif, 'DM Serif Display', serif)", fontWeight: 600, fontSize: "1.45rem", color: "#fff", flex: 1, letterSpacing: "0.04em", textDecoration: "none" }}>Canale <span style={{ color: "#00CBDB" }}>Youtube</span></a>
+              <a href="https://www.youtube.com/@DaveGambaFitness" style={{ fontFamily: "var(--font-dm-serif, 'DM Serif Display', serif)", fontWeight: 600, fontSize: "1.45rem", color: "#fff", flex: 1, letterSpacing: "0.04em", textDecoration: "none" }}>Canale <span style={{ color: "#00BEDB" }}>Youtube</span></a>
             </div>
             <div className="yt-scroll">
               {YT_VIDEOS.map((id) => (
@@ -135,9 +135,9 @@ export default function LinksPage() {
           {SHOW_BLOG && (
           <div style={{ margin: "0 0 48px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
-              <span style={{ color: "#00CBDB", fontSize: "1rem" }}>✎</span>
-              <span style={{ fontFamily: "var(--font-dm-serif, 'DM Serif Display', serif)", fontWeight: 600, fontSize: "1.45rem", color: "#fff", flex: 1, letterSpacing: "0.04em" }}>Ultimi articoli dal <span style={{ color: "#00CBDB" }}>Blog</span></span>
-              <Link href="/blog" style={{ fontSize: "0.85rem", color: "#00CBDB", textDecoration: "none" }}>Vai al blog ›</Link>
+              <span style={{ color: "#00BEDB", fontSize: "1rem" }}>✎</span>
+              <span style={{ fontFamily: "var(--font-dm-serif, 'DM Serif Display', serif)", fontWeight: 600, fontSize: "1.45rem", color: "#fff", flex: 1, letterSpacing: "0.04em" }}>Ultimi articoli dal <span style={{ color: "#00BEDB" }}>Blog</span></span>
+              <Link href="/blog" style={{ fontSize: "0.85rem", color: "#00BEDB", textDecoration: "none" }}>Vai al blog ›</Link>
             </div>
             <div className="yt-scroll">
               {articles.map((a) => (
@@ -153,7 +153,7 @@ export default function LinksPage() {
                       </div>
                     )}
                   </div>
-                  <div style={{ fontSize: "0.62rem", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#00CBDB", marginBottom: 4 }}>{a.category}</div>
+                  <div style={{ fontSize: "0.62rem", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", color: "#00BEDB", marginBottom: 4 }}>{a.category}</div>
                   <div style={{ fontFamily: "var(--font-dm-serif, 'DM Serif Display', serif)", fontWeight: 600, fontSize: "0.95rem", color: "#fff", lineHeight: 1.3, letterSpacing: "0.02em" }}>{a.title}</div>
                 </a>
               ))}
@@ -165,7 +165,7 @@ export default function LinksPage() {
 
         {/* LOGO FOOTER */}
         <div style={{ textAlign: "center", marginTop: 8, fontFamily: "var(--font-dm-serif, 'DM Serif Display', serif)", fontWeight: 600, fontSize: "1.3rem", lineHeight: 1, color: "#fff", letterSpacing: "0.02em" }}>
-          DAVE<span style={{ color: "#00CBDB" }}>GAMBA</span>
+          DAVE<span style={{ color: "#00BEDB" }}>GAMBA</span>
         </div>
 
         {/* FOOTER */}

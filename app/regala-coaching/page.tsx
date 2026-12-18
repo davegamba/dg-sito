@@ -44,7 +44,7 @@ export default function RegalaCoachingPage() {
     <>
       <style>{`
         .gc-body{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#fafaf8;overflow-x:hidden;min-height:100vh}
-        .gc-body{--accent:#00CBDB;--gold:#F0C040;--red:#C8102E;--card:#0d1a1e;--card-ft:#0d2028;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525}
+        .gc-body{--accent:#00BEDB;--gold:#F0C040;--red:#C8102E;--card:#0d1a1e;--card-ft:#0d2028;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525}
         .gc-hero{position:relative;width:100%;min-height:78vh;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
         .gc-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
         .gc-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#0a0a0a 0%,rgba(10,10,10,0.8) 45%,rgba(10,10,10,0.2) 100%)}
@@ -63,10 +63,10 @@ export default function RegalaCoachingPage() {
         .gc-quote{max-width:640px;margin:0 auto;text-align:center;font-size:clamp(18px,2.2vw,22px);line-height:1.7;color:var(--gray-3)}
         .gc-quote strong{color:#fff}
         .gc-feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:760px;margin:40px auto 0}
-        .gc-feat div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid rgba(0,203,219,0.18);border-radius:14px;padding:16px 18px;font-size:15px;color:var(--gray-3);line-height:1.5}
+        .gc-feat div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid rgba(0,190,219,0.18);border-radius:14px;padding:16px 18px;font-size:15px;color:var(--gray-3);line-height:1.5}
         .gc-feat span{color:var(--accent);font-weight:700}
         .gc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:44px auto 0;align-items:stretch}
-        .gc-card{position:relative;background:var(--card);border:2px solid rgba(0,203,219,0.4);border-radius:18px;padding:34px 24px 26px;text-align:center;display:flex;flex-direction:column}
+        .gc-card{position:relative;background:var(--card);border:2px solid rgba(0,190,219,0.4);border-radius:18px;padding:34px 24px 26px;text-align:center;display:flex;flex-direction:column}
         .gc-card.best{background:var(--card-ft);border-color:var(--gold)}
         .gc-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#000;background:var(--gold);border-radius:100px;padding:4px 12px;white-space:nowrap}
         .gc-dur{font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent)}
@@ -82,7 +82,7 @@ export default function RegalaCoachingPage() {
         .gc-buy:hover{filter:brightness(1.08)}
         .gc-note{text-align:center;font-size:13px;color:var(--gray-4);margin-top:24px;line-height:1.8}
         .gc-steps{display:flex;flex-direction:column;gap:14px;max-width:660px;margin:40px auto 0}
-        .gc-step{display:flex;gap:20px;align-items:flex-start;background:var(--card);border:1px solid rgba(0,203,219,0.25);border-radius:18px;padding:24px}
+        .gc-step{display:flex;gap:20px;align-items:flex-start;background:var(--card);border:1px solid rgba(0,190,219,0.25);border-radius:18px;padding:24px}
         .gc-step-n{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:40px;font-weight:700;line-height:1;color:var(--gold);width:40px;flex-shrink:0}
         .gc-step-t{font-size:16px;font-weight:700;margin-bottom:4px}
         .gc-step-x{font-size:14px;color:var(--gray-4);line-height:1.6}

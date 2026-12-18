@@ -12,13 +12,13 @@ const CLUB_URL = "https://club.davegamba.com";
 const STYLES = `
   .gz-body { font-family: 'DM Sans', sans-serif; background: #f7f4ef; min-height: 100vh; color: #0a0a0a; }
   .gz-wrap { max-width: 560px; margin: 0 auto; padding: 56px 20px 80px; text-align: center; }
-  .gz-check { width: 72px; height: 72px; border-radius: 50%; background: #00CBDB; color: #fff; font-size: 38px; line-height: 72px; margin: 0 auto 24px; }
+  .gz-check { width: 72px; height: 72px; border-radius: 50%; background: #00BEDB; color: #fff; font-size: 38px; line-height: 72px; margin: 0 auto 24px; }
   .gz-title { font-family: 'DM Serif Display', serif; font-size: 34px; margin: 0 0 8px; }
   .gz-sub { font-size: 15px; color: #666; line-height: 1.6; margin: 0 0 32px; }
   .gz-card { background: #fff; border: 1px solid #e8e2d8; border-radius: 16px; padding: 20px; margin-bottom: 14px; text-align: left; }
   .gz-card h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
   .gz-card p { font-size: 13px; color: #999; margin: 0 0 14px; }
-  .gz-btn { display: inline-block; background: #00CBDB; color: #000; font-weight: 800; font-size: 15px; padding: 12px 22px; border-radius: 12px; text-decoration: none; }
+  .gz-btn { display: inline-block; background: #00BEDB; color: #000; font-weight: 800; font-size: 15px; padding: 12px 22px; border-radius: 12px; text-decoration: none; }
   .gz-note { font-size: 13px; color: #888; margin-top: 24px; line-height: 1.6; }
   .gz-home { display: inline-block; margin-top: 28px; font-size: 14px; color: #888; text-decoration: underline; }
   .gz-fail-title { font-family: 'DM Serif Display', serif; font-size: 30px; margin: 0 0 8px; }

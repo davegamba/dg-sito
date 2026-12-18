@@ -43,7 +43,7 @@ export default function Header() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center select-none shrink-0" style={{
-            background: "linear-gradient(90deg, #00E5F5 0%, #00CBDB 40%, #00AECF 68%, #0077CC 100%)",
+            background: "linear-gradient(90deg, #00D6F5 0%, #00BEDB 40%, #00A3CF 68%, #0077CC 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
@@ -58,7 +58,7 @@ export default function Header() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-white hover:text-[#00C8DB] text-base font-semibold transition-colors duration-200 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
+                className="text-white hover:text-[#00BEDB] text-base font-semibold transition-colors duration-200 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
               >
                 {l.label}
               </Link>
@@ -66,7 +66,7 @@ export default function Header() {
             <Link
               href="https://club.davegamba.com/entra-nel-club"
               className="text-sm font-bold text-white px-5 py-1.5 rounded-full transition-all duration-200 hover:opacity-85 shrink-0"
-              style={{ background: "linear-gradient(135deg, #00C8DB, #00AECF)" }}
+              style={{ background: "linear-gradient(135deg, #00BEDB, #00A3CF)" }}
             >
               DG Athletic Club
             </Link>
@@ -74,7 +74,7 @@ export default function Header() {
 
           {/* Mobile hamburger */}
           <button
-            className="lg:hidden text-white hover:text-[#00C8DB] transition-colors drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="lg:hidden text-white hover:text-[#00BEDB] transition-colors drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] min-w-[44px] min-h-[44px] flex items-center justify-center"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
           >
@@ -106,7 +106,7 @@ export default function Header() {
               href="https://club.davegamba.com/entra-nel-club"
               onClick={() => setOpen(false)}
               className="w-full block text-center text-sm font-bold text-white py-3 rounded-full transition-all duration-200"
-              style={{ background: "linear-gradient(135deg, #00C8DB, #00AECF)" }}
+              style={{ background: "linear-gradient(135deg, #00BEDB, #00A3CF)" }}
             >
               DG Athletic Club
             </Link>

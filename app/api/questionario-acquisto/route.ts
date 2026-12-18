@@ -154,14 +154,14 @@ export async function POST(req: NextRequest) {
       <h2 style="color:#fafaf8;font-size:22px;margin-bottom:4px">Nuovo questionario coaching</h2>
       <p style="color:#9a9a94;font-size:14px;margin-bottom:24px">Ricevuto da davegamba.com/questionario-acquisto</p>
       <table style="width:100%;border-collapse:collapse;background:#161616;border-radius:12px;overflow:hidden;margin-bottom:16px">
-        <tr><td colspan="2" style="padding:10px 12px;background:#00CBDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">01 — Dati</td></tr>
+        <tr><td colspan="2" style="padding:10px 12px;background:#00BEDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">01 — Dati</td></tr>
         ${row("Nome", esc(nome))}
-        ${row("Email", `<a href="mailto:${esc(email)}" style="color:#00CBDB">${esc(email)}</a>`, true)}
+        ${row("Email", `<a href="mailto:${esc(email)}" style="color:#00BEDB">${esc(email)}</a>`, true)}
         ${row("WhatsApp", fe("whatsapp"))}
         ${row("Data di nascita", fe("data_nascita"), true)}
       </table>
       <table style="width:100%;border-collapse:collapse;background:#161616;border-radius:12px;overflow:hidden;margin-bottom:16px">
-        <tr><td colspan="2" style="padding:10px 12px;background:#00CBDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">02/03 — Misure</td></tr>
+        <tr><td colspan="2" style="padding:10px 12px;background:#00BEDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">02/03 — Misure</td></tr>
         ${row("Peso", fe("peso") + " kg")}
         ${row("Altezza", fe("altezza") + " cm", true)}
         ${row("BIA", fe("bia"))}
@@ -170,21 +170,21 @@ export async function POST(req: NextRequest) {
         ${row("Coscia", fe("coscia") + " cm", true)}
       </table>
       <table style="width:100%;border-collapse:collapse;background:#161616;border-radius:12px;overflow:hidden;margin-bottom:16px">
-        <tr><td colspan="2" style="padding:10px 12px;background:#00CBDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">05 — Obiettivo e allenamento</td></tr>
+        <tr><td colspan="2" style="padding:10px 12px;background:#00BEDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">05 — Obiettivo e allenamento</td></tr>
         ${row("Obiettivo", fe("obiettivo"))}
         ${row("Frequenza", fe("frequenza"), true)}
         ${row("Luogo", fe("luogo"))}
         ${row("Allenamento attuale", fe("allenamento_attuale"), true)}
       </table>
       <table style="width:100%;border-collapse:collapse;background:#161616;border-radius:12px;overflow:hidden;margin-bottom:16px">
-        <tr><td colspan="2" style="padding:10px 12px;background:#00CBDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">06 — Alimentazione</td></tr>
+        <tr><td colspan="2" style="padding:10px 12px;background:#00BEDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">06 — Alimentazione</td></tr>
         ${row("Giornata tipo", fe("alimentazione"))}
         ${row("Cibi preferiti", fe("cibi_preferiti"), true)}
       </table>
       <table style="width:100%;border-collapse:collapse;background:#161616;border-radius:12px;overflow:hidden;margin-bottom:16px">
-        <tr><td colspan="2" style="padding:10px 12px;background:#00CBDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">07 — Altro</td></tr>
+        <tr><td colspan="2" style="padding:10px 12px;background:#00BEDB;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">07 — Altro</td></tr>
         ${row("Note", fe("altro"))}
-        ${foto_link ? row("Foto", `<a href="${esc(foto_link)}" style="color:#00CBDB">Visualizza foto →</a>`, true) : ""}
+        ${foto_link ? row("Foto", `<a href="${esc(foto_link)}" style="color:#00BEDB">Visualizza foto →</a>`, true) : ""}
       </table>
       <p style="color:#5a5a55;font-size:12px;margin-top:8px">© DaveGamba.com</p>
     </div>`

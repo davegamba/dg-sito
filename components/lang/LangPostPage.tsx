@@ -206,7 +206,7 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
           <div className="max-w-2xl mx-auto px-4 sm:px-6">
             <div className={post.image ? "-mt-20 relative z-10" : "pt-24"}>
               {post.category && (
-                <span className="inline-block mb-4 text-[10px] font-semibold tracking-widest uppercase text-[#00CBDB] bg-[#00cbdb0f] border border-[#00cbdb22] px-3 py-1 rounded-full">
+                <span className="inline-block mb-4 text-[10px] font-semibold tracking-widest uppercase text-[#00BEDB] bg-[#00BEDB0f] border border-[#00BEDB22] px-3 py-1 rounded-full">
                   {post.category}
                 </span>
               )}
@@ -216,7 +216,7 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
               </h1>
 
               <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[#1a1a1a]">
-                <div className="w-9 h-9 rounded-full bg-[#00cbdb18] flex items-center justify-center text-[#00CBDB] text-sm font-bold flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#00BEDB18] flex items-center justify-center text-[#00BEDB] text-sm font-bold flex-shrink-0">
                   D
                 </div>
                 <div className="flex-1 min-w-0">
@@ -252,9 +252,9 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
                   <ol className="space-y-1.5">
                     {post.toc.map((item) => (
                       <li key={item.id}>
-                        <a href={`#${item.id}`} className="text-sm text-[#444] hover:text-[#00CBDB] transition-colors leading-snug flex items-center gap-1.5 group">
-                          <span className="text-[#00CBDB] text-lg font-bold leading-none">›</span>
-                          <span className="group-hover:text-[#00CBDB] transition-colors">{item.text}</span>
+                        <a href={`#${item.id}`} className="text-sm text-[#444] hover:text-[#00BEDB] transition-colors leading-snug flex items-center gap-1.5 group">
+                          <span className="text-[#00BEDB] text-lg font-bold leading-none">›</span>
+                          <span className="group-hover:text-[#00BEDB] transition-colors">{item.text}</span>
                         </a>
                       </li>
                     ))}

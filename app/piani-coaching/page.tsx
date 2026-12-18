@@ -26,7 +26,7 @@ export default function PianiCoachingPage() {
     <>
       <style>{`
         .pc-body{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#fafaf8;min-height:100vh}
-        :root{--accent:#00CBDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--cyan-card:#0d1a1e;--cyan-card-ft:#0d2028;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525}
+        :root{--accent:#00BEDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--cyan-card:#0d1a1e;--cyan-card-ft:#0d2028;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525}
         .pc-topbar{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
         .pc-logo{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:18px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--white);text-decoration:none}
         .pc-back{font-size:13px;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.2s}
@@ -36,10 +36,10 @@ export default function PianiCoachingPage() {
         .pc-title em{font-style:italic;color:var(--accent)}
         .pc-sub{font-size:16px;color:var(--gray-4);font-weight:300;text-align:center;margin-bottom:48px}
         .pc-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
-        .pc-plan-card{background:var(--cyan-card);border:1px solid rgba(0,203,219,0.2);border-radius:24px;padding:44px 28px 32px;display:flex;flex-direction:column;transition:border-color 0.2s;position:relative;overflow:visible}
-        .pc-plan-card.featured{background:var(--cyan-card-ft);border-color:rgba(0,203,219,0.45)}
-        .pc-plan-card:hover{border-color:rgba(0,203,219,0.35)}
-        .pc-plan-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);background:var(--bg-1);border:1px solid rgba(0,203,219,0.35);border-radius:100px;padding:5px 14px;white-space:nowrap}
+        .pc-plan-card{background:var(--cyan-card);border:1px solid rgba(0,190,219,0.2);border-radius:24px;padding:44px 28px 32px;display:flex;flex-direction:column;transition:border-color 0.2s;position:relative;overflow:visible}
+        .pc-plan-card.featured{background:var(--cyan-card-ft);border-color:rgba(0,190,219,0.45)}
+        .pc-plan-card:hover{border-color:rgba(0,190,219,0.35)}
+        .pc-plan-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);background:var(--bg-1);border:1px solid rgba(0,190,219,0.35);border-radius:100px;padding:5px 14px;white-space:nowrap}
         .pc-plan-badge.featured{color:#000;background:var(--accent);border-color:var(--accent)}
         .pc-plan-duration{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
         .pc-plan-name{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:38px;color:var(--white);margin-bottom:20px;line-height:1}

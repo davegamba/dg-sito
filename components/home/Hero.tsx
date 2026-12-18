@@ -37,7 +37,7 @@ export default function Hero() {
         {/* TESTO */}
         <div className="relative z-10 flex flex-col items-start text-left lg:w-[56%] lg:pb-28">
           <div className="flex items-center gap-3 mb-6">
-            <span className="block w-1 h-5 rounded-sm bg-[#00CBDB]" />
+            <span className="block w-1 h-5 rounded-sm bg-[#00BEDB]" />
             <span className="text-white/80 text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase">
               Dave Gamba · Coach fitness da oltre 15 anni
             </span>
@@ -45,7 +45,7 @@ export default function Hero() {
 
           <h1 className="font-serif text-white" style={{ fontSize: "clamp(2.1rem, 4.4vw, 3.7rem)", lineHeight: 1.08, fontWeight: 600 }}>
             Un fisico atletico, asciutto e scolpito.{" "}
-            <span style={{ color: "#00CBDB" }}>In meno di mezz&apos;ora al giorno.</span>
+            <span style={{ color: "#00BEDB" }}>In meno di mezz&apos;ora al giorno.</span>
           </h1>
 
           <p className="text-[#cccccc] text-lg sm:text-xl leading-snug max-w-xl font-light mt-6">
@@ -65,7 +65,7 @@ export default function Hero() {
               align-items: center;
               justify-content: center;
               gap: 8px;
-              background: linear-gradient(135deg, #00CBDB 0%, #00AECF 55%, #0077CC 100%);
+              background: linear-gradient(135deg, #00BEDB 0%, #00A3CF 55%, #0077CC 100%);
               color: #fff;
               font-weight: 700;
               font-size: 1rem;
@@ -74,15 +74,15 @@ export default function Hero() {
               padding: 18px 40px;
               text-decoration: none;
               transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease;
-              box-shadow: 0 4px 18px rgba(0,203,219,0.25);
+              box-shadow: 0 4px 18px rgba(0,190,219,0.25);
             }
             .btn-quiz-hero:hover {
               transform: translateY(-4px) scale(1.03);
-              box-shadow: 0 16px 40px rgba(0,119,204,0.45), 0 6px 16px rgba(0,203,219,0.35);
+              box-shadow: 0 16px 40px rgba(0,119,204,0.45), 0 6px 16px rgba(0,190,219,0.35);
             }
             .btn-quiz-hero:active {
               transform: translateY(-1px) scale(0.98);
-              box-shadow: 0 4px 12px rgba(0,203,219,0.3);
+              box-shadow: 0 4px 12px rgba(0,190,219,0.3);
             }
             .btn-quiz-hero::after {
               content: '';
@@ -102,10 +102,10 @@ export default function Hero() {
               font-size: 0.95rem;
               text-decoration: none;
               padding-bottom: 3px;
-              border-bottom: 2px solid #00CBDB;
+              border-bottom: 2px solid #00BEDB;
               transition: color 0.2s ease;
             }
-            .hero-link-secondario:hover { color: #00CBDB; }
+            .hero-link-secondario:hover { color: #00BEDB; }
           `}</style>
           <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 w-full sm:w-auto">
             <Link href="/quiz" className="btn-quiz-hero">
@@ -161,7 +161,7 @@ export default function Hero() {
             <div key={label} className="flex items-center gap-5 sm:gap-8">
               {i > 0 && <span className="h-10 w-px bg-white/25" />}
               <div>
-                <div className="font-serif text-3xl sm:text-4xl text-[#00CBDB] leading-none">
+                <div className="font-serif text-3xl sm:text-4xl text-[#00BEDB] leading-none">
                   <AnimatedNumber target={target} suffix={suffix} />
                 </div>
                 <div className="text-white/60 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] mt-2">{label}</div>

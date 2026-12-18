@@ -23,7 +23,7 @@ const BULLETS = [
 ];
 
 const CheckIcon = () => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="#00CBDB">
+  <svg viewBox="0 0 24 24" width={18} height={18} fill="#00BEDB">
     <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
   </svg>
 );
@@ -50,7 +50,7 @@ export default function AddominaliPage() {
           background: "linear-gradient(to top, rgba(8,8,8,1) 18%, rgba(8,8,8,.55) 55%, rgba(8,8,8,.2))",
         }} />
         <div style={{ position: "relative", zIndex: 1, padding: "0 22px 38px" }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".18em", color: "#00CBDB", textTransform: "uppercase", marginBottom: 12 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".18em", color: "#00BEDB", textTransform: "uppercase", marginBottom: 12 }}>
             DG Athletic Club
           </div>
           <h1 style={{
@@ -95,7 +95,7 @@ export default function AddominaliPage() {
             <div key={b.title} style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
               <div style={{
                 width: 36, height: 36, borderRadius: 10,
-                background: "rgba(0,203,219,.12)",
+                background: "rgba(0,190,219,.12)",
                 display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
               }}>
                 <CheckIcon />

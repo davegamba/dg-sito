@@ -15,7 +15,7 @@ export default function ProssimaConElenco({ corrente }: { corrente: number }) {
   const principale = {
     padding: "12px 18px",
     textDecoration: "none",
-    ...(prossima ? { background: "#080C0F", color: "#00CBDB" } : { background: "#00CBDB", color: "#000" }),
+    ...(prossima ? { background: "#080C0F", color: "#00BEDB" } : { background: "#00BEDB", color: "#000" }),
   };
 
   return (
@@ -36,7 +36,7 @@ export default function ProssimaConElenco({ corrente }: { corrente: number }) {
           aria-expanded={aperto}
           aria-label="Tutte le lezioni"
           className="lg:hidden shrink-0 flex flex-col items-center justify-center rounded-r-xl"
-          style={{ background: "#080C0F", color: "#00CBDB", width: 64, borderLeft: "1px solid rgba(255,255,255,0.18)" }}
+          style={{ background: "#080C0F", color: "#00BEDB", width: 64, borderLeft: "1px solid rgba(255,255,255,0.18)" }}
         >
           <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>Tutte</span>
           <span style={{ fontSize: 12, lineHeight: 1, marginTop: 2, transform: aperto ? "rotate(180deg)" : "none", transition: "transform .2s" }}>▾</span>

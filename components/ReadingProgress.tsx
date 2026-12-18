@@ -18,7 +18,7 @@ export default function ReadingProgress() {
 
   return (
     <div
-      className="fixed top-0 left-0 z-[100] h-[3px] bg-[#00CBDB] transition-all duration-100"
+      className="fixed top-0 left-0 z-[100] h-[3px] bg-[#00BEDB] transition-all duration-100"
       style={{ width: `${progress}%` }}
     />
   );

@@ -27,7 +27,7 @@ export default function YoutubeScroll() {
         {/* Header row */}
         <div className="flex items-end justify-between mb-8 gap-4">
           <div>
-            <span className="text-[#00CBDB] text-xs font-semibold tracking-widest uppercase mb-3 block">
+            <span className="text-[#00BEDB] text-xs font-semibold tracking-widest uppercase mb-3 block">
               Unisciti
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-white">
@@ -39,14 +39,14 @@ export default function YoutubeScroll() {
           <div className="flex gap-2 shrink-0">
             <button
               onClick={() => scroll("left")}
-              className="w-10 h-10 rounded-full border border-[#222] flex items-center justify-center text-[#666] hover:text-white hover:border-[#00CBDB] transition-all duration-200"
+              className="w-10 h-10 rounded-full border border-[#222] flex items-center justify-center text-[#666] hover:text-white hover:border-[#00BEDB] transition-all duration-200"
               aria-label="Precedente"
             >
               <ChevronLeft size={18} />
             </button>
             <button
               onClick={() => scroll("right")}
-              className="w-10 h-10 rounded-full border border-[#222] flex items-center justify-center text-[#666] hover:text-white hover:border-[#00CBDB] transition-all duration-200"
+              className="w-10 h-10 rounded-full border border-[#222] flex items-center justify-center text-[#666] hover:text-white hover:border-[#00BEDB] transition-all duration-200"
               aria-label="Successivo"
             >
               <ChevronRight size={18} />
@@ -83,7 +83,7 @@ export default function YoutubeScroll() {
               />
               {/* Overlay play */}
               <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all duration-300 flex items-center justify-center">
-                <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center group-hover:bg-[#00CBDB]/20 group-hover:border-[#00CBDB]/50 transition-all duration-300">
+                <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center group-hover:bg-[#00BEDB]/20 group-hover:border-[#00BEDB]/50 transition-all duration-300">
                   <Play size={22} fill="white" className="text-white ml-1" />
                 </div>
               </div>
@@ -100,7 +100,7 @@ export default function YoutubeScroll() {
           href="https://www.youtube.com/@DaveGambaFitness"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-[#00CBDB] text-sm font-medium hover:gap-3 transition-all duration-200"
+          className="inline-flex items-center gap-2 text-[#00BEDB] text-sm font-medium hover:gap-3 transition-all duration-200"
         >
           Vai al canale YouTube
           <ChevronRight size={16} />

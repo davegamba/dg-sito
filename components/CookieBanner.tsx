@@ -141,7 +141,7 @@ export default function CookieBanner() {
     >
       <p style={{ color: "#aaa", fontSize: "13px", margin: 0, lineHeight: 1.5, flex: "1 1 280px", maxWidth: 600 }}>
         Questo sito usa cookie tecnici e di profilazione (Meta Pixel, Google Analytics) per migliorare l&apos;esperienza e mostrare contenuti pertinenti.{" "}
-        <Link href="/privacy" style={{ color: "#00CBDB", textDecoration: "underline" }}>
+        <Link href="/privacy" style={{ color: "#00BEDB", textDecoration: "underline" }}>
           Privacy policy
         </Link>
       </p>
@@ -149,7 +149,7 @@ export default function CookieBanner() {
         <button
           onClick={reject}
           style={{
-            background: "#00CBDB",
+            background: "#00BEDB",
             border: "none",
             color: "#000",
             fontWeight: 700,
@@ -164,7 +164,7 @@ export default function CookieBanner() {
         <button
           onClick={accept}
           style={{
-            background: "#00CBDB",
+            background: "#00BEDB",
             border: "none",
             color: "#000",
             fontWeight: 700,

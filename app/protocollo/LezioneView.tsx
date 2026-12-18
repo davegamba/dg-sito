@@ -18,7 +18,7 @@ export default function LezioneView({ lezione }: { lezione: Lezione }) {
 
         {/* Testata scura */}
         <div className="text-center px-4 sm:px-6 pb-[30px] lg:pb-[64px]" style={{ background: "#080C0F", paddingTop: 92 }}>
-          <span className="text-[#00CBDB] text-xs font-semibold tracking-[0.2em] uppercase block mb-3">#{lezione.numero} {lezione.nomeBreve}</span>
+          <span className="text-[#00BEDB] text-xs font-semibold tracking-[0.2em] uppercase block mb-3">#{lezione.numero} {lezione.nomeBreve}</span>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white" style={{ lineHeight: 1.1 }}>Protocollo Dimagrimento con Dave Gamba</h1>
           <p className="text-white/60 mt-3 text-base sm:text-lg">La mappa completa in 7 step per un fisico atletico, asciutto e scolpito</p>
         </div>
@@ -42,15 +42,15 @@ export default function LezioneView({ lezione }: { lezione: Lezione }) {
                   className="flex flex-col items-center justify-center rounded-2xl"
                   style={{ aspectRatio: "16 / 9", background: "radial-gradient(ellipse at 50% 40%, #1a2428 0%, #0a0e10 75%)", border: "1px solid rgba(255,255,255,0.08)" }}
                 >
-                  <div className="flex items-center justify-center rounded-full" style={{ width: 72, height: 72, background: "rgba(0,203,219,0.14)", border: "1.5px solid rgba(0,203,219,0.55)" }}>
-                    <span style={{ width: 0, height: 0, borderStyle: "solid", borderWidth: "11px 0 11px 18px", borderColor: "transparent transparent transparent #00CBDB", marginLeft: 4 }} />
+                  <div className="flex items-center justify-center rounded-full" style={{ width: 72, height: 72, background: "rgba(0,190,219,0.14)", border: "1.5px solid rgba(0,190,219,0.55)" }}>
+                    <span style={{ width: 0, height: 0, borderStyle: "solid", borderWidth: "11px 0 11px 18px", borderColor: "transparent transparent transparent #00BEDB", marginLeft: 4 }} />
                   </div>
                   <span className="mt-4 text-sm font-semibold tracking-wide text-white/70">Video in arrivo</span>
                 </div>
               )}
 
               <div style={{ marginTop: 22 }}>
-                <div className="text-xs font-semibold tracking-[0.18em] uppercase mb-2" style={{ color: "#0099a8" }}>
+                <div className="text-xs font-semibold tracking-[0.18em] uppercase mb-2" style={{ color: "#008FA8" }}>
                   {lezione.numero === 0 ? "Presentazione" : `Lezione ${lezione.numero} di 7`}
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl" style={{ lineHeight: 1.2, color: "#0a0a0a" }}>{lezione.titolo}</h2>

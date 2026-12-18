@@ -236,13 +236,13 @@ const CTA_CATALOG: Record<string, CtaCard> = {
   // Card "sfida" rimossa il 04/08/2026 — Sfida Estiva chiusa.
   club: {
     badge: "Tutti gli strumenti",
-    badgeColor: "#00CBDB",
+    badgeColor: "#00BEDB",
     title: "DG Athletic<br />Club",
     price: "€19/mese",
     href: "https://club.davegamba.com/entra-nel-club",
     img: "https://pub-7d3698aed8524dc8aa7cc9808575f501.r2.dev/sfondo-links-1.jpeg",
     cta: "Entra nel Club →",
-    accent: "#00CBDB",
+    accent: "#00BEDB",
     ponte: "Queste tre mosse sono tue: applicale da domani.<br /><br />La parte difficile non è saperle. È portarle avanti per mesi, nell'ordine giusto, anche nelle settimane in cui non hai voglia.<br /><br /><strong>Quella struttura è esattamente quello che trovi nel Club.</strong>",
   },
   coaching: {
@@ -390,14 +390,14 @@ export default function QuizFisicoPage() {
           // Ancorato in alto, non centrato: con la foto in fondo il blocco
           // centrato spingeva la foto sotto la piega. Cosi' ci sta tutto.
           <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", padding: "16px 24px 20px", textAlign: "center", position: "relative" }}>
-            <div style={{ position: "fixed", top: 0, left: "50%", transform: "translateX(-50%)", width: 800, height: 500, background: "radial-gradient(ellipse at center,rgba(0,203,219,0.08) 0%,transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
+            <div style={{ position: "fixed", top: 0, left: "50%", transform: "translateX(-50%)", width: 800, height: 500, background: "radial-gradient(ellipse at center,rgba(0,190,219,0.08) 0%,transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
             <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 480 }}>
               <p style={{ fontFamily: "var(--font-dm-serif,'DM Serif Display',serif)", fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase", color: "#9a9a94", marginBottom: 14 }}>DaveGamba.com</p>
-              <div style={{ display: "inline-block", background: "rgba(0,203,219,0.1)", color: "#00CBDB", fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", padding: "6px 16px", borderRadius: 100, border: "1px solid rgba(0,203,219,0.2)", marginBottom: 14 }}>
+              <div style={{ display: "inline-block", background: "rgba(0,190,219,0.1)", color: "#00BEDB", fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", padding: "6px 16px", borderRadius: 100, border: "1px solid rgba(0,190,219,0.2)", marginBottom: 14 }}>
                 Quiz Gratuito · 2 Minuti
               </div>
               <h1 style={{ fontFamily: "var(--font-dm-serif,'DM Serif Display',serif)", fontSize: "clamp(38px,8vw,62px)", lineHeight: 1.05, letterSpacing: "-0.02em", marginBottom: 14, fontWeight: 800 }}>
-                Scopri il tuo<br /><em style={{ fontStyle: "italic", color: "#00CBDB" }}>Profilo Fisico</em>
+                Scopri il tuo<br /><em style={{ fontStyle: "italic", color: "#00BEDB" }}>Profilo Fisico</em>
               </h1>
               <p style={{ fontSize: 16, color: "#9a9a94", fontWeight: 300, lineHeight: 1.65, marginBottom: 18 }}>
                 6 domande per capire dove sei adesso<br />e qual è il piano giusto per il tuo fisico.
@@ -405,13 +405,13 @@ export default function QuizFisicoPage() {
               <div style={{ display: "flex", gap: 14, justifyContent: "center", marginBottom: 18 }}>
                 {[{ v: "3.000+", l: "Clienti seguiti" }, { v: "15+", l: "Anni di esperienza" }, { v: "2 min", l: "Per il tuo profilo" }].map(s => (
                   <div key={s.l} style={{ textAlign: "center" }}>
-                    <strong style={{ display: "block", fontSize: 22, fontWeight: 700, color: "#00CBDB", marginBottom: 4 }}>{s.v}</strong>
+                    <strong style={{ display: "block", fontSize: 22, fontWeight: 700, color: "#00BEDB", marginBottom: 4 }}>{s.v}</strong>
                     <span style={{ fontSize: 12, color: "#5a5a55" }}>{s.l}</span>
                   </div>
                 ))}
               </div>
               <button onClick={() => setScreen("quiz")}
-                style={{ display: "inline-block", background: "#00CBDB", color: "#0a0a0a", fontSize: 16, fontWeight: 700, padding: "18px 48px", borderRadius: 12, border: "none", cursor: "pointer", width: "100%", maxWidth: 360, letterSpacing: "0.01em", transition: "all 0.2s" }}>
+                style={{ display: "inline-block", background: "#00BEDB", color: "#0a0a0a", fontSize: 16, fontWeight: 700, padding: "18px 48px", borderRadius: 12, border: "none", cursor: "pointer", width: "100%", maxWidth: 360, letterSpacing: "0.01em", transition: "all 0.2s" }}>
                 Inizia il Quiz →
               </button>
               <p style={{ fontSize: 11, color: "#5a5a55", marginTop: 16, lineHeight: 1.5 }}>
@@ -443,7 +443,7 @@ export default function QuizFisicoPage() {
             <div style={{ padding: "20px 24px 0", marginBottom: 8 }}>
               <div style={{ fontSize: 12, color: "#9a9a94", marginBottom: 8, fontWeight: 500 }}>{pct}% Completato</div>
               <div style={{ height: 6, background: "#1e1e1c", borderRadius: 100, position: "relative", overflow: "visible" }}>
-                <div style={{ height: "100%", background: "linear-gradient(90deg,#00CBDB,#f5c842)", borderRadius: 100, width: `${pct}%`, transition: "width 0.4s ease", position: "relative" }}>
+                <div style={{ height: "100%", background: "linear-gradient(90deg,#00BEDB,#f5c842)", borderRadius: 100, width: `${pct}%`, transition: "width 0.4s ease", position: "relative" }}>
                   <div style={{ position: "absolute", right: -6, top: "50%", transform: "translateY(-50%)", width: 14, height: 14, background: "#f5c842", borderRadius: "50%", border: "2px solid #0a0a0a" }} />
                 </div>
               </div>
@@ -455,7 +455,7 @@ export default function QuizFisicoPage() {
                 style={{ background: "none", border: "none", color: "#9a9a94", fontSize: 13, fontWeight: 500, cursor: step > 1 ? "pointer" : "default", display: "flex", alignItems: "center", gap: 6, padding: 0, opacity: step === 1 ? 0.3 : 1, pointerEvents: step === 1 ? "none" : "auto", letterSpacing: "0.04em", textTransform: "uppercase" }}>
                 ← BACK
               </button>
-              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#00CBDB" }}>
+              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#00BEDB" }}>
                 STEP {step} OF {STEPS.length}
               </span>
             </div>
@@ -476,11 +476,11 @@ export default function QuizFisicoPage() {
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                   {currentStepData.options.map(opt => (
                     <div key={opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
-                      style={{ position: "relative", borderRadius: 12, overflow: "hidden", cursor: "pointer", border: `2px solid ${answers[currentStepData.key] === opt.value ? "#00CBDB" : "transparent"}`, transition: "all 0.2s", background: "#1a1a18", aspectRatio: "1/1" }}>
+                      style={{ position: "relative", borderRadius: 12, overflow: "hidden", cursor: "pointer", border: `2px solid ${answers[currentStepData.key] === opt.value ? "#00BEDB" : "transparent"}`, transition: "all 0.2s", background: "#1a1a18", aspectRatio: "1/1" }}>
                       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: opt.gradient }}>
                         <span style={{ fontSize: 52 }}>{opt.icon}</span>
                       </div>
-                      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent,rgba(0,0,0,0.88))", padding: "32px 14px 14px", fontSize: 14, fontWeight: 600, color: answers[currentStepData.key] === opt.value ? "#00CBDB" : "#fafaf8", lineHeight: 1.3, textAlign: "center" }}>
+                      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent,rgba(0,0,0,0.88))", padding: "32px 14px 14px", fontSize: 14, fontWeight: 600, color: answers[currentStepData.key] === opt.value ? "#00BEDB" : "#fafaf8", lineHeight: 1.3, textAlign: "center" }}>
                         {opt.label}
                       </div>
                     </div>
@@ -498,7 +498,7 @@ export default function QuizFisicoPage() {
                     const sel = answers[currentStepData.key] === opt.value;
                     return (
                       <div key={opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
-                        style={{ position: "relative", borderRadius: 16, overflow: "hidden", cursor: "pointer", border: `2px solid ${sel ? "#00CBDB" : "transparent"}`, transition: "all 0.2s", background: "#1a1a18", aspectRatio: "16/7" }}>
+                        style={{ position: "relative", borderRadius: 16, overflow: "hidden", cursor: "pointer", border: `2px solid ${sel ? "#00BEDB" : "transparent"}`, transition: "all 0.2s", background: "#1a1a18", aspectRatio: "16/7" }}>
                         {/* Background: foto reale o gradiente/emoji.
                             "center 25%" e non "center top": il taglio largo su una
                             foto verticale, ancorato in alto, tagliava le teste. */}
@@ -510,11 +510,11 @@ export default function QuizFisicoPage() {
                           </div>
                         )}
                         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.2) 55%,transparent 100%)" }} />
-                        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "26px 18px 14px", fontSize: 17, fontWeight: 600, color: sel ? "#00CBDB" : "#fafaf8", lineHeight: 1.25, textAlign: "left" }}>
+                        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "26px 18px 14px", fontSize: 17, fontWeight: 600, color: sel ? "#00BEDB" : "#fafaf8", lineHeight: 1.25, textAlign: "left" }}>
                           {opt.label}
                         </div>
                         {sel && (
-                          <div style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: "50%", background: "#00CBDB", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <div style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: "50%", background: "#00BEDB", display: "flex", alignItems: "center", justifyContent: "center" }}>
                             <span style={{ color: "#0a0a0a", fontSize: 11, fontWeight: 700 }}>✓</span>
                           </div>
                         )}
@@ -532,8 +532,8 @@ export default function QuizFisicoPage() {
                       const sel = checkboxAnswers.includes(opt.value);
                       return (
                         <div key={opt.value} onClick={() => toggleCheckbox(currentStepData.key, opt.value)}
-                          style={{ display: "flex", alignItems: "center", gap: 14, background: sel ? "rgba(0,203,219,0.06)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00CBDB" : "#222220"}`, borderRadius: 12, padding: "16px 18px", cursor: "pointer", transition: "all 0.2s", fontSize: 15, color: sel ? "#fafaf8" : "#e4e4e0", lineHeight: 1.5 }}>
-                          <div style={{ width: 20, height: 20, borderRadius: 5, border: `1.5px solid ${sel ? "#00CBDB" : "#5a5a55"}`, background: sel ? "#00CBDB" : "transparent", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.2s" }}>
+                          style={{ display: "flex", alignItems: "center", gap: 14, background: sel ? "rgba(0,190,219,0.06)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00BEDB" : "#222220"}`, borderRadius: 12, padding: "16px 18px", cursor: "pointer", transition: "all 0.2s", fontSize: 15, color: sel ? "#fafaf8" : "#e4e4e0", lineHeight: 1.5 }}>
+                          <div style={{ width: 20, height: 20, borderRadius: 5, border: `1.5px solid ${sel ? "#00BEDB" : "#5a5a55"}`, background: sel ? "#00BEDB" : "transparent", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.2s" }}>
                             {sel && <span style={{ color: "#0a0a0a", fontSize: 12, fontWeight: 700 }}>✓</span>}
                           </div>
                           <span>{opt.label}</span>
@@ -542,7 +542,7 @@ export default function QuizFisicoPage() {
                     })}
                   </div>
                   <button onClick={() => hasCheckboxSelection && advance()}
-                    style={{ marginTop: 24, width: "100%", background: "#00CBDB", color: "#0a0a0a", fontSize: 15, fontWeight: 700, padding: 17, borderRadius: 12, border: "none", cursor: hasCheckboxSelection ? "pointer" : "default", opacity: hasCheckboxSelection ? 1 : 0.4, pointerEvents: hasCheckboxSelection ? "auto" : "none", transition: "all 0.2s" }}>
+                    style={{ marginTop: 24, width: "100%", background: "#00BEDB", color: "#0a0a0a", fontSize: 15, fontWeight: 700, padding: 17, borderRadius: 12, border: "none", cursor: hasCheckboxSelection ? "pointer" : "default", opacity: hasCheckboxSelection ? 1 : 0.4, pointerEvents: hasCheckboxSelection ? "auto" : "none", transition: "all 0.2s" }}>
                     Continua →
                   </button>
                 </>
@@ -555,7 +555,7 @@ export default function QuizFisicoPage() {
                     const sel = answers[currentStepData.key] === opt.value;
                     return (
                       <button key={opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
-                        style={{ background: sel ? "rgba(0,203,219,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00CBDB" : "#222220"}`, borderRadius: 12, color: sel ? "#fafaf8" : "#e4e4e0", fontFamily: "inherit", fontSize: 15, fontWeight: 400, padding: "17px 20px", cursor: "pointer", transition: "all 0.2s", textAlign: "left" }}>
+                        style={{ background: sel ? "rgba(0,190,219,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00BEDB" : "#222220"}`, borderRadius: 12, color: sel ? "#fafaf8" : "#e4e4e0", fontFamily: "inherit", fontSize: 15, fontWeight: 400, padding: "17px 20px", cursor: "pointer", transition: "all 0.2s", textAlign: "left" }}>
                         {opt.label}
                       </button>
                     );
@@ -570,8 +570,8 @@ export default function QuizFisicoPage() {
                     const sel = answers[currentStepData.key] === opt.value;
                     return (
                       <div key={opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
-                        style={{ display: "flex", alignItems: "center", gap: 20, background: sel ? "rgba(0,203,219,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00CBDB" : "#222220"}`, borderRadius: 12, padding: "20px 22px", cursor: "pointer", transition: "all 0.2s" }}>
-                        <div style={{ width: 44, height: 44, borderRadius: "50%", border: `2px solid ${sel ? "#00CBDB" : "rgba(0,203,219,0.55)"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 700, color: "#00CBDB", flexShrink: 0, transition: "all 0.2s" }}>
+                        style={{ display: "flex", alignItems: "center", gap: 20, background: sel ? "rgba(0,190,219,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00BEDB" : "#222220"}`, borderRadius: 12, padding: "20px 22px", cursor: "pointer", transition: "all 0.2s" }}>
+                        <div style={{ width: 44, height: 44, borderRadius: "50%", border: `2px solid ${sel ? "#00BEDB" : "rgba(0,190,219,0.55)"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 700, color: "#00BEDB", flexShrink: 0, transition: "all 0.2s" }}>
                           {opt.num}
                         </div>
                         <div>
@@ -594,13 +594,13 @@ export default function QuizFisicoPage() {
             <div style={{ padding: "20px 0 0", marginBottom: 8 }}>
               <div style={{ fontSize: 12, color: "#9a9a94", marginBottom: 8, fontWeight: 500 }}>Il tuo piano è quasi pronto</div>
               <div style={{ height: 6, background: "#1e1e1c", borderRadius: 100 }}>
-                <div style={{ height: "100%", background: "linear-gradient(90deg,#00CBDB,#f5c842)", borderRadius: 100, width: "100%", position: "relative" }}>
+                <div style={{ height: "100%", background: "linear-gradient(90deg,#00BEDB,#f5c842)", borderRadius: 100, width: "100%", position: "relative" }}>
                   <div style={{ position: "absolute", right: -6, top: "50%", transform: "translateY(-50%)", width: 14, height: 14, background: "#f5c842", borderRadius: "50%", border: "2px solid #0a0a0a" }} />
                 </div>
               </div>
             </div>
             <div style={{ paddingTop: 40, textAlign: "center" }}>
-              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#00CBDB", marginBottom: 14, display: "block" }}>Step Finale</span>
+              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#00BEDB", marginBottom: 14, display: "block" }}>Step Finale</span>
               <h2 style={{ fontFamily: "var(--font-dm-serif,'DM Serif Display',serif)", fontSize: "clamp(32px,8vw,46px)", lineHeight: 1.1, marginBottom: 10, fontWeight: 800 }}>
                 Il tuo profilo è pronto 🔥
               </h2>
@@ -615,7 +615,7 @@ export default function QuizFisicoPage() {
                 <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" autoComplete="email" required
                   style={{ width: "100%", height: 52, padding: "0 18px", background: "rgba(255,255,255,0.05)", border: "1px solid #222220", borderRadius: 12, color: "#fafaf8", fontFamily: "inherit", fontSize: 16, outline: "none", textAlign: "left" }} />
                 <button type="submit" disabled={submitting}
-                  style={{ width: "100%", background: "#00CBDB", color: "#0a0a0a", fontFamily: "inherit", fontSize: 16, fontWeight: 700, padding: 18, borderRadius: 12, border: "none", cursor: "pointer", marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: submitting ? 0.7 : 1 }}>
+                  style={{ width: "100%", background: "#00BEDB", color: "#0a0a0a", fontFamily: "inherit", fontSize: 16, fontWeight: 700, padding: 18, borderRadius: 12, border: "none", cursor: "pointer", marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: submitting ? 0.7 : 1 }}>
                   {submitting ? "Un momento..." : "Mostrami il mio profilo →"}
                 </button>
               </form>
@@ -657,7 +657,7 @@ export default function QuizFisicoPage() {
 
                     {/* Chip a meta' del blocco sfocato: si vede subito, senza scrollare. */}
                     <div style={{ position: "absolute", left: 0, right: 0, top: "42%", textAlign: "center", pointerEvents: "none" }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "rgba(0,203,219,0.12)", border: "1px solid rgba(0,203,219,0.35)", color: "#00CBDB", fontSize: 13, fontWeight: 600, padding: "9px 18px", borderRadius: 100, boxShadow: "0 4px 20px rgba(0,0,0,0.6)" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "rgba(0,190,219,0.12)", border: "1px solid rgba(0,190,219,0.35)", color: "#00BEDB", fontSize: 13, fontWeight: 600, padding: "9px 18px", borderRadius: 100, boxShadow: "0 4px 20px rgba(0,0,0,0.6)" }}>
                         🔒 Inserisci la mail qui sopra per leggerlo
                       </span>
                     </div>
@@ -677,7 +677,7 @@ export default function QuizFisicoPage() {
               .riga-analisi { opacity: 0; animation: comparso 0.45s ease forwards; }
             `}</style>
 
-            <div style={{ width: 54, height: 54, borderRadius: "50%", border: "3px solid rgba(0,203,219,0.18)", borderTopColor: "#00CBDB", animation: "giraCerchio 0.85s linear infinite", marginBottom: 30 }} />
+            <div style={{ width: 54, height: 54, borderRadius: "50%", border: "3px solid rgba(0,190,219,0.18)", borderTopColor: "#00BEDB", animation: "giraCerchio 0.85s linear infinite", marginBottom: 30 }} />
 
             <p style={{ fontFamily: "var(--font-dm-serif,'DM Serif Display',serif)", fontSize: "clamp(24px,6vw,32px)", lineHeight: 1.15, fontWeight: 800, marginBottom: 26 }}>
               Sto analizzando<br />le tue risposte
@@ -687,7 +687,7 @@ export default function QuizFisicoPage() {
               {RIGHE_ANALISI.map((riga, i) => (
                 <div key={riga} className="riga-analisi"
                   style={{ animationDelay: `${i * 0.7}s`, display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "#c8c8c4" }}>
-                  <span style={{ color: "#00CBDB", fontWeight: 700 }}>✓</span>
+                  <span style={{ color: "#00BEDB", fontWeight: 700 }}>✓</span>
                   {riga}
                 </div>
               ))}
@@ -701,7 +701,7 @@ export default function QuizFisicoPage() {
             {/* Hero risultato */}
             <div style={{ textAlign: "center", padding: "48px 0 40px" }}>
               <span style={{ fontSize: 64, marginBottom: 16, display: "block" }}>{profile.icon}</span>
-              <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#00CBDB", marginBottom: 12, display: "block" }}>Il tuo Profilo Fisico</span>
+              <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#00BEDB", marginBottom: 12, display: "block" }}>Il tuo Profilo Fisico</span>
               <h2 style={{ fontFamily: "var(--font-dm-serif,'DM Serif Display',serif)", fontSize: "clamp(34px,7vw,52px)", lineHeight: 1.05, marginBottom: 16, fontWeight: 900 }}>{profile.name}</h2>
               <p style={{ fontSize: 16, color: "#9a9a94", fontWeight: 300, lineHeight: 1.65, maxWidth: 400, margin: "0 auto" }}>{profile.tagline}</p>
             </div>
@@ -724,12 +724,12 @@ export default function QuizFisicoPage() {
             </div>
 
             {/* Card tips */}
-            <div style={{ background: "linear-gradient(135deg,rgba(0,203,219,0.07) 0%,rgba(0,203,219,0.02) 100%)", border: "1px solid rgba(0,203,219,0.2)", borderRadius: 16, padding: 28, marginBottom: 14 }}>
-              <h3 style={{ fontSize: 18, fontWeight: 800, color: "#00CBDB", marginBottom: 14, display: "block" }}>✅ 3 mosse da applicare subito</h3>
+            <div style={{ background: "linear-gradient(135deg,rgba(0,190,219,0.07) 0%,rgba(0,190,219,0.02) 100%)", border: "1px solid rgba(0,190,219,0.2)", borderRadius: 16, padding: 28, marginBottom: 14 }}>
+              <h3 style={{ fontSize: 18, fontWeight: 800, color: "#00BEDB", marginBottom: 14, display: "block" }}>✅ 3 mosse da applicare subito</h3>
               <ul style={{ listStyle: "none", display: "grid", gap: 14 }}>
                 {profile.tips.map((tip, i) => (
                   <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 14, fontSize: 15, color: "#e4e4e0", lineHeight: 1.6 }}>
-                    <span style={{ width: 26, height: 26, borderRadius: "50%", border: "1.5px solid #00CBDB", color: "#00CBDB", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 }}>{i + 1}</span>
+                    <span style={{ width: 26, height: 26, borderRadius: "50%", border: "1.5px solid #00BEDB", color: "#00BEDB", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 }}>{i + 1}</span>
                     <span dangerouslySetInnerHTML={{ __html: tip }} />
                   </li>
                 ))}

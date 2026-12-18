@@ -32,7 +32,7 @@ export default function NotFound() {
             fontSize: 13,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#00CBDE",
+            color: "#00BEDE",
             fontWeight: 700,
             margin: 0,
           }}
@@ -50,7 +50,7 @@ export default function NotFound() {
           <Link
             href="/"
             style={{
-              background: "#00CBDE",
+              background: "#00BEDE",
               color: "#000",
               fontWeight: 700,
               fontSize: 15,

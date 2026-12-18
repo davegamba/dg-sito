@@ -365,7 +365,7 @@ export function VideoYoutube({
               <p className="max-w-md text-base font-semibold text-white sm:text-lg">{ctaSopra}</p>
               <a
                 href={ctaLink}
-                className="rounded-full bg-[#00C8DB] px-6 py-3 text-sm font-bold text-black transition hover:brightness-110 sm:text-base"
+                className="rounded-full bg-[#00BEDB] px-6 py-3 text-sm font-bold text-black transition hover:brightness-110 sm:text-base"
               >
                 {ctaTesto}
               </a>
@@ -394,8 +394,8 @@ export function VideoYoutube({
                 value={tempo}
                 onChange={(e) => cerca(Number(e.target.value))}
                 aria-label="Avanzamento del video"
-                className="h-1 w-full cursor-pointer appearance-none rounded-full accent-[#00C8DB]"
-                style={{ background: `linear-gradient(to right, #00C8DB ${percentuale}%, rgba(255,255,255,.3) ${percentuale}%)` }}
+                className="h-1 w-full cursor-pointer appearance-none rounded-full accent-[#00BEDB]"
+                style={{ background: `linear-gradient(to right, #00BEDB ${percentuale}%, rgba(255,255,255,.3) ${percentuale}%)` }}
               />
               <div className="mt-1.5 flex items-center gap-3 text-white">
                 <button type="button" onClick={playPausa} aria-label={inCorso ? "Pausa" : "Riproduci"} className="p-1">
@@ -430,7 +430,7 @@ export function VideoYoutube({
 // ── Icone ────────────────────────────────────────────────────────────────
 function BottonePlay() {
   return (
-    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#00C8DB] shadow-lg shadow-black/40 transition group-hover:scale-105 sm:h-20 sm:w-20">
+    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#00BEDB] shadow-lg shadow-black/40 transition group-hover:scale-105 sm:h-20 sm:w-20">
       <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-black sm:h-8 sm:w-8" aria-hidden="true">
         <path d="M8 5v14l11-7z" />
       </svg>
@@ -438,7 +438,7 @@ function BottonePlay() {
   );
 }
 function Rotella() {
-  return <span className="block h-12 w-12 animate-spin rounded-full border-4 border-white/30 border-t-[#00C8DB]" />;
+  return <span className="block h-12 w-12 animate-spin rounded-full border-4 border-white/30 border-t-[#00BEDB]" />;
 }
 const ic = "h-5 w-5 fill-current";
 function IconaPlay() {

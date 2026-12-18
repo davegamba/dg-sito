@@ -89,8 +89,8 @@ export default function MobileBottomBar() {
         background: "rgba(0, 18, 22, 0.38)",
         backdropFilter: "blur(20px) saturate(1.8)",
         WebkitBackdropFilter: "blur(20px) saturate(1.8)",
-        border: "1.5px solid rgba(0, 203, 219, 0.45)",
-        boxShadow: "0 8px 32px rgba(0,0,0,0.45), 0 0 0 0.5px rgba(0,203,219,0.1) inset",
+        border: "1.5px solid rgba(0,190,219, 0.45)",
+        boxShadow: "0 8px 32px rgba(0,0,0,0.45), 0 0 0 0.5px rgba(0,190,219,0.1) inset",
       }}
     >
       <div className="flex items-center w-full">

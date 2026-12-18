@@ -105,7 +105,7 @@ export default function LoginPage() {
           width: 100%;
           background: rgba(255,255,255,0.80);
           backdrop-filter: blur(28px);
-          border: 1.5px solid rgba(0,203,219,0.45);
+          border: 1.5px solid rgba(0,190,219,0.45);
           border-radius: 24px;
           padding: 32px 28px;
           box-shadow: 0 4px 32px rgba(0,0,0,0.07);
@@ -127,7 +127,7 @@ export default function LoginPage() {
         }
         .lg-label {
           display: block;
-          color: rgba(0,203,219,0.9);
+          color: rgba(0,190,219,0.9);
           font-size: 10px;
           letter-spacing: 0.18em;
           text-transform: uppercase;
@@ -138,7 +138,7 @@ export default function LoginPage() {
           width: 100%;
           padding: 14px 16px;
           background: rgba(255,255,255,0.85);
-          border: 1px solid rgba(0,203,219,0.35);
+          border: 1px solid rgba(0,190,219,0.35);
           border-radius: 12px;
           color: #0A1A20;
           font-size: 16px;
@@ -148,12 +148,12 @@ export default function LoginPage() {
           transition: border-color 0.2s;
         }
         .lg-input::placeholder { color: rgba(10,26,32,0.35); }
-        .lg-input:focus { border-color: rgba(0,203,219,0.75); }
+        .lg-input:focus { border-color: rgba(0,190,219,0.75); }
 
         .lg-btn {
           width: 100%;
           padding: 16px;
-          background: linear-gradient(135deg, #00CBDB 0%, #00AECF 55%, #0077CC 100%);
+          background: linear-gradient(135deg, #00BEDB 0%, #00A3CF 55%, #0077CC 100%);
           border: none;
           border-radius: 12px;
           color: #fff;
@@ -206,7 +206,7 @@ export default function LoginPage() {
           text-align: center;
           line-height: 1.6;
         }
-        .lg-footer a { color: #00CBDB; text-decoration: none; font-weight: 700; }
+        .lg-footer a { color: #00BEDB; text-decoration: none; font-weight: 700; }
         .lg-footer a:hover { color: #0077CC; }
       `}</style>
 

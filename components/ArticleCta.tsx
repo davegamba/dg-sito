@@ -13,7 +13,7 @@ interface ArticleCtaProps {
 // Layer ciano: quasi pieno sulla destra (sfondo per il testo), sfuma solo
 // nell'ultimo tratto a sinistra per lasciar vedere il soggetto della foto.
 const CYAN =
-  "linear-gradient(to right, rgba(0,203,219,0) 0%, rgba(0,203,219,0.12) 22%, rgba(0,203,219,0.8) 44%, #00CBDB 60%)";
+  "linear-gradient(to right, rgba(0,190,219,0) 0%, rgba(0,190,219,0.12) 22%, rgba(0,190,219,0.8) 44%, #00BEDB 60%)";
 
 export function ArticleCta({
   title,

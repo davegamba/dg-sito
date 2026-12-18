@@ -76,33 +76,33 @@ export default function CandidatiPage() {
         .cq-close{font-size:13px;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.2s}
         .cq-close:hover{color:rgba(255,255,255,0.7)}
         .cq-progress-wrap{height:3px;background:rgba(255,255,255,0.07)}
-        .cq-progress-fill{height:100%;background:linear-gradient(to right,#00CBDB,#00AECF);transition:width 0.4s ease}
+        .cq-progress-fill{height:100%;background:linear-gradient(to right,#00BEDB,#00A3CF);transition:width 0.4s ease}
         .cq-main{flex:1;max-width:680px;width:100%;margin:0 auto;padding:48px 24px 80px}
-        .cq-step-label{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#00CBDB;margin-bottom:12px}
+        .cq-step-label{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#00BEDB;margin-bottom:12px}
         .cq-title{font-family:var(--font-serif,serif);font-size:clamp(26px,5vw,40px);line-height:1.15;color:#fafaf8;margin-bottom:8px}
         .cq-sub{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:36px}
         .cq-form{display:flex;flex-direction:column;gap:20px}
         .cq-field{display:flex;flex-direction:column;gap:8px}
         .cq-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
         .cq-label{font-size:13px;font-weight:600;color:#fafaf8;letter-spacing:0.02em}
-        .cq-label span{color:#00CBDB;margin-left:2px}
+        .cq-label span{color:#00BEDB;margin-left:2px}
         .cq-hint{font-size:12px;color:rgba(255,255,255,0.3);margin-top:-4px}
         .cq-input,.cq-textarea{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 16px;color:#fafaf8;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color 0.2s;width:100%}
-        .cq-input:focus,.cq-textarea:focus{border-color:rgba(0,203,219,0.5)}
+        .cq-input:focus,.cq-textarea:focus{border-color:rgba(0,190,219,0.5)}
         .cq-input::placeholder,.cq-textarea::placeholder{color:rgba(255,255,255,0.2)}
         .cq-textarea{resize:vertical;min-height:110px;line-height:1.6}
         .cq-radio-group{display:flex;flex-direction:column;gap:8px}
         .cq-radio-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:13px 16px;cursor:pointer;transition:border-color 0.15s,background 0.15s;font-size:14px;color:rgba(255,255,255,0.7);user-select:none}
-        .cq-radio-row:has(input:checked){border-color:rgba(0,203,219,0.45);background:rgba(0,203,219,0.06);color:#fafaf8}
-        .cq-radio-row input{accent-color:#00CBDB;width:16px;height:16px;flex-shrink:0}
+        .cq-radio-row:has(input:checked){border-color:rgba(0,190,219,0.45);background:rgba(0,190,219,0.06);color:#fafaf8}
+        .cq-radio-row input{accent-color:#00BEDB;width:16px;height:16px;flex-shrink:0}
         .cq-scale-group{display:flex;gap:8px}
         .cq-scale-btn{flex:1;aspect-ratio:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:rgba(255,255,255,0.5);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center}
-        .cq-scale-btn:hover{border-color:rgba(0,203,219,0.3);color:#fafaf8}
-        .cq-scale-btn.active{background:rgba(0,203,219,0.1);border-color:rgba(0,203,219,0.5);color:#00CBDB}
+        .cq-scale-btn:hover{border-color:rgba(0,190,219,0.3);color:#fafaf8}
+        .cq-scale-btn.active{background:rgba(0,190,219,0.1);border-color:rgba(0,190,219,0.5);color:#00BEDB}
         .cq-consent-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
-        .cq-consent-row input{width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:#00CBDB;cursor:pointer}
+        .cq-consent-row input{width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:#00BEDB;cursor:pointer}
         .cq-consent-row span{font-size:12px;color:rgba(255,255,255,0.35);line-height:1.5}
-        .cq-consent-row a{color:#00CBDB;text-decoration:underline}
+        .cq-consent-row a{color:#00BEDB;text-decoration:underline}
         .cq-nav{display:flex;gap:12px;margin-top:8px}
         .cq-btn-back{background:transparent;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.4);font-family:'DM Sans',sans-serif;font-size:14px;padding:15px 24px;border-radius:12px;cursor:pointer;transition:all 0.2s;white-space:nowrap}
         .cq-btn-back:hover{border-color:rgba(255,255,255,0.3);color:#fafaf8}

@@ -259,9 +259,9 @@ export default async function PostPage({
 
               {/* Breadcrumb */}
               <nav className="flex items-center gap-1.5 text-[11px] text-[#666] mb-4">
-                <Link href="/" className="hover:text-[#00CBDB] transition-colors">Home</Link>
+                <Link href="/" className="hover:text-[#00BEDB] transition-colors">Home</Link>
                 <span className="text-[#444]">›</span>
-                <Link href="/blog" className="hover:text-[#00CBDB] transition-colors">Blog</Link>
+                <Link href="/blog" className="hover:text-[#00BEDB] transition-colors">Blog</Link>
                 <span className="text-[#444]">›</span>
                 <span className="text-[#777] truncate max-w-[180px]">{post.title}</span>
               </nav>
@@ -269,7 +269,7 @@ export default async function PostPage({
 
               {/* Categoria */}
               {post.category && (
-                <span className="inline-block mb-4 text-[10px] font-semibold tracking-widest uppercase text-[#00CBDB] bg-[#00cbdb0f] border border-[#00cbdb22] px-3 py-1 rounded-full">
+                <span className="inline-block mb-4 text-[10px] font-semibold tracking-widest uppercase text-[#00BEDB] bg-[#00BEDB0f] border border-[#00BEDB22] px-3 py-1 rounded-full">
                   {post.category}
                 </span>
               )}
@@ -281,7 +281,7 @@ export default async function PostPage({
 
               {/* Autore + data + tempo lettura */}
               <div className="flex items-center gap-4 mb-6 pb-6 border-b border-[#1a1a1a]">
-                <div className="w-9 h-9 rounded-full bg-[#00cbdb18] flex items-center justify-center text-[#00CBDB] text-sm font-bold flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#00BEDB18] flex items-center justify-center text-[#00BEDB] text-sm font-bold flex-shrink-0">
                   D
                 </div>
                 <div className="flex-1 min-w-0">
@@ -336,9 +336,9 @@ export default async function PostPage({
                   <ol className="space-y-1.5">
                     {post.toc.map((item) => (
                       <li key={item.id}>
-                        <a href={`#${item.id}`} className="text-sm text-[#444] hover:text-[#00CBDB] transition-colors leading-snug flex items-center gap-1.5 group">
-                          <span className="text-[#00CBDB] text-lg font-bold leading-none">›</span>
-                          <span className="group-hover:text-[#00CBDB] transition-colors">{item.text}</span>
+                        <a href={`#${item.id}`} className="text-sm text-[#444] hover:text-[#00BEDB] transition-colors leading-snug flex items-center gap-1.5 group">
+                          <span className="text-[#00BEDB] text-lg font-bold leading-none">›</span>
+                          <span className="group-hover:text-[#00BEDB] transition-colors">{item.text}</span>
                         </a>
                       </li>
                     ))}
@@ -408,8 +408,8 @@ export default async function PostPage({
                           </div>
                         )}
                         <div className="p-4 flex-1">
-                          <p className="text-[9px] font-semibold tracking-widest uppercase text-[#00CBDB] mb-1">{r.category}</p>
-                          <h3 className="text-sm font-semibold text-[#111] leading-snug group-hover:text-[#00CBDB] transition-colors line-clamp-3">
+                          <p className="text-[9px] font-semibold tracking-widest uppercase text-[#00BEDB] mb-1">{r.category}</p>
+                          <h3 className="text-sm font-semibold text-[#111] leading-snug group-hover:text-[#00BEDB] transition-colors line-clamp-3">
                             {r.title}
                           </h3>
                           <p className="text-[11px] text-[#aaa] mt-2">{r.readingTime} min</p>
@@ -425,7 +425,7 @@ export default async function PostPage({
         </article>
 
         {/* CTA — Quiz Profilo Fisico */}
-        <section className="py-16" style={{ background: "linear-gradient(135deg, #00CBDB 0%, #0099a8 100%)" }}>
+        <section className="py-16" style={{ background: "linear-gradient(135deg, #00BEDB 0%, #008FA8 100%)" }}>
           <div className="max-w-md mx-auto px-4 sm:px-6 text-center">
             <div className="text-3xl mb-4">⚡</div>
             <h2 className="font-serif text-2xl sm:text-3xl text-white mb-3">

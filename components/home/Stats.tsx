@@ -14,7 +14,7 @@ export default function Stats() {
             <div key={s.label} className="flex flex-col items-center text-center px-4 py-2">
               <div className="flex items-end gap-1 mb-1">
                 <span
-                  className="gsap-counter font-serif text-3xl sm:text-4xl text-[#00CBDB] leading-none"
+                  className="gsap-counter font-serif text-3xl sm:text-4xl text-[#00BEDB] leading-none"
                   data-target={s.target}
                   data-suffix={s.suffix}
                 >

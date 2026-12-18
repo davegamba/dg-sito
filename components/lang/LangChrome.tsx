@@ -33,7 +33,7 @@ export function otherVersions(group: TranslationGroup | null, current: "it" | Lo
  *  anche da telefono. <a> e non <Link>: cambia la lingua del documento. */
 export function LangSwitch({ links, className = "" }: { links: LangLink[]; className?: string }) {
   if (links.length === 0) return null;
-  const linkClass = "hover:text-[#00CBDB] transition-colors";
+  const linkClass = "hover:text-[#00BEDB] transition-colors";
   if (links.length === 1) {
     const l = links[0];
     return (
@@ -93,10 +93,10 @@ export function LangFooter({ locale }: { locale: LocaleConfig }) {
   return (
     <footer className="border-t border-[#1e1e2e] bg-[#0b0d1a]">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 text-xs text-[#888] flex flex-wrap gap-x-4 gap-y-2 justify-between">
-        <Link href={locale.base} className="hover:text-[#00CBDB] transition-colors">
+        <Link href={locale.base} className="hover:text-[#00BEDB] transition-colors">
           {`© Dave Gamba · ${locale.t.footerArticles}`}
         </Link>
-        <a href="/privacy" lang="it" hrefLang="it" className="hover:text-[#00CBDB] transition-colors">
+        <a href="/privacy" lang="it" hrefLang="it" className="hover:text-[#00BEDB] transition-colors">
           {locale.t.privacy}
         </a>
       </div>
@@ -117,8 +117,8 @@ export function LangPostCard({ post, locale }: { post: PostMeta; locale: LocaleC
         </div>
       )}
       <div className="p-4 flex-1">
-        <p className="text-[9px] font-semibold tracking-widest uppercase text-[#00CBDB] mb-1">{post.category}</p>
-        <h3 className="text-sm font-semibold text-[#111] leading-snug group-hover:text-[#00CBDB] transition-colors">
+        <p className="text-[9px] font-semibold tracking-widest uppercase text-[#00BEDB] mb-1">{post.category}</p>
+        <h3 className="text-sm font-semibold text-[#111] leading-snug group-hover:text-[#00BEDB] transition-colors">
           {post.title}
         </h3>
         <p className="text-[11px] text-[#888] mt-2">{post.readingTime}{` ${locale.t.readingTime}`}</p>

@@ -103,7 +103,7 @@ export default function AutorePage() {
         {/* Hero autore */}
         <section className="bg-black text-white py-20 px-4">
           <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-10">
-            <div className="relative w-36 h-36 sm:w-48 sm:h-48 flex-shrink-0 rounded-full overflow-hidden ring-4 ring-[#00CBDB]/30">
+            <div className="relative w-36 h-36 sm:w-48 sm:h-48 flex-shrink-0 rounded-full overflow-hidden ring-4 ring-[#00BEDB]/30">
               <Image
                 src="https://pub-7d3698aed8524dc8aa7cc9808575f501.r2.dev/atletico-sbarra-spiaggia.jpg"
                 alt="Dave Gamba — Personal Trainer Online"
@@ -113,7 +113,7 @@ export default function AutorePage() {
               />
             </div>
             <div>
-              <p className="text-[#00CBDB] text-xs font-semibold tracking-widest uppercase mb-2">
+              <p className="text-[#00BEDB] text-xs font-semibold tracking-widest uppercase mb-2">
                 Personal Trainer Online dal 2009
               </p>
               <h1 className="font-serif text-4xl sm:text-5xl font-bold mb-3">Dave Gamba</h1>
@@ -125,7 +125,7 @@ export default function AutorePage() {
                   href="https://www.instagram.com/davegamba_fit/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#00CBDB] text-sm font-semibold hover:underline"
+                  className="text-[#00BEDB] text-sm font-semibold hover:underline"
                 >
                   Instagram →
                 </a>
@@ -133,7 +133,7 @@ export default function AutorePage() {
                   href="https://www.youtube.com/@DaveGambaFitness"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#00CBDB] text-sm font-semibold hover:underline"
+                  className="text-[#00BEDB] text-sm font-semibold hover:underline"
                 >
                   YouTube →
                 </a>
@@ -149,7 +149,7 @@ export default function AutorePage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {CREDENTIALS.map(({ label, value }) => (
                 <div key={label} className="bg-white rounded-[16px] p-5 border border-[#e8e0d4]">
-                  <div className="font-serif text-3xl text-[#00CBDB] font-bold">{value}</div>
+                  <div className="font-serif text-3xl text-[#00BEDB] font-bold">{value}</div>
                   <div className="text-[#666] text-xs mt-1">{label}</div>
                 </div>
               ))}
@@ -190,7 +190,7 @@ export default function AutorePage() {
                 { letter: "M", word: "Mirato", desc: "Zero dispersione" },
               ].map(({ letter, word, desc }) => (
                 <div key={letter}>
-                  <div className="font-serif text-4xl text-[#00CBDB] font-bold">{letter}</div>
+                  <div className="font-serif text-4xl text-[#00BEDB] font-bold">{letter}</div>
                   <div className="font-semibold text-white mt-1">{word}</div>
                   <div className="text-white/50 text-xs mt-0.5">{desc}</div>
                 </div>
@@ -221,12 +221,12 @@ export default function AutorePage() {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="bg-white border border-[#e8e0d4] rounded-[16px] p-5 hover:border-[#00CBDB] transition-colors group"
+                  className="bg-white border border-[#e8e0d4] rounded-[16px] p-5 hover:border-[#00BEDB] transition-colors group"
                 >
-                  <p className="text-[9px] font-semibold tracking-widest uppercase text-[#00CBDB] mb-2">
+                  <p className="text-[9px] font-semibold tracking-widest uppercase text-[#00BEDB] mb-2">
                     {post.category}
                   </p>
-                  <h3 className="text-sm font-semibold text-[#111] leading-snug group-hover:text-[#00CBDB] transition-colors">
+                  <h3 className="text-sm font-semibold text-[#111] leading-snug group-hover:text-[#00BEDB] transition-colors">
                     {post.title}
                   </h3>
                   <p className="text-xs text-[#aaa] mt-2">{post.readingTime} min di lettura</p>
@@ -236,7 +236,7 @@ export default function AutorePage() {
             <div className="mt-6 text-center">
               <Link
                 href="/blog"
-                className="inline-block text-sm font-semibold text-[#00CBDB] hover:underline"
+                className="inline-block text-sm font-semibold text-[#00BEDB] hover:underline"
               >
                 Tutti gli articoli →
               </Link>
@@ -248,7 +248,7 @@ export default function AutorePage() {
             <p className="text-[#666] text-sm mb-4">Vuoi lavorare direttamente con Dave?</p>
             <Link
               href="/coaching"
-              className="inline-block bg-[#00CBDB] text-white font-bold px-8 py-4 rounded-[12px] hover:bg-[#00aecf] transition-colors"
+              className="inline-block bg-[#00BEDB] text-white font-bold px-8 py-4 rounded-[12px] hover:bg-[#00A3CF] transition-colors"
             >
               Scopri il coaching →
             </Link>

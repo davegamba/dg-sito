@@ -26,13 +26,13 @@ export function QuizCtaTop() {
       // (Succo ciano sopra, sfondo sabbia sotto).
       style={{
         background: "linear-gradient(135deg, #14181a 0%, #0a0d0e 100%)",
-        border: "1px solid rgba(0,203,219,0.35)",
+        border: "1px solid rgba(0,190,219,0.35)",
       }}
     >
       <div>
         <p
           style={{
-            color: "#00CBDB",
+            color: "#00BEDB",
             fontSize: "0.62rem",
             fontWeight: 700,
             letterSpacing: "0.18em",

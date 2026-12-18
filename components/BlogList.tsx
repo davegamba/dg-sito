@@ -46,7 +46,7 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cerca nel blog..."
-          className="w-full bg-[#0a0a12] text-white placeholder-[#777] border-2 border-[#00CBDB99] focus:border-[#00CBDB] focus:outline-none rounded-xl px-5 py-3 text-sm transition-colors duration-200"
+          className="w-full bg-[#0a0a12] text-white placeholder-[#777] border-2 border-[#00BEDB99] focus:border-[#00BEDB] focus:outline-none rounded-xl px-5 py-3 text-sm transition-colors duration-200"
         />
       </div>
 
@@ -58,8 +58,8 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
             onClick={() => setCat(c)}
             className={`text-[11px] font-semibold tracking-wider uppercase px-4 py-2 rounded-full transition-all duration-200 ${
               cat === c
-                ? "bg-[#00CBDB] text-black"
-                : "bg-[#00CBDB0D] text-[#00CBDB] border border-[#00CBDB55] hover:bg-[#00CBDB22] hover:border-[#00CBDB]"
+                ? "bg-[#00BEDB] text-black"
+                : "bg-[#00BEDB0D] text-[#00BEDB] border border-[#00BEDB55] hover:bg-[#00BEDB22] hover:border-[#00BEDB]"
             }`}
           >
             {c}
@@ -76,7 +76,7 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group flex flex-col bg-[#F5F1EB] border border-[#e0dbd3] rounded-[20px] overflow-hidden hover:border-[#00CBDB] hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+              className="group flex flex-col bg-[#F5F1EB] border border-[#e0dbd3] rounded-[20px] overflow-hidden hover:border-[#00BEDB] hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
             >
               <div className="relative w-full aspect-[2/1] sm:aspect-[16/9] bg-[#111] overflow-hidden">
                 {post.image ? (
@@ -96,11 +96,11 @@ export default function BlogList({ posts }: { posts: PostMeta[] }) {
 
               <div className="flex flex-col gap-2 p-3 sm:p-5 flex-1">
                 {post.category && (
-                  <span className="text-[9px] font-semibold tracking-wider uppercase text-[#00CBDB] bg-[#00cbdb0f] border border-[#00cbdb22] px-2 py-0.5 rounded-full w-fit">
+                  <span className="text-[9px] font-semibold tracking-wider uppercase text-[#00BEDB] bg-[#00BEDB0f] border border-[#00BEDB22] px-2 py-0.5 rounded-full w-fit">
                     {post.category}
                   </span>
                 )}
-                <h2 className="font-serif font-semibold text-lg text-[#0a0a12] leading-snug group-hover:text-[#00CBDB] transition-colors duration-200 flex-1">
+                <h2 className="font-serif font-semibold text-lg text-[#0a0a12] leading-snug group-hover:text-[#00BEDB] transition-colors duration-200 flex-1">
                   {post.title}
                 </h2>
                 {post.excerpt && (

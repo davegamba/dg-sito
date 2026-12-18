@@ -53,7 +53,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <div className="mb-3">
               <span className="font-serif text-2xl text-[#F0F0F0]" style={{ letterSpacing: '0.18em', textTransform: 'uppercase' }}>Dave{" "}</span>
-              <span className="font-serif text-2xl text-[#00CBDB]" style={{ letterSpacing: '0.18em', textTransform: 'uppercase' }}>Gamba</span>
+              <span className="font-serif text-2xl text-[#00BEDB]" style={{ letterSpacing: '0.18em', textTransform: 'uppercase' }}>Gamba</span>
             </div>
             <p className="text-[#888888] text-sm leading-relaxed mb-2">
               Il Metodo Breve, Intenso, Mirato<br />
@@ -61,7 +61,7 @@ export default function Footer() {
             </p>
             <a
               href="mailto:info@davegamba.com"
-              className="text-[#555] text-xs hover:text-[#00CBDB] transition-colors duration-200 mb-4 inline-block"
+              className="text-[#555] text-xs hover:text-[#00BEDB] transition-colors duration-200 mb-4 inline-block"
             >
               info@davegamba.com
             </a>
@@ -72,7 +72,7 @@ export default function Footer() {
                 href="https://instagram.com/davegamba"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#1e1e2e] text-[#888888] hover:text-[#00CBDB] hover:border-[#00CBDB] transition-all duration-200"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#1e1e2e] text-[#888888] hover:text-[#00BEDB] hover:border-[#00BEDB] transition-all duration-200"
                 aria-label="Instagram"
               >
                 <IconInstagram />
@@ -81,7 +81,7 @@ export default function Footer() {
                 href="https://www.youtube.com/@DaveGambaFitness"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#1e1e2e] text-[#888888] hover:text-[#00CBDB] hover:border-[#00CBDB] transition-all duration-200"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#1e1e2e] text-[#888888] hover:text-[#00BEDB] hover:border-[#00BEDB] transition-all duration-200"
                 aria-label="YouTube"
               >
                 <IconYoutube />
@@ -90,14 +90,14 @@ export default function Footer() {
                 href="https://www.facebook.com/davegambafitness/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#1e1e2e] text-[#888888] hover:text-[#00CBDB] hover:border-[#00CBDB] transition-all duration-200"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#1e1e2e] text-[#888888] hover:text-[#00BEDB] hover:border-[#00BEDB] transition-all duration-200"
                 aria-label="Facebook"
               >
                 <IconFacebook />
               </a>
               <a
                 href="mailto:info@davegamba.com"
-                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#1e1e2e] text-[#888888] hover:text-[#00CBDB] hover:border-[#00CBDB] transition-all duration-200"
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#1e1e2e] text-[#888888] hover:text-[#00BEDB] hover:border-[#00BEDB] transition-all duration-200"
                 aria-label="Email"
               >
                 <Mail size={16} />
@@ -117,14 +117,14 @@ export default function Footer() {
                         href={l.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#888888] text-sm hover:text-[#00CBDB] transition-colors duration-200"
+                        className="text-[#888888] text-sm hover:text-[#00BEDB] transition-colors duration-200"
                       >
                         {l.label}
                       </a>
                     ) : (
                       <Link
                         href={l.href}
-                        className="text-[#888888] text-sm hover:text-[#00CBDB] transition-colors duration-200"
+                        className="text-[#888888] text-sm hover:text-[#00BEDB] transition-colors duration-200"
                       >
                         {l.label}
                       </Link>

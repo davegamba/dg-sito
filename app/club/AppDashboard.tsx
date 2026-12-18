@@ -57,7 +57,7 @@ const PRODUCTS_DEFAULT: Product[] = [
     title: "Quiz Profilo Fisico",
     href: "/quiz-fisico",
     tag: "Sbloccato",
-    tagColor: "#00CBDB",
+    tagColor: "#00BEDB",
     image: "https://pub-7d3698aed8524dc8aa7cc9808575f501.r2.dev/img_02.jpeg",
     imagePosition: "center",
   },
@@ -346,9 +346,9 @@ export default function AppDashboard({ userEmail, unlockedProducts }: Props) {
             to bottom,
             rgba(250,246,240,0.82) 0%,
             rgba(250,246,240,0.82) 37%,
-            rgba(0,185,205,0.82)   38%,
-            rgba(0,203,219,0.80)   39%,
-            rgba(0,203,219,0.80)   100%
+            rgba(0,173,205,0.82)   38%,
+            rgba(0,190,219,0.80)   39%,
+            rgba(0,190,219,0.80)   100%
           );
         }
 
@@ -433,7 +433,7 @@ export default function AppDashboard({ userEmail, unlockedProducts }: Props) {
           display: block;
           transition: color 0.2s;
         }
-        .bc-menu-link:hover { color: #00CBDB; }
+        .bc-menu-link:hover { color: #00BEDB; }
         .bc-menu-logout {
           margin-top: 16px;
           background: transparent;
@@ -471,7 +471,7 @@ export default function AppDashboard({ userEmail, unlockedProducts }: Props) {
           font-weight: 600;
           letter-spacing: 0.22em;
           text-transform: uppercase;
-          color: #00CBDB;
+          color: #00BEDB;
           margin-bottom: 18px;
           font-family: 'DM Sans', sans-serif;
         }
@@ -511,7 +511,7 @@ export default function AppDashboard({ userEmail, unlockedProducts }: Props) {
           display: flex;
           flex-direction: column;
           justify-content: flex-end;
-          border: 1px solid rgba(0,203,219,0.3);
+          border: 1px solid rgba(0,190,219,0.3);
           transition: border-color 0.3s, transform 0.2s;
           cursor: grab;
           -webkit-tap-highlight-color: transparent;
@@ -526,7 +526,7 @@ export default function AppDashboard({ userEmail, unlockedProducts }: Props) {
         }
         .bc-card.unlocked:hover,
         .bc-card.coaching:hover {
-          border-color: rgba(0,203,219,0.7);
+          border-color: rgba(0,190,219,0.7);
         }
         .bc-card.locked {
           cursor: pointer;

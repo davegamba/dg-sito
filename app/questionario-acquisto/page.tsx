@@ -34,13 +34,13 @@ export default function QuestionarioAcquisto() {
   return (
     <>
       <style>{`
-        :root{--accent:#00CBDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--bg-2:#161616;--bg-3:#1c1c1c;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525;--border-2:#333}
+        :root{--accent:#00BEDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--bg-2:#161616;--bg-3:#1c1c1c;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525;--border-2:#333}
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
         .qa-wrap{min-height:100dvh;background:var(--bg)}
         .qa-header{background:var(--bg-1);border-bottom:1px solid var(--border);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
         .qa-logo{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:20px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--white);text-decoration:none}
-        .qa-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,203,219,0.08);border:1px solid rgba(0,203,219,0.25);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--accent)}
+        .qa-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,190,219,0.08);border:1px solid rgba(0,190,219,0.25);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--accent)}
         .qa-inner{max-width:760px;margin:0 auto;padding:48px 24px 80px}
         .qa-hero{margin-bottom:48px}
         .qa-status{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
@@ -55,17 +55,17 @@ export default function QuestionarioAcquisto() {
         .qa-label .req{color:var(--accent);margin-left:2px}
         .qa-hint{font-size:12px;color:#7a7365;line-height:1.5}
         .qa-input,.qa-textarea{background:#ffffff;border:1px solid #D8CFB8;border-radius:12px;padding:14px 16px;color:#1a1a17;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color 0.2s;width:100%}
-        .qa-input:focus,.qa-textarea:focus{border-color:rgba(0,203,219,0.6)}
+        .qa-input:focus,.qa-textarea:focus{border-color:rgba(0,190,219,0.6)}
         .qa-input::placeholder,.qa-textarea::placeholder{color:#9a9488}
         .qa-textarea{resize:vertical;min-height:110px;line-height:1.6}
         .qa-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
         .qa-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
         .qa-radio-group{display:flex;flex-direction:column;gap:10px}
         .qa-radio-row{display:flex;align-items:center;gap:12px;background:#ffffff;border:1px solid #D8CFB8;border-radius:10px;padding:12px 16px;cursor:pointer;transition:border-color 0.15s;font-size:14px;color:#4a463d;user-select:none}
-        .qa-radio-row:has(input:checked){border-color:rgba(0,203,219,0.6);background:rgba(0,203,219,0.08);color:#1a1a17}
+        .qa-radio-row:has(input:checked){border-color:rgba(0,190,219,0.6);background:rgba(0,190,219,0.08);color:#1a1a17}
         .qa-radio-row input{accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
         .qa-file-input{background:#ffffff;border:1px dashed #C9BE9F;border-radius:12px;padding:20px;color:#7a7365;font-family:'DM Sans',sans-serif;font-size:14px;width:100%;cursor:pointer;transition:border-color 0.2s}
-        .qa-file-input:hover{border-color:rgba(0,203,219,0.4)}
+        .qa-file-input:hover{border-color:rgba(0,190,219,0.4)}
         .qa-error{background:rgba(224,85,85,0.08);border:1px solid rgba(224,85,85,0.3);border-radius:12px;padding:14px 18px;font-size:14px;color:#e05555;margin-bottom:20px}
         .qa-btn{width:100%;background:linear-gradient(to bottom,#F7E27A 0%,#F0C040 100%);color:#000;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;padding:18px;border-radius:14px;border:none;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:0.02em;margin-top:32px}
         .qa-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}

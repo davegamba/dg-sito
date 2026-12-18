@@ -26,21 +26,21 @@ const STYLES = `
   .ck-item { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; gap: 12px; }
   .ck-item-name { font-size: 15px; font-weight: 600; }
   .ck-item-sub { font-size: 12px; color: #999; margin-top: 2px; }
-  .ck-item-price { font-size: 16px; font-weight: 700; color: #00CBDB; white-space: nowrap; }
-  .ck-bump { border: 2px dashed #00CBDB; border-radius: 16px; background: #f0fdfe; margin-bottom: 16px; cursor: pointer; transition: background 0.15s; }
+  .ck-item-price { font-size: 16px; font-weight: 700; color: #00BEDB; white-space: nowrap; }
+  .ck-bump { border: 2px dashed #00BEDB; border-radius: 16px; background: #f0fdfe; margin-bottom: 16px; cursor: pointer; transition: background 0.15s; }
   .ck-bump:hover { background: #e5f9fb; }
   .ck-bump.active { background: #e0f8fb; border-style: solid; }
   .ck-bump-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px 10px; }
-  .ck-bump-arrow { font-size: 18px; color: #00CBDB; }
+  .ck-bump-arrow { font-size: 18px; color: #00BEDB; }
   .ck-bump-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0a1a1e; }
   .ck-bump-body { padding: 0 18px 16px 42px; }
   .ck-bump-body h4 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
   .ck-bump-body p { font-size: 13px; color: #666; line-height: 1.5; margin: 0 0 8px; }
   .ck-bump-pricing { display: flex; align-items: center; gap: 8px; }
-  .ck-bump-new { font-size: 18px; font-weight: 800; color: #00CBDB; }
+  .ck-bump-new { font-size: 18px; font-weight: 800; color: #00BEDB; }
   .ck-bump-old { font-size: 13px; color: #aaa; text-decoration: line-through; }
-  .ck-bump-save { font-size: 11px; font-weight: 700; background: #00CBDB; color: #fff; padding: 2px 8px; border-radius: 100px; }
-  .ck-checkbox { width: 20px; height: 20px; accent-color: #00CBDB; cursor: pointer; flex-shrink: 0; }
+  .ck-bump-save { font-size: 11px; font-weight: 700; background: #00BEDB; color: #fff; padding: 2px 8px; border-radius: 100px; }
+  .ck-checkbox { width: 20px; height: 20px; accent-color: #00BEDB; cursor: pointer; flex-shrink: 0; }
   .ck-total { background: #fff; border-radius: 16px; border: 1px solid #e8e2d8; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .ck-total-label { font-size: 15px; font-weight: 700; }
   .ck-total-price { font-family: serif; font-size: 32px; font-weight: 700; }

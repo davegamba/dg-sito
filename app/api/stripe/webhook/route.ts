@@ -51,7 +51,7 @@ async function sendAccessEmail(email: string, products: string[]) {
             <li>Inserisci <strong>questa stessa email</strong> (${email})</li>
             <li>Apri il link che ti arriva e sei dentro — nessuna password</li>
           </ol>
-          <a href="${CLUB_URL}" style="display:inline-block;background:#00CBDB;color:#000;font-weight:800;font-size:15px;padding:13px 26px;border-radius:12px;text-decoration:none">Entra nel Club →</a>
+          <a href="${CLUB_URL}" style="display:inline-block;background:#00BEDB;color:#000;font-weight:800;font-size:15px;padding:13px 26px;border-radius:12px;text-decoration:none">Entra nel Club →</a>
         </div>
         <p style="font-size:13px;color:#888;margin:0">Sali di livello,<br><strong>Dave</strong></p>
       </div>`,

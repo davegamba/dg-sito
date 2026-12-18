@@ -10,8 +10,8 @@
   --color-border:      #1e1e2e;
   --color-border-hover:#2a2a3e;
 
-  --color-accent:      #00C8DB;
-  --color-accent-dim:  #00c8db22;
+  --color-accent:      #00BEDB;
+  --color-accent-dim:  #00BEDB22;
   --color-gold:        #F0C040;
   --color-gold-dim:    #f0c04018;
 
@@ -129,13 +129,13 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
 .wp-content h4         { font-size: 1.1rem; color: #ffffff; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; }
 .wp-content ul         { list-style: none; margin-bottom: 1.25rem; padding: 0; }
 .wp-content ul li      { display: flex; align-items: flex-start; gap: 0.5rem; color: #cccccc; margin-bottom: 0.5rem; }
-.wp-content ul li::before { content: "▸"; color: #00C8DB; flex-shrink: 0; margin-top: 2px; }
+.wp-content ul li::before { content: "▸"; color: #00BEDB; flex-shrink: 0; margin-top: 2px; }
 .wp-content ol         { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #cccccc; }
 .wp-content ol li      { margin-bottom: 0.5rem; }
-.wp-content blockquote { border-left: 4px solid #00C8DB; padding-left: 1.25rem; margin: 1.5rem 0; color: #888; font-style: italic; }
+.wp-content blockquote { border-left: 4px solid #00BEDB; padding-left: 1.25rem; margin: 1.5rem 0; color: #888; font-style: italic; }
 .wp-content strong     { color: #ffffff; font-weight: 600; }
-.wp-content em         { color: #00C8DB; font-style: normal; }
-.wp-content a          { color: #00C8DB; text-decoration: underline; text-underline-offset: 2px; }
+.wp-content em         { color: #00BEDB; font-style: normal; }
+.wp-content a          { color: #00BEDB; text-decoration: underline; text-underline-offset: 2px; }
 .wp-content a:hover    { color: #ffffff; }
 .wp-content img        { border-radius: 14px; width: 100%; height: auto; margin: 2rem 0; }
 .wp-content figure     { margin: 2rem 0; }
@@ -158,7 +158,7 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
   padding-top: 1rem;
   /* Divisore di capitolo: era #e8e0d4, un beige che sul fondo panna non si
      vedeva. Ciano di brand, cosi' lo stacco tra i capitoli si legge davvero. */
-  border-top: 1px solid #00CBDB;
+  border-top: 1px solid #00BEDB;
   color: #14181a;
 }
 
@@ -178,13 +178,13 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
 /* Liste */
 .mdx-content ul         { list-style: none; margin-bottom: 1.4rem; padding: 0; }
 .mdx-content ul li      { position: relative; padding-left: 1.4rem; color: #222; font-size: 1.125rem; margin-bottom: 0.7rem; line-height: 1.65; }
-.mdx-content ul li::before { content: "▸"; color: #00C8DB; position: absolute; left: 0; top: 0.05em; font-size: 1.3rem; line-height: 1; }
+.mdx-content ul li::before { content: "▸"; color: #00BEDB; position: absolute; left: 0; top: 0.05em; font-size: 1.3rem; line-height: 1; }
 .mdx-content ol         { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1.4rem; color: #222; }
 .mdx-content ol li      { font-size: 1.125rem; margin-bottom: 0.6rem; line-height: 1.65; }
 
 /* Blockquote / box evidenziato */
 .mdx-content blockquote {
-  border-left: 4px solid #00C8DB;
+  border-left: 4px solid #00BEDB;
   background: #f0fdfe;
   padding: 1rem 1.25rem;
   margin: 2rem 0;
@@ -196,9 +196,9 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
 
 /* Bold, link */
 .mdx-content strong     { color: #000; font-weight: 700; }
-.mdx-content em         { color: #0099a8; font-style: normal; font-weight: 600; }
-.mdx-content a          { color: #00C8DB; text-decoration: underline; text-underline-offset: 3px; }
-.mdx-content a:hover    { color: #0099a8; }
+.mdx-content em         { color: #008FA8; font-style: normal; font-weight: 600; }
+.mdx-content a          { color: #00BEDB; text-decoration: underline; text-underline-offset: 3px; }
+.mdx-content a:hover    { color: #008FA8; }
 
 /* Immagini */
 .mdx-content img        { border-radius: 16px; width: 100%; height: auto; margin: 2rem 0; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
@@ -213,15 +213,15 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
    tabella larga spinge di lato l'intera pagina su mobile. */
 .mdx-content .mdx-table-scroll { max-width: 100%; overflow-x: auto; margin-bottom: 1.75rem; -webkit-overflow-scrolling: touch; }
 .mdx-content table      { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; border: 1px solid #e8e8e8; }
-.mdx-content th         { color: #fff; background: #00C8DB; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.75rem 1rem; text-align: left; font-weight: 700; }
+.mdx-content th         { color: #fff; background: #00BEDB; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.75rem 1rem; text-align: left; font-weight: 700; }
 .mdx-content td         { color: #222; padding: 0.75rem 1rem; border-bottom: 1px solid #f0f0f0; font-size: 0.95rem; }
 .mdx-content tr:last-child td { border-bottom: none; }
 .mdx-content tr:nth-child(even) td { background: #fafafa; }
 
 /* Code */
-.mdx-content code       { background: #f0fdfe; color: #0099a8; padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; border: 1px solid #cdf3f7; }
+.mdx-content code       { background: #f0fdfe; color: #008FA8; padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; border: 1px solid #cdf3f7; }
 .mdx-content pre        { background: #1a1a1a; border-radius: 12px; padding: 1.25rem; overflow-x: auto; margin-bottom: 1.5rem; }
-.mdx-content pre code   { background: none; border: none; color: #00C8DB; }
+.mdx-content pre code   { background: none; border: none; color: #00BEDB; }
 
 /* ─── BOX SUCCO DELLA GUIDA ─────────────────────────────────────────── */
 
@@ -274,7 +274,7 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
 }
 
 /* Corsivo dentro il Succo (nomi di riviste, titoli di studi).
-   La regola generale .mdx-content em lo colora di ciano (#0099a8): sul
+   La regola generale .mdx-content em lo colora di ciano (#008FA8): sul
    fondo bianco si legge, sul fondo ciano del Succo sparisce quasi del
    tutto. Qui serve scuro. */
 .mdx-content .succo-box em {
@@ -289,14 +289,14 @@ h3.font-serif { font-weight: 500; letter-spacing: 0.025em; }
 .mdx-content h2 + p + table {
   background: #f0fdfe;
   border: none;
-  border-left: 4px solid #00C8DB;
+  border-left: 4px solid #00BEDB;
   border-radius: 0 12px 12px 0;
   overflow: hidden;
 }
 .mdx-content h2 + table th,
 .mdx-content h2 + p + table th {
   background: transparent;
-  color: #00C8DB;
+  color: #00BEDB;
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   padding-bottom: 0.5rem;

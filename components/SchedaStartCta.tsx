@@ -9,7 +9,7 @@ export function SchedaStartCta() {
       className="scheda-start-cta not-prose group my-8 block overflow-hidden rounded-[20px] no-underline"
       style={{
         background: "linear-gradient(180deg, #0c1a22 0%, #080C0F 100%)",
-        border: "1px solid rgba(0,203,219,0.35)",
+        border: "1px solid rgba(0,190,219,0.35)",
       }}
     >
       <div className="relative">
@@ -53,8 +53,8 @@ export function SchedaStartCta() {
         <span
           className="mt-6 inline-flex items-center justify-center rounded-[14px] px-9 py-4 text-base font-bold text-white transition-transform duration-200 group-hover:-translate-y-0.5"
           style={{
-            background: "linear-gradient(135deg, #00CBDB 0%, #00AECF 55%, #0077CC 100%)",
-            boxShadow: "0 4px 18px rgba(0,203,219,0.25)",
+            background: "linear-gradient(135deg, #00BEDB 0%, #00A3CF 55%, #0077CC 100%)",
+            boxShadow: "0 4px 18px rgba(0,190,219,0.25)",
             letterSpacing: "0.02em",
           }}
         >

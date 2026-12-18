@@ -59,7 +59,7 @@ export default function AllenamentoPage() {
           />
           <div className="absolute inset-0 bg-black/65" />
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <span className="text-[#00CBDB] text-xs font-semibold tracking-widest uppercase mb-5 block">
+            <span className="text-[#00BEDB] text-xs font-semibold tracking-widest uppercase mb-5 block">
               ALLENATI CON DAVE
             </span>
             <h1 className="font-serif text-5xl sm:text-7xl text-white mb-6 tracking-tight">
@@ -79,20 +79,20 @@ export default function AllenamentoPage() {
                 <Link
                   key={zona.slug}
                   href={`/blog/${zona.slug}`}
-                  className="group block bg-gradient-to-br from-[#111] to-[#1a1a1a] border border-[#222] rounded-[20px] p-7 hover:border-[#00CBDB]/40 hover:from-[#111] hover:to-[#0d1f1f] transition-all duration-300"
+                  className="group block bg-gradient-to-br from-[#111] to-[#1a1a1a] border border-[#222] rounded-[20px] p-7 hover:border-[#00BEDB]/40 hover:from-[#111] hover:to-[#0d1f1f] transition-all duration-300"
                 >
                   <div className="flex items-start justify-end mb-4">
-                    <span className="text-[10px] font-bold tracking-widest uppercase text-[#00CBDB] bg-[#00CBDB]/10 px-3 py-1 rounded-full">
+                    <span className="text-[10px] font-bold tracking-widest uppercase text-[#00BEDB] bg-[#00BEDB]/10 px-3 py-1 rounded-full">
                       Guida Completa
                     </span>
                   </div>
-                  <h2 className="text-white font-bold text-2xl mb-2 group-hover:text-[#00CBDB] transition-colors duration-200">
+                  <h2 className="text-white font-bold text-2xl mb-2 group-hover:text-[#00BEDB] transition-colors duration-200">
                     {zona.titolo}
                   </h2>
                   <p className="text-[#888] text-sm leading-relaxed mb-5">
                     {zona.descrizione}
                   </p>
-                  <span className="text-[#00CBDB] text-sm font-semibold group-hover:translate-x-1 inline-block transition-transform duration-200">
+                  <span className="text-[#00BEDB] text-sm font-semibold group-hover:translate-x-1 inline-block transition-transform duration-200">
                     Leggi la guida →
                   </span>
                 </Link>
@@ -104,7 +104,7 @@ export default function AllenamentoPage() {
         {/* CTA */}
         <section className="py-16 bg-[#050505] border-t border-[#1a1a1a]">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-            <p className="text-[#00CBDB] text-xs font-semibold tracking-widest uppercase mb-4">
+            <p className="text-[#00BEDB] text-xs font-semibold tracking-widest uppercase mb-4">
               ⚡ Metodo Breve-Intenso-Mirato
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-white mb-4">
@@ -116,7 +116,7 @@ export default function AllenamentoPage() {
             <Link
               href="/quiz-fisico"
               className="inline-block font-bold text-black px-8 py-3 rounded-[12px] transition-all duration-200 hover:opacity-90"
-              style={{ background: "linear-gradient(135deg, #00CBDB, #00AECF)" }}
+              style={{ background: "linear-gradient(135deg, #00BEDB, #00A3CF)" }}
             >
               Scopri il tuo Profilo Fisico →
             </Link>

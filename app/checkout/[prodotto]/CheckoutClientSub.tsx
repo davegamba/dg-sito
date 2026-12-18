@@ -18,8 +18,8 @@ const STYLES = `
   .sub-wrap { max-width: 520px; margin: 0 auto; padding: 40px 20px 80px; }
   .sub-header { text-align: center; margin-bottom: 32px; }
   .sub-logo { font-size: 20px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #1B1A18; }
-  .sub-logo span { color: #00C8DB; }
-  .sub-tag { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #00C8DB; background: rgba(0,200,219,0.12); padding: 4px 12px; border-radius: 100px; }
+  .sub-logo span { color: #00BEDB; }
+  .sub-tag { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #00BEDB; background: rgba(0,190,219,0.12); padding: 4px 12px; border-radius: 100px; }
   .sub-card { background: #fff; border-radius: 16px; border: 1px solid #E6DCC9; overflow: hidden; margin-bottom: 14px; }
   .sub-card-head { padding: 14px 20px; border-bottom: 1px solid #F0E8D8; }
   .sub-card-head h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9E9284; margin: 0; }
@@ -27,19 +27,19 @@ const STYLES = `
   .sub-item-name { font-size: 16px; font-weight: 700; }
   .sub-item-sub { font-size: 12px; color: #6E665B; margin-top: 3px; line-height: 1.5; }
   .sub-item-price { text-align: right; flex-shrink: 0; }
-  .sub-item-price .big { font-size: 28px; font-weight: 800; color: #00C8DB; line-height: 1; }
+  .sub-item-price .big { font-size: 28px; font-weight: 800; color: #00BEDB; line-height: 1; }
   .sub-item-price .per { font-size: 12px; color: #6E665B; }
-  .sub-founder { background: rgba(0,200,219,0.08); border: 1px solid rgba(0,200,219,0.3); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; color: #04282B; line-height: 1.5; }
+  .sub-founder { background: rgba(0,190,219,0.08); border: 1px solid rgba(0,190,219,0.3); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 13px; color: #04282B; line-height: 1.5; }
   .sub-founder strong { font-weight: 700; }
   .sub-features { background: #fff; border-radius: 16px; border: 1px solid #E6DCC9; padding: 18px 20px; margin-bottom: 14px; }
   .sub-features h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9E9284; margin: 0 0 12px; }
   .sub-feat-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .sub-feat-list li { font-size: 14px; color: #1B1A18; display: flex; align-items: center; gap: 8px; }
-  .sub-feat-list li::before { content: "✓"; color: #00C8DB; font-weight: 800; flex-shrink: 0; }
+  .sub-feat-list li::before { content: "✓"; color: #00BEDB; font-weight: 800; flex-shrink: 0; }
   .sub-email-card { background: #fff; border-radius: 16px; border: 1px solid #E6DCC9; padding: 20px; margin-bottom: 14px; }
   .sub-email-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9E9284; margin-bottom: 10px; }
   .sub-email-input { width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1.5px solid #E6DCC9; border-radius: 12px; font-size: 15px; font-family: var(--font-dm-sans), 'DM Sans', sans-serif; color: #1B1A18; background: #FAFAF8; outline: none; transition: border-color 0.15s; }
-  .sub-email-input:focus { border-color: #00C8DB; }
+  .sub-email-input:focus { border-color: #00BEDB; }
   .sub-payment-card { background: #fff; border-radius: 16px; border: 1px solid #E6DCC9; padding: 20px; margin-bottom: 14px; }
   .sub-payment-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9E9284; margin-bottom: 14px; }
   .sub-btn { width: 100%; background: #E8743B; color: #fff; font-size: 16px; font-weight: 800; padding: 17px; border-radius: 14px; border: none; cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em; }
@@ -215,7 +215,7 @@ export default function CheckoutClientSub({ offerta }: { offerta: Offerta }) {
               </div>
               <Elements
                 stripe={stripePromise}
-                options={{ clientSecret, locale: "it", appearance: { theme: "stripe", variables: { colorPrimary: "#00C8DB" } } }}
+                options={{ clientSecret, locale: "it", appearance: { theme: "stripe", variables: { colorPrimary: "#00BEDB" } } }}
               >
                 <PaymentPhase slug={offerta.slug} email={email} clientSecret={clientSecret} />
               </Elements>

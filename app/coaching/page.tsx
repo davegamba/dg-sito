@@ -81,7 +81,7 @@ export default function CoachingPage() {
       <style>{`
         .ch-body{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#fafaf8;overflow-x:hidden}
         .ch-body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.032) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0}
-        :root{--accent:#00CBDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--bg-2:#161616;--bg-3:#1c1c1c;--bg-alt:#141414;--cyan-card:#0d1a1e;--cyan-card-ft:#0d2028;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525;--border-2:#333}
+        :root{--accent:#00BEDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--bg-2:#161616;--bg-3:#1c1c1c;--bg-alt:#141414;--cyan-card:#0d1a1e;--cyan-card-ft:#0d2028;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525;--border-2:#333}
         .ch-hero{position:relative;width:100%;height:82vh;max-height:660px;overflow:hidden;display:flex;align-items:center;justify-content:center}
         .ch-hero img.bg{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;object-position:center top;display:block;transform:translateY(-3%)}
         .ch-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(10,10,10,0.78) 50%,rgba(10,10,10,0.15) 100%);pointer-events:none}
@@ -95,7 +95,7 @@ export default function CoachingPage() {
         .ch-perchi-block{position:relative;z-index:1;padding:56px 24px 64px}
         .ch-perchi-inner{max-width:720px;margin:0 auto}
         .ch-perchi-list{display:flex;flex-direction:column;gap:14px;margin-top:36px}
-        .ch-perchi-item{display:flex;align-items:flex-start;gap:14px;background:var(--cyan-card);border:1px solid rgba(0,203,219,0.15);border-radius:16px;padding:22px 20px}
+        .ch-perchi-item{display:flex;align-items:flex-start;gap:14px;background:var(--cyan-card);border:1px solid rgba(0,190,219,0.15);border-radius:16px;padding:22px 20px}
         .ch-perchi-text{font-size:15px;color:var(--gray-3);line-height:1.6}
         .ch-press-topbar{position:relative;z-index:10;background:#fff;border-bottom:1px solid #e8e2d8;padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
         .ch-press-topbar-label{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:#aaa;margin-right:4px}
@@ -114,15 +114,15 @@ export default function CoachingPage() {
         .ch-section-title em{font-style:italic;color:var(--accent)}
         .ch-section-sub{font-size:16px;color:var(--gray-4);font-weight:300;line-height:1.7;max-width:580px;text-align:center;margin-left:auto;margin-right:auto}
         .ch-steps{display:flex;flex-direction:column;gap:16px}
-        .ch-step{background:var(--cyan-card);border:1px solid rgba(0,203,219,0.25);border-radius:20px;padding:28px;display:flex;gap:20px;align-items:flex-start}
+        .ch-step{background:var(--cyan-card);border:1px solid rgba(0,190,219,0.25);border-radius:20px;padding:28px;display:flex;gap:20px;align-items:flex-start}
         .ch-step-num{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:42px;color:var(--accent);line-height:1;flex-shrink:0;width:48px}
         .ch-step-title{font-size:16px;font-weight:600;margin-bottom:6px}
         .ch-step-text{font-size:14px;color:var(--gray-4);line-height:1.6}
-        .ch-cambio-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,203,219,0.1);border:1px solid rgba(0,203,219,0.25);color:var(--accent)}
+        .ch-cambio-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,190,219,0.1);border:1px solid rgba(0,190,219,0.25);color:var(--accent)}
         .ch-invest-lead{font-size:16px;color:var(--gray-3);line-height:1.7;max-width:620px;text-align:center;margin:0 auto 8px}
         .ch-invest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:40px auto 32px;align-items:stretch}
-        .ch-invest-card{background:var(--cyan-card);border:2px solid rgba(0,203,219,0.4);border-radius:18px;padding:32px 24px 28px;text-align:center;position:relative;display:flex;flex-direction:column}
-        .ch-invest-card.best{background:var(--cyan-card-ft);border-color:rgba(0,203,219,0.7)}
+        .ch-invest-card{background:var(--cyan-card);border:2px solid rgba(0,190,219,0.4);border-radius:18px;padding:32px 24px 28px;text-align:center;position:relative;display:flex;flex-direction:column}
+        .ch-invest-card.best{background:var(--cyan-card-ft);border-color:rgba(0,190,219,0.7)}
         .ch-invest-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#000;background:var(--accent);border-radius:100px;padding:4px 12px;white-space:nowrap}
         .ch-invest-dur{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
         .ch-invest-price{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:34px;color:var(--white);line-height:1}
@@ -139,7 +139,7 @@ export default function CoachingPage() {
         .ch-invest-scarcity strong{color:var(--gold)}
         .ch-faq-list{display:flex;flex-direction:column;gap:8px;margin-top:48px}
         .ch-faq-item{background:var(--bg);border:1px solid var(--border-2);border-radius:14px;overflow:hidden;transition:border-color 0.2s}
-        .ch-faq-item.open{border-color:rgba(0,203,219,0.4);background:#000}
+        .ch-faq-item.open{border-color:rgba(0,190,219,0.4);background:#000}
         .ch-faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:none;border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
         .ch-faq-icon{width:22px;height:22px;border-radius:50%;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gray-4);font-size:14px;transition:all 0.2s}
         .ch-faq-item.open .ch-faq-icon{border-color:var(--accent);color:var(--accent);transform:rotate(45deg)}

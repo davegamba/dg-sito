@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
       <p style="color:#9a9a94;font-size:14px;margin-bottom:24px">Ricevuta da davegamba.com/coaching</p>
       <table style="width:100%;border-collapse:collapse;background:#161616;border-radius:12px;overflow:hidden">
         <tr><td style="padding:8px 12px;color:#9a9a94;font-size:13px;white-space:nowrap">Nome</td><td style="padding:8px 12px;color:#fafaf8;font-size:14px;font-weight:600">${esc(nome)}</td></tr>
-        <tr style="background:#1c1c1c"><td style="padding:8px 12px;color:#9a9a94;font-size:13px">Email</td><td style="padding:8px 12px"><a href="mailto:${esc(email)}" style="color:#00CBDB;font-size:14px">${esc(email)}</a></td></tr>
+        <tr style="background:#1c1c1c"><td style="padding:8px 12px;color:#9a9a94;font-size:13px">Email</td><td style="padding:8px 12px"><a href="mailto:${esc(email)}" style="color:#00BEDB;font-size:14px">${esc(email)}</a></td></tr>
         ${campi}
       </table>
       ${salvata ? "" : `<p style="color:#e05555;font-size:12px;margin-top:16px">⚠️ Questa candidatura NON è stata salvata sul database: conservala da questa mail.</p>`}

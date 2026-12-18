@@ -110,7 +110,7 @@ export default function ExitPopup() {
       {/* Wrapper bordo gradiente ciano→giallo */}
       <div
         className="relative w-full max-w-2xl rounded-2xl p-px"
-        style={{ background: "linear-gradient(135deg, #00CBDB 0%, #F0C040 100%)" }}
+        style={{ background: "linear-gradient(135deg, #00BEDB 0%, #F0C040 100%)" }}
       >
       <div
         className="relative w-full rounded-2xl p-8 flex flex-col md:flex-row gap-6 md:items-center"
@@ -157,8 +157,8 @@ export default function ExitPopup() {
             onClick={handleStartQuiz}
             className="flex items-center justify-center gap-2.5 text-white font-bold text-base tracking-wide rounded-2xl px-7 py-4 transition-transform duration-200 hover:scale-[1.03]"
             style={{
-              background: "linear-gradient(135deg, #00e5f5 0%, #00CBDB 50%, #0090b8 100%)",
-              boxShadow: "0 8px 28px rgba(0,203,219,0.45), inset 0 1px 0 rgba(255,255,255,0.25)",
+              background: "linear-gradient(135deg, #00D6F5 0%, #00BEDB 50%, #0090b8 100%)",
+              boxShadow: "0 8px 28px rgba(0,190,219,0.45), inset 0 1px 0 rgba(255,255,255,0.25)",
             }}
           >
             <span style={{ filter: "sepia(1) saturate(5) hue-rotate(5deg)" }}>⚡</span> Fai il quiz gratis

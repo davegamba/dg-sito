@@ -22,7 +22,7 @@ export default function GraziePage() {
   return (
     <>
       <style>{`
-        .gz{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#fafaf8;min-height:100vh;padding:72px 22px 56px;--accent:#00CBDB;--gold:#F0C040;--card:#0d1a1e;--gray-4:#9a9a94;--gray-6:#5a5a55}
+        .gz{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#fafaf8;min-height:100vh;padding:72px 22px 56px;--accent:#00BEDB;--gold:#F0C040;--card:#0d1a1e;--gray-4:#9a9a94;--gray-6:#5a5a55}
         .gz-in{max-width:640px;margin:0 auto;text-align:center}
         .gz-eye{display:inline-block;font-size:12px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#000;background:var(--gold);border-radius:100px;padding:6px 16px;margin-bottom:18px}
         .gz-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(34px,5vw,54px);font-weight:700;line-height:1.08;margin:0 0 16px}
@@ -32,7 +32,7 @@ export default function GraziePage() {
         .gz-btn:hover{filter:brightness(1.06)}
         .gz-small{font-size:13px;color:var(--gray-4);margin-top:12px}
         .gz-steps{display:flex;flex-direction:column;gap:12px;margin:44px 0 0;text-align:left}
-        .gz-step{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid rgba(0,203,219,0.25);border-radius:16px;padding:20px 22px}
+        .gz-step{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid rgba(0,190,219,0.25);border-radius:16px;padding:20px 22px}
         .gz-n{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:36px;font-weight:700;line-height:1;color:var(--gold);width:34px;flex-shrink:0}
         .gz-t{font-size:16px;font-weight:700;margin-bottom:3px}
         .gz-x{font-size:14px;color:var(--gray-4);line-height:1.6}

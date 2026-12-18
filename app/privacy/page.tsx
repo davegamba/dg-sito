@@ -15,8 +15,8 @@ const sections = [
       <>
         <p><strong className="text-[#F0F0F0]">Dave Gamba</strong> (P.IVA 09230900962)<br />
         Via della Moscova 50 – 20100 Milano (MI), Italia</p>
-        <p>Email: <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a><br />
-        Sito: <a href="https://davegamba.com" className="text-[#00CBDB] hover:underline">davegamba.com</a></p>
+        <p>Email: <a href="mailto:info@davegamba.com" className="text-[#00BEDB] hover:underline">info@davegamba.com</a><br />
+        Sito: <a href="https://davegamba.com" className="text-[#00BEDB] hover:underline">davegamba.com</a></p>
       </>
     ),
   },
@@ -36,7 +36,7 @@ const sections = [
             "Dati da interazioni su Instagram — se commenti un nostro post o ci scrivi un messaggio diretto, conserviamo il tuo nome utente Instagram, il nome del profilo, il testo dell'interazione e la data, per poterti rispondere",
           ].map((item, i) => (
             <li key={i} className="flex gap-2 text-sm text-[#888888]">
-              <span className="text-[#00CBDB] mt-0.5 flex-shrink-0">▸</span>
+              <span className="text-[#00BEDB] mt-0.5 flex-shrink-0">▸</span>
               <span>{item}</span>
             </li>
           ))}
@@ -60,7 +60,7 @@ const sections = [
           "Risposta automatica a commenti e messaggi ricevuti sui nostri profili social",
         ].map((item, i) => (
           <li key={i} className="flex gap-2 text-sm text-[#888888]">
-            <span className="text-[#00CBDB] mt-0.5 flex-shrink-0">▸</span>
+            <span className="text-[#00BEDB] mt-0.5 flex-shrink-0">▸</span>
             <span>{item}</span>
           </li>
         ))}
@@ -73,7 +73,7 @@ const sections = [
       <>
         <p>Se commenti un nostro post su Instagram o ci scrivi un messaggio diretto, riceverai una risposta automatica. Per fornirla conserviamo il tuo nome utente, il nome del profilo, il testo del messaggio e la data.</p>
         <p className="mt-3">La base giuridica è il legittimo interesse a rispondere a chi ci contatta. Non usiamo questi dati per finalità diverse dalla risposta e non li cediamo a terzi. Non ti aggiungiamo a liste email: per quello serve la tua iscrizione esplicita.</p>
-        <p className="mt-3">Puoi chiedere la cancellazione di questi dati in qualsiasi momento scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a>. Il trattamento avviene esclusivamente sui nostri sistemi; Instagram tratta i tuoi dati secondo la propria informativa, su cui non abbiamo controllo.</p>
+        <p className="mt-3">Puoi chiedere la cancellazione di questi dati in qualsiasi momento scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00BEDB] hover:underline">info@davegamba.com</a>. Il trattamento avviene esclusivamente sui nostri sistemi; Instagram tratta i tuoi dati secondo la propria informativa, su cui non abbiamo controllo.</p>
       </>
     ),
   },
@@ -82,7 +82,7 @@ const sections = [
     content: (
       <>
         <p>Quando compili il questionario del coaching puoi indicarci infortuni, patologie, limitazioni fisiche, intolleranze e farmaci, e caricare una foto del tuo fisico. Sono dati sulla salute: una categoria particolare di dati personali (art. 9 GDPR).</p>
-        <p className="mt-3">Li usiamo solo per costruire il tuo piano di allenamento e alimentazione. Il trattamento si basa sul tuo <strong className="text-[#F0F0F0]">consenso esplicito</strong> (art. 9.2.a GDPR), che puoi revocare in qualsiasi momento scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a>. Se non vuoi indicare questi dati, puoi lasciare vuoti i campi relativi: il piano sarà costruito con le informazioni che ci dai.</p>
+        <p className="mt-3">Li usiamo solo per costruire il tuo piano di allenamento e alimentazione. Il trattamento si basa sul tuo <strong className="text-[#F0F0F0]">consenso esplicito</strong> (art. 9.2.a GDPR), che puoi revocare in qualsiasi momento scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00BEDB] hover:underline">info@davegamba.com</a>. Se non vuoi indicare questi dati, puoi lasciare vuoti i campi relativi: il piano sarà costruito con le informazioni che ci dai.</p>
         <p className="mt-3">Le foto sono conservate in un archivio privato, non accessibile dal pubblico. Non pubblichiamo né cediamo a terzi le foto e i dati sulla salute; sono trattati solo dai fornitori tecnici indicati nella sezione 7.</p>
         <p className="mt-3">Il coaching non è un servizio medico e non sostituisce il parere del tuo medico.</p>
       </>
@@ -100,7 +100,7 @@ const sections = [
           "Legittimo interesse (art. 6.1.f GDPR) — per la sicurezza del sito, la risposta a chi ci contatta sui social e la difesa in giudizio",
         ].map((item, i) => (
           <li key={i} className="flex gap-2 text-sm text-[#888888]">
-            <span className="text-[#00CBDB] mt-0.5 flex-shrink-0">▸</span>
+            <span className="text-[#00BEDB] mt-0.5 flex-shrink-0">▸</span>
             <span>{item}</span>
           </li>
         ))}
@@ -126,8 +126,8 @@ const sections = [
             { name: "Netlify", desc: "hosting dell'area Club (club.davegamba.com)", href: "https://www.netlify.com/privacy/" },
           ].map((item, i) => (
             <li key={i} className="flex gap-2 text-sm text-[#888888]">
-              <span className="text-[#00CBDB] mt-0.5 flex-shrink-0">▸</span>
-              <span><strong className="text-[#F0F0F0]">{item.name}</strong> — {item.desc} (<a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[#00CBDB] hover:underline">privacy policy</a>)</span>
+              <span className="text-[#00BEDB] mt-0.5 flex-shrink-0">▸</span>
+              <span><strong className="text-[#F0F0F0]">{item.name}</strong> — {item.desc} (<a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[#00BEDB] hover:underline">privacy policy</a>)</span>
             </li>
           ))}
         </ul>
@@ -155,7 +155,7 @@ const sections = [
           "Dati di navigazione (Google Analytics): conservati per il periodo impostato nel nostro account Google Analytics, che non supera i 14 mesi",
         ].map((item, i) => (
           <li key={i} className="flex gap-2 text-sm text-[#888888]">
-            <span className="text-[#00CBDB] mt-0.5 flex-shrink-0">▸</span>
+            <span className="text-[#00BEDB] mt-0.5 flex-shrink-0">▸</span>
             <span>{item}</span>
           </li>
         ))}
@@ -166,7 +166,7 @@ const sections = [
     title: "10. I tuoi diritti (GDPR)",
     content: (
       <>
-        <p>Puoi esercitare i seguenti diritti in qualsiasi momento scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a>. Risponderemo entro <strong className="text-[#F0F0F0]">30 giorni</strong>, gratuitamente:</p>
+        <p>Puoi esercitare i seguenti diritti in qualsiasi momento scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00BEDB] hover:underline">info@davegamba.com</a>. Risponderemo entro <strong className="text-[#F0F0F0]">30 giorni</strong>, gratuitamente:</p>
         <ul className="mt-3 space-y-2">
           {[
             "Accesso — ricevere copia dei tuoi dati personali trattati",
@@ -178,12 +178,12 @@ const sections = [
             "Revoca del consenso — senza pregiudicare la liceità del trattamento precedente",
           ].map((item, i) => (
             <li key={i} className="flex gap-2 text-sm text-[#888888]">
-              <span className="text-[#00CBDB] mt-0.5 flex-shrink-0">▸</span>
+              <span className="text-[#00BEDB] mt-0.5 flex-shrink-0">▸</span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-3">Hai il diritto di proporre reclamo al <strong className="text-[#F0F0F0]">Garante per la Protezione dei Dati Personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" className="text-[#00CBDB] hover:underline">garanteprivacy.it</a>).</p>
+        <p className="mt-3">Hai il diritto di proporre reclamo al <strong className="text-[#F0F0F0]">Garante per la Protezione dei Dati Personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" className="text-[#00BEDB] hover:underline">garanteprivacy.it</a>).</p>
       </>
     ),
   },
@@ -198,14 +198,14 @@ const sections = [
             "Meta Pixel — cookie di marketing per misurare e ottimizzare le campagne pubblicitarie, installati solo dopo che hai cliccato \"Accetta tutti\" nel banner",
           ].map((item, i) => (
             <li key={i} className="flex gap-2 text-sm text-[#888888]">
-              <span className="text-[#00CBDB] mt-0.5 flex-shrink-0">▸</span>
+              <span className="text-[#00BEDB] mt-0.5 flex-shrink-0">▸</span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-3"><strong className="text-[#F0F0F0]">Email.</strong> Le mie email possono contenere strumenti di tracciamento (come pixel e link tracciati) che misurano aperture e clic, per capire quali contenuti ti sono utili. Lo faccio solo con il tuo consenso, che dai quando ti iscrivi (per chi era già iscritto, ti ho informato con una comunicazione del 10 novembre 2026) e puoi revocare in qualsiasi momento disiscrivendoti da una mail o scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a>. Le email di servizio (come l&apos;accesso all&apos;area riservata) possono usare solo gli strumenti tecnici necessari alla consegna e conteggi aggregati e anonimi di aperture e clic, non associati a singole persone.</p>
+        <p className="mt-3"><strong className="text-[#F0F0F0]">Email.</strong> Le mie email possono contenere strumenti di tracciamento (come pixel e link tracciati) che misurano aperture e clic, per capire quali contenuti ti sono utili. Lo faccio solo con il tuo consenso, che dai quando ti iscrivi (per chi era già iscritto, ti ho informato con una comunicazione del 10 novembre 2026) e puoi revocare in qualsiasi momento disiscrivendoti da una mail o scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00BEDB] hover:underline">info@davegamba.com</a>. Le email di servizio (come l&apos;accesso all&apos;area riservata) possono usare solo gli strumenti tecnici necessari alla consegna e conteggi aggregati e anonimi di aperture e clic, non associati a singole persone.</p>
         <p className="mt-3">Se scegli &quot;Solo essenziali&quot;, o non scegli, Google Analytics e Meta Pixel non vengono caricati. Puoi cambiare o revocare la scelta in qualsiasi momento dal link &quot;Preferenze cookie&quot; in fondo a ogni pagina. La scelta viene riproposta dopo circa 6 mesi.</p>
-        <p className="mt-3">Puoi anche disabilitare i cookie analitici nelle impostazioni del tuo browser o tramite <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#00CBDB] hover:underline">Google Analytics Opt-out</a>.</p>
+        <p className="mt-3">Puoi anche disabilitare i cookie analitici nelle impostazioni del tuo browser o tramite <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#00BEDB] hover:underline">Google Analytics Opt-out</a>.</p>
       </>
     ),
   },
@@ -244,12 +244,12 @@ export default function PrivacyPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
 
           {/* Back */}
-          <Link href="/" className="inline-flex items-center gap-2 text-[#00CBDB] text-xs font-semibold uppercase tracking-widest mb-12 hover:opacity-70 transition-opacity">
+          <Link href="/" className="inline-flex items-center gap-2 text-[#00BEDB] text-xs font-semibold uppercase tracking-widest mb-12 hover:opacity-70 transition-opacity">
             ← Torna alla home
           </Link>
 
           {/* Header */}
-          <p className="text-[#00CBDB] text-xs font-semibold uppercase tracking-widest mb-3">
+          <p className="text-[#00BEDB] text-xs font-semibold uppercase tracking-widest mb-3">
             Ai sensi dell&apos;art. 13 Reg. UE n. 679/2016
           </p>
           <h1 className="font-serif text-4xl md:text-5xl text-[#F0F0F0] mb-3">Privacy Policy</h1>
@@ -269,7 +269,7 @@ export default function PrivacyPage() {
           <div className="space-y-6">
             {sections.map((s) => (
               <div key={s.title} className="p-6 rounded-2xl border border-[#1e1e2e] bg-[#0d0d14]">
-                <h2 className="text-[#00CBDB] text-xs font-semibold uppercase tracking-wider mb-4">{s.title}</h2>
+                <h2 className="text-[#00BEDB] text-xs font-semibold uppercase tracking-wider mb-4">{s.title}</h2>
                 <div className="text-sm text-[#888888] leading-relaxed space-y-3">
                   {s.content}
                 </div>

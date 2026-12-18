@@ -100,14 +100,14 @@ function TestimonialCard({ t, dark }: { t: typeof testimonials[0]; dark?: boolea
           : { background: "#fff", border: "1px solid #e5ddd0" }
       }
     >
-      <span className="inline-flex items-center w-fit px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-[#00cbdb0f] border border-[#00cbdb33] text-[#00CBDB]">
+      <span className="inline-flex items-center w-fit px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-[#00BEDB0f] border border-[#00BEDB33] text-[#00BEDB]">
         {t.result}
       </span>
       <p className={`text-sm leading-relaxed flex-1 ${dark ? "text-white/70" : "text-[#5a5248]"}`}>
         &ldquo;{t.text}&rdquo;
       </p>
       <div className={`flex items-center gap-3 pt-3 border-t ${dark ? "border-white/10" : "border-[#e5ddd0]"}`}>
-        <div className="w-9 h-9 rounded-full bg-[#00cbdb18] flex items-center justify-center text-[#00CBDB] text-sm font-bold shrink-0">
+        <div className="w-9 h-9 rounded-full bg-[#00BEDB18] flex items-center justify-center text-[#00BEDB] text-sm font-bold shrink-0">
           {t.name[0]}
         </div>
         <div>
@@ -126,7 +126,7 @@ export default function Testimonials({ variant = "light" }: { variant?: "light" 
   return (
     <section className="py-12 sm:py-16 overflow-hidden gsap-fade" style={dark ? { background: "#141414", borderTop: "1px solid #252525", borderBottom: "1px solid #252525" } : { background: "#F5F1EB" }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-8">
-        <span className="text-[#00CBDB] text-xs font-semibold tracking-widest uppercase mb-3 block">
+        <span className="text-[#00BEDB] text-xs font-semibold tracking-widest uppercase mb-3 block">
           Risultati reali
         </span>
         <h2 className={`font-serif text-3xl sm:text-4xl ${dark ? "text-white" : "text-[#0A1A20]"}`}>

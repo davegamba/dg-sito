@@ -34,7 +34,7 @@ export default function ClubBlock() {
               backdropFilter: "blur(10px)",
             }}
           >
-            <span className="text-[#00CBDB] text-xs font-semibold tracking-[0.2em] uppercase">
+            <span className="text-[#00BEDB] text-xs font-semibold tracking-[0.2em] uppercase">
               Membership
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-white leading-tight">
@@ -45,11 +45,11 @@ export default function ClubBlock() {
             </p>
             <Link
               href="https://club.davegamba.com/entra-nel-club"
-              className="inline-flex items-center justify-center gap-2 font-semibold text-sm tracking-wide rounded-xl px-6 py-3 transition-colors duration-200 w-fit hover:bg-[rgba(0,203,219,0.12)]"
+              className="inline-flex items-center justify-center gap-2 font-semibold text-sm tracking-wide rounded-xl px-6 py-3 transition-colors duration-200 w-fit hover:bg-[rgba(0,190,219,0.12)]"
               style={{
-                color: "#00CBDB",
-                border: "1px solid rgba(0,203,219,0.55)",
-                background: "rgba(0,203,219,0.06)",
+                color: "#00BEDB",
+                border: "1px solid rgba(0,190,219,0.55)",
+                background: "rgba(0,190,219,0.06)",
               }}
             >
               Entra nel Club
