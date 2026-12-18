@@ -45,7 +45,7 @@ const sections = [
     content: (
       <>
         <p>I prezzi indicati sono in euro (€) e comprensivi di IVA ove applicabile. I pagamenti vengono elaborati in modo sicuro tramite <strong className="text-[#F0F0F0]">Stripe</strong>. Accettiamo carte di credito/debito e altri metodi disponibili su Stripe. L&apos;accesso al prodotto acquistato viene attivato immediatamente dopo la conferma del pagamento.</p>
-        <p><strong className="text-[#F0F0F0]">Abbonamenti.</strong> Il DG Athletic Club si rinnova automaticamente alla scadenza di ogni periodo (mensile o annuale), al prezzo indicato al momento dell&apos;acquisto, finché non lo disdici. Puoi disdire in qualsiasi momento scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a>. La disdetta ferma i rinnovi successivi e mantieni l&apos;accesso fino alla fine del periodo già pagato.</p>
+        <p><strong className="text-[#F0F0F0]">Abbonamenti.</strong> Il DG Athletic Club si rinnova automaticamente alla scadenza di ogni periodo (mensile o annuale), al prezzo indicato al momento dell&apos;acquisto, finché non lo disdici. Puoi disdire in qualsiasi momento dal tuo profilo nell&apos;app (Profilo → Gestisci abbonamento) oppure scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a>. La disdetta ferma i rinnovi successivi e mantieni l&apos;accesso fino alla fine del periodo già pagato.</p>
       </>
     ),
   },
@@ -55,7 +55,7 @@ const sections = [
       <>
         <p>Se acquisti come consumatore hai <strong className="text-[#F0F0F0]">14 giorni di tempo per recedere</strong> dal contratto, senza dover spiegare il motivo (artt. 52 e seguenti del D.Lgs. 206/2005, Codice del Consumo). Per farlo scrivi a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a>.</p>
         <p><strong className="text-[#F0F0F0]">Contenuti digitali.</strong> Il recesso non si applica ai contenuti digitali non forniti su supporto materiale se l&apos;esecuzione è iniziata con il tuo consenso espresso e la tua accettazione di perdere il diritto di recesso, dati prima dell&apos;acquisto (art. 59, lett. o, Codice del Consumo). In mancanza di questo consenso e di questa accettazione, il diritto di recesso resta valido.</p>
-        <p><strong className="text-[#F0F0F0]">DG Athletic Club (abbonamento).</strong> Il Club ha un periodo di prova gratuita, pensato per farti valutare il servizio prima del primo pagamento: se disdici durante la prova non paghi nulla. Dopo il primo pagamento non rimborsiamo i periodi già pagati: puoi disdire in qualsiasi momento e mantieni l&apos;accesso fino alla fine del periodo in corso. Restano ferme le tutele che la legge ti riconosce come consumatore.</p>
+        <p><strong className="text-[#F0F0F0]">DG Athletic Club (abbonamento).</strong> Il Club si può provare gratis in due modi: la Scheda Start (7 giorni, senza carta) e la prova con carta (7 giorni: se disdici prima della fine non paghi nulla). Dopo il primo pagamento hai 14 giorni di garanzia &quot;soddisfatto o rimborsato&quot;, sia sul piano mensile sia su quello annuale: scrivi a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a> e ti rimborso. Dopo i 14 giorni non rimborso i periodi già pagati: puoi disdire in qualsiasi momento e mantieni l&apos;accesso fino alla fine del periodo in corso. Restano ferme le tutele che la legge ti riconosce come consumatore.</p>
         <p><strong className="text-[#F0F0F0]">Altri servizi (coaching).</strong> Se chiedi di iniziare subito il servizio e poi recedi entro 14 giorni, ti rimborsiamo quanto hai pagato meno la parte già ricevuta, calcolata in proporzione (art. 57 Codice del Consumo). Il rimborso avviene entro 14 giorni dal recesso, con lo stesso metodo di pagamento usato per l&apos;acquisto.</p>
       </>
     ),
@@ -64,7 +64,7 @@ const sections = [
     title: "5. Rimborsi oltre il recesso",
     content: (
       <>
-        <p>Oltre ai diritti di legge, valutiamo ogni richiesta di rimborso caso per caso. Se ritieni che il prodotto non corrisponda a quanto descritto, scrivici entro <strong className="text-[#F0F0F0]">7 giorni dall&apos;acquisto</strong> a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a> con la tua motivazione.</p>
+        <p>Oltre ai diritti di legge, valutiamo ogni richiesta di rimborso per i prodotti diversi dal Club (che ha la sua garanzia di 14 giorni, descritta sopra). Se ritieni che il prodotto non corrisponda a quanto descritto, scrivici entro <strong className="text-[#F0F0F0]">7 giorni dall&apos;acquisto</strong> a <a href="mailto:info@davegamba.com" className="text-[#00CBDB] hover:underline">info@davegamba.com</a> con la tua motivazione.</p>
         <p>Non vengono effettuati rimborsi volontari dopo l&apos;accesso ai contenuti per motivazioni come mancanza di tempo o cambio di intenzioni, fermi restando i tuoi diritti di legge.</p>
       </>
     ),
@@ -142,7 +142,7 @@ export default function TerminiPage() {
             Documento legale
           </p>
           <h1 className="font-serif text-4xl md:text-5xl text-[#F0F0F0] mb-3">Termini e Condizioni</h1>
-          <p className="text-[#444444] text-sm mb-16">Ultimo aggiornamento: 16 ottobre 2026</p>
+          <p className="text-[#444444] text-sm mb-16">Ultimo aggiornamento: 18 dicembre 2026</p>
 
           {/* Sections */}
           <div className="space-y-6">
