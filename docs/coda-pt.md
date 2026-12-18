@@ -206,5 +206,9 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Spagnolo:** quando sarà pubblicato (`content/es/mantequilla-de-cacahuete-engorda.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `pasta-de-amendoim-engorda`
 - **Ricerche:** pasta de amendoim engorda; pasta de amendoim faz mal; pasta de amendoim colesterol; qual pasta de amendoim escolher
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (18/12/2026, hl=pt-BR):
+  - **pasta de amendoim engorda**: Quem quer perder peso pode comer pasta de amendoim?; O que acontece se eu comer pasta de amendoim todos os dias?; 1 colher de pasta de amendoim engorda?; Comer banana com pasta de amendoim engorda?
+  - **pasta de amendoim faz mal**: Pode-se comer pasta de amendoim todos os dias?; A pasta de amendoim é inflamatória?; Quem não deve consumir pasta de amendoim?; Quais são os pontos negativos da pasta de amendoim?
+  - **pasta de amendoim colesterol**: Quem tem colesterol alto pode comer pasta de amendoim?; É saudável comer pasta de amendoim todos os dias?; Qual o maior vilão do colesterol?; A banana faz mal para triglicerídeos altos?
+  - **qual pasta de amendoim escolher**: Qual a pasta de amendoim mais recomendada?; Quais são as melhores marcas de pasta de amendoim saudável?; Como escolher uma pasta de amendoim?; É saudável comer pasta de amendoim todos os dias?
 - **Note:** in Brasile "pasta de amendoim" (a volte "manteiga de amendoim"): scegli il termine più cercato.
