@@ -186,8 +186,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `mandorle-frutta-secca-quante-al-giorno`
 - **Ricerche:** quante mandorle al giorno; la frutta secca fa ingrassare; mandorle controindicazioni; frutta secca a dieta
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (18/12/2026, hl=it):
+  - **quante mandorle al giorno**: Cosa fanno 10 mandorle al giorno?; Qual è il momento migliore per mangiare le mandorle?; Cosa è meglio mangiare, mandorle o noci?; Cosa comporta mangiare mandorle tutti i giorni?
+  - **la frutta secca fa ingrassare**: Quale frutta secca aiuta a dimagrire?; Cosa succede se mangio frutta secca tutti i giorni?; Quale frutta secca fa gonfiare la pancia?; Quanta frutta secca mangiare per non ingrassare?
+  - **mandorle controindicazioni**: Quando non si devono mangiare le mandorle?; A quale organo fanno bene le mandorle?; Quante mandorle puoi mangiare in un giorno?; Chi è che non può mangiare le mandorle?
+  - **frutta secca a dieta**: Quale frutta secca mangiare per la dieta?; Quanta frutta secca si può mangiare in una dieta?; Qual è la frutta secca meno calorica in assoluto?; Qual è la frutta secca più magra?
+- **Copertina:** pronta
 - **Prompt copertina:** A small handful of almonds, walnuts and pistachios in an open palm above a bowl of mixed nuts, kitchen background softly blurred. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
@@ -196,8 +200,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `avocado-fa-ingrassare`
 - **Ricerche:** l'avocado fa ingrassare; avocado a dieta; avocado controindicazioni; mezzo avocado al giorno
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (18/12/2026, hl=it):
+  - **l'avocado fa ingrassare**: Come si mangia l'avocado per dimagrire?; Cosa succede se si mangia un avocado tutti i giorni?; Quanto avocado si può mangiare al giorno a dieta?; L'avocado fa gonfiare la pancia?
+  - **avocado a dieta**: Come si mangia l'avocado per dimagrire?; Quanto avocado si può mangiare a dieta?; L'avocado fa gonfiare la pancia?; L'avocado aiuta a perdere peso?
+  - **avocado controindicazioni**: Quando non mangiare un avocado?; A quale organo fa bene l'avocado?; Quali sono i lati negativi dell'avocado?; Chi ha il colesterolo alto può mangiare l'avocado?
+  - **mezzo avocado al giorno**: Quanto avocado si può mangiare al giorno?; Qual è l'orario migliore per mangiare l'avocado?; A quale organo fa bene l'avocado?; Quando non bisogna mangiare l'avocado?
+- **Copertina:** pronta
 - **Prompt copertina:** A halved avocado with the pit and a slice of wholegrain toast topped with avocado and a poached egg on a light plate. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
@@ -206,8 +214,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `miele-fa-ingrassare`
 - **Ricerche:** il miele fa ingrassare; miele o zucchero; miele a dieta; miele controindicazioni
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (19/12/2026, hl=it):
+  - **il miele fa ingrassare**: Quanto miele al giorno per non ingrassare?; Cosa succede se si mangia miele tutti i giorni?; Cosa fa ingrassare di più, lo zucchero o il miele?; Come usare il miele per dimagrire?
+  - **miele o zucchero**: Perché il miele è meglio dello zucchero?; Cosa fa meno male, il miele o lo zucchero?; Cosa succede se uso il miele al posto dello zucchero?; Chi ha più calorie, il miele o lo zucchero?
+  - **miele a dieta**: Quanto miele si può mangiare a dieta?; Come usare il miele per dimagrire?; Quante calorie hanno 2 cucchiaini di miele?; Che miele prendere per la dieta?
+  - **miele controindicazioni**: Cosa fa un cucchiaino di miele al giorno?; Quando non mangiare il miele?; Cosa fa il miele allo stomaco?; Fino a quale età è vietato il miele?
+- **Copertina:** pronta
 - **Prompt copertina:** A wooden honey dipper dripping honey into a cup of tea next to a glass jar of honey and a few sugar cubes. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 
 ---
@@ -216,6 +228,10 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Stato:** da fare
 - **Slug:** `mozzarella-fa-ingrassare`
 - **Ricerche:** la mozzarella fa ingrassare; mozzarella a cena; mozzarella di bufala calorie; mozzarella a dieta
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (19/12/2026, hl=it):
+  - **la mozzarella fa ingrassare**: Chi è a dieta può mangiare la mozzarella?; La mozzarella fa gonfiare la pancia?; Cosa abbinare alla mozzarella per cena?; Quanta mozzarella si può mangiare al giorno?
+  - **mozzarella a cena**: Quanta mozzarella si può mangiare a cena?; Si può mangiare la mozzarella la sera?; Posso mangiare la mozzarella a cena se sono a dieta?; Come abbinare la mozzarella a cena?
+  - **mozzarella di bufala calorie**: Quanta mozzarella di bufala si può mangiare a dieta?; Qual è più grassa, la mozzarella di bufala o quella normale?; Quante calorie ha una mozzarella di bufala da 250 g?; Quali sono i benefici della mozzarella di bufala?
+  - **mozzarella a dieta**: Quando si è a dieta si può mangiare la mozzarella?; Quante mozzarelle si possono mangiare a dieta?; Con cosa si può mangiare la mozzarella quando si è a dieta?; Quale mozzarella non fa ingrassare?
+- **Copertina:** pronta
 - **Prompt copertina:** A fresh mozzarella ball torn open on a plate with cherry tomatoes and basil, caprese style, on a linen tablecloth. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
