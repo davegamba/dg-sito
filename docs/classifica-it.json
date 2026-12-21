@@ -1,197 +1,192 @@
 {
- "aggiornato": "2026-12-14",
- "periodo": "2026-09-14 / 2026-12-12",
+ "aggiornato": "2026-12-21",
+ "periodo": "2026-09-21 / 2026-12-19",
  "nota": "Articoli italiani in ordine di clic, poi impressioni (Search Console). Usata da articolo-es e articolo-pt per riempire le code.",
  "articoli": [
   {
    "slug": "yogurt-greco-proprieta-valori",
-   "clic": 141,
-   "impressioni": 42474
-  },
-  {
-   "slug": "recupero-tra-le-serie",
-   "clic": 39,
-   "impressioni": 8362
+   "clic": 139,
+   "impressioni": 43071
   },
   {
    "slug": "colazione-proteica-cosa-mangiare",
-   "clic": 39,
-   "impressioni": 8168
+   "clic": 42,
+   "impressioni": 8784
+  },
+  {
+   "slug": "recupero-tra-le-serie",
+   "clic": 40,
+   "impressioni": 9032
+  },
+  {
+   "slug": "burro-chiarificato-proprieta",
+   "clic": 34,
+   "impressioni": 18913
   },
   {
    "slug": "quante-volte-allenarsi-a-settimana",
    "clic": 31,
-   "impressioni": 5753
-  },
-  {
-   "slug": "burro-chiarificato-proprieta",
-   "clic": 29,
-   "impressioni": 17079
+   "impressioni": 5941
   },
   {
    "slug": "testosterone-allenamento-forza",
    "clic": 28,
-   "impressioni": 5307
+   "impressioni": 5074
   },
   {
    "slug": "fiocchi-di-latte-fanno-male",
-   "clic": 17,
-   "impressioni": 966
+   "clic": 22,
+   "impressioni": 1329
   },
   {
    "slug": "allenarsi-20-minuti",
-   "clic": 15,
-   "impressioni": 1914
+   "clic": 17,
+   "impressioni": 1975
+  },
+  {
+   "slug": "plumcake-proteico",
+   "clic": 12,
+   "impressioni": 753
   },
   {
    "slug": "pancake-proteici",
-   "clic": 13,
-   "impressioni": 376
+   "clic": 10,
+   "impressioni": 384
+  },
+  {
+   "slug": "quanti-passi-al-giorno",
+   "clic": 9,
+   "impressioni": 3904
   },
   {
    "slug": "deficit-calorico",
    "clic": 9,
-   "impressioni": 2250
-  },
-  {
-   "slug": "plumcake-proteico",
-   "clic": 9,
-   "impressioni": 542
-  },
-  {
-   "slug": "quanti-passi-al-giorno",
-   "clic": 8,
-   "impressioni": 3899
+   "impressioni": 2272
   },
   {
    "slug": "burro-di-arachidi-fa-ingrassare",
-   "clic": 7,
-   "impressioni": 1403
+   "clic": 8,
+   "impressioni": 1583
+  },
+  {
+   "slug": "porridge-proteico-overnight-oats",
+   "clic": 8,
+   "impressioni": 794
+  },
+  {
+   "slug": "esercizi-gambe",
+   "clic": 5,
+   "impressioni": 681
   },
   {
    "slug": "allenamento-ansia-depressione",
    "clic": 5,
-   "impressioni": 417
+   "impressioni": 463
   },
   {
    "slug": "trazioni-alla-sbarra",
    "clic": 4,
-   "impressioni": 1892
+   "impressioni": 2078
   },
   {
    "slug": "tonno-in-scatola-fa-male",
    "clic": 4,
-   "impressioni": 1023
+   "impressioni": 1048
   },
   {
-   "slug": "porridge-proteico-overnight-oats",
+   "slug": "ozempic-massa-muscolare",
    "clic": 4,
-   "impressioni": 523
+   "impressioni": 229
   },
   {
    "slug": "esercizi-dorsali",
    "clic": 3,
-   "impressioni": 1686
+   "impressioni": 1972
   },
   {
-   "slug": "esercizi-gambe",
+   "slug": "pasta-fa-ingrassare",
    "clic": 3,
-   "impressioni": 536
-  },
-  {
-   "slug": "ozempic-massa-muscolare",
-   "clic": 3,
-   "impressioni": 221
+   "impressioni": 1110
   },
   {
    "slug": "quali-integratori-prendere",
    "clic": 3,
-   "impressioni": 45
-  },
-  {
-   "slug": "proteine-fanno-male-ai-reni",
-   "clic": 2,
-   "impressioni": 743
+   "impressioni": 44
   },
   {
    "slug": "distorsione-alla-caviglia-cosa-fare",
    "clic": 2,
-   "impressioni": 710
+   "impressioni": 687
   },
   {
-   "slug": "esercizi-glutei",
+   "slug": "proteine-fanno-male-ai-reni",
    "clic": 2,
-   "impressioni": 535
+   "impressioni": 664
   },
   {
    "slug": "esercizi-spalle",
    "clic": 2,
-   "impressioni": 423
+   "impressioni": 375
   },
   {
    "slug": "stato-di-flow",
    "clic": 2,
-   "impressioni": 395
+   "impressioni": 363
+  },
+  {
+   "slug": "esercizi-glutei",
+   "clic": 1,
+   "impressioni": 462
   },
   {
    "slug": "parmigiano-colesterolo",
    "clic": 1,
-   "impressioni": 311
-  },
-  {
-   "slug": "grasso-addominale-uomo",
-   "clic": 1,
-   "impressioni": 278
-  },
-  {
-   "slug": "esercizi-braccia",
-   "clic": 1,
-   "impressioni": 268
+   "impressioni": 313
   },
   {
    "slug": "fame-nervosa",
    "clic": 1,
-   "impressioni": 268
+   "impressioni": 300
   },
   {
    "slug": "esercizi-pettorali",
    "clic": 1,
-   "impressioni": 211
+   "impressioni": 264
   },
   {
    "slug": "camminata-giapponese",
    "clic": 1,
-   "impressioni": 205
-  },
-  {
-   "slug": "ricotta-fa-ingrassare",
-   "clic": 1,
-   "impressioni": 185
+   "impressioni": 228
   },
   {
    "slug": "come-dimagrire-velocemente",
    "clic": 1,
-   "impressioni": 183
+   "impressioni": 189
+  },
+  {
+   "slug": "ricotta-fa-ingrassare",
+   "clic": 1,
+   "impressioni": 186
   },
   {
    "slug": "quante-uova-al-giorno",
    "clic": 1,
-   "impressioni": 171
+   "impressioni": 157
   },
   {
    "slug": "ritenzione-idrica",
    "clic": 1,
-   "impressioni": 49
+   "impressioni": 46
   },
   {
    "slug": "allenamento-a-casa",
    "clic": 1,
-   "impressioni": 35
+   "impressioni": 33
   },
   {
    "slug": "mal-di-schiena",
    "clic": 1,
-   "impressioni": 26
+   "impressioni": 32
   },
   {
    "slug": "calcolo-fabbisogno-calorico",
@@ -201,32 +196,42 @@
   {
    "slug": "omega-3",
    "clic": 1,
-   "impressioni": 3
+   "impressioni": 5
   },
   {
    "slug": "quante-proteine-al-giorno",
    "clic": 0,
-   "impressioni": 774
+   "impressioni": 859
   },
   {
    "slug": "creatina-a-cosa-serve",
    "clic": 0,
-   "impressioni": 623
-  },
-  {
-   "slug": "stretching-benefici",
-   "clic": 0,
-   "impressioni": 460
+   "impressioni": 688
   },
   {
    "slug": "sgarro-abbuffata",
    "clic": 0,
-   "impressioni": 413
+   "impressioni": 616
   },
   {
-   "slug": "pasta-fa-ingrassare",
+   "slug": "stretching-benefici",
    "clic": 0,
-   "impressioni": 316
+   "impressioni": 476
+  },
+  {
+   "slug": "esercizi-braccia",
+   "clic": 0,
+   "impressioni": 293
+  },
+  {
+   "slug": "grasso-addominale-uomo",
+   "clic": 0,
+   "impressioni": 263
+  },
+  {
+   "slug": "pane-fa-ingrassare",
+   "clic": 0,
+   "impressioni": 228
   },
   {
    "slug": "stare-seduti-fa-male",
@@ -234,84 +239,89 @@
    "impressioni": 154
   },
   {
-   "slug": "sarcopenia-perdita-massa-muscolare",
+   "slug": "esercizi-addominali",
    "clic": 0,
    "impressioni": 104
   },
   {
-   "slug": "perche-non-dimagrisco",
-   "clic": 0,
-   "impressioni": 96
-  },
-  {
-   "slug": "esercizi-addominali",
+   "slug": "sarcopenia-perdita-massa-muscolare",
    "clic": 0,
    "impressioni": 94
   },
   {
    "slug": "come-non-ingrassare-a-natale",
    "clic": 0,
-   "impressioni": 79
+   "impressioni": 89
   },
   {
    "slug": "kefir-benefici-controindicazioni",
    "clic": 0,
-   "impressioni": 77
+   "impressioni": 81
+  },
+  {
+   "slug": "perche-non-dimagrisco",
+   "clic": 0,
+   "impressioni": 80
   },
   {
    "slug": "digiuno-intermittente",
    "clic": 0,
-   "impressioni": 72
-  },
-  {
-   "slug": "dimagrire-dopo-i-40-uomo",
-   "clic": 0,
-   "impressioni": 67
+   "impressioni": 79
   },
   {
    "slug": "barrette-proteiche-fatte-in-casa",
    "clic": 0,
-   "impressioni": 61
-  },
-  {
-   "slug": "allenarsi-a-digiuno",
-   "clic": 0,
-   "impressioni": 52
-  },
-  {
-   "slug": "fibre-solubili-insolubili",
-   "clic": 0,
-   "impressioni": 51
+   "impressioni": 66
   },
   {
    "slug": "vitamina-d",
    "clic": 0,
-   "impressioni": 50
+   "impressioni": 60
+  },
+  {
+   "slug": "dimagrire-dopo-i-40-uomo",
+   "clic": 0,
+   "impressioni": 57
+  },
+  {
+   "slug": "fibre-solubili-insolubili",
+   "clic": 0,
+   "impressioni": 52
+  },
+  {
+   "slug": "allenarsi-a-digiuno",
+   "clic": 0,
+   "impressioni": 49
   },
   {
    "slug": "anti-aging",
    "clic": 0,
-   "impressioni": 43
+   "impressioni": 48
   },
   {
-   "slug": "cosa-mangiare-dopo-allenamento",
+   "slug": "alimenti-fanno-male-o-ingrassare",
    "clic": 0,
    "impressioni": 38
   },
   {
-   "slug": "come-aumentare-testosterone",
+   "slug": "cosa-mangiare-dopo-allenamento",
    "clic": 0,
-   "impressioni": 35
+   "impressioni": 34
   },
   {
    "slug": "cardio-o-pesi-per-dimagrire",
    "clic": 0,
-   "impressioni": 31
+   "impressioni": 30
+  },
+  {
+   "slug": "come-aumentare-testosterone",
+   "clic": 0,
+   "impressioni": 30
   },
   {
    "slug": "esercizi-respirazione",
    "clic": 0,
-   "impressioni": 29
+   "impressioni": 26
   },
   {
    "slug": "integratori-collagene",
@@ -319,19 +329,14 @@
    "impressioni": 21
   },
   {
-   "slug": "alimenti-fanno-male-o-ingrassare",
-   "clic": 0,
-   "impressioni": 17
-  },
-  {
    "slug": "latte-fa-male",
    "clic": 0,
-   "impressioni": 17
+   "impressioni": 18
   },
   {
    "slug": "menopausa",
    "clic": 0,
-   "impressioni": 16
+   "impressioni": 18
   },
   {
    "slug": "osteoporosi-sintomi",
@@ -346,15 +351,10 @@
   {
    "slug": "crema-solare-fa-male",
    "clic": 0,
-   "impressioni": 10
-  },
-  {
-   "slug": "gonfiore-addominale-estate",
-   "clic": 0,
    "impressioni": 6
   },
   {
-   "slug": "metabolismo-lento",
+   "slug": "gonfiore-addominale-estate",
    "clic": 0,
    "impressioni": 4
   },
@@ -364,14 +364,24 @@
    "impressioni": 3
   },
   {
-   "slug": "pressione-bassa-caldo",
+   "slug": "metabolismo-lento",
    "clic": 0,
-   "impressioni": 2
+   "impressioni": 3
   },
   {
    "slug": "rimettersi-in-forma-settembre",
    "clic": 0,
-   "impressioni": 2
+   "impressioni": 3
+  },
+  {
+   "slug": "come-dormire-meglio",
+   "clic": 0,
+   "impressioni": 1
+  },
+  {
+   "slug": "dieta-detox",
+   "clic": 0,
+   "impressioni": 1
   },
   {
    "slug": "stanchezza-estiva",
