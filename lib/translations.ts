@@ -31,6 +31,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "deficit-calorico", es: "deficit-calorico" },
   { it: "kefir-benefici-controindicazioni", es: "kefir-beneficios-contraindicaciones" },
   { it: "tonno-in-scatola-fa-male", es: "atun-en-lata-es-malo" },
+  { it: "quante-proteine-al-giorno", es: "cuantas-proteinas-al-dia" },
 ];
 
 /** true per /es e /es/<qualsiasi>: le pagine in spagnolo. Non usare

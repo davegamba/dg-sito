@@ -196,7 +196,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
   - **atún al natural o en aceite**: ¿Qué es más sano, el atún al natural o en aceite?; ¿Es mejor el atún al natural o en aceite?; ¿Qué tipo de atún es más saludable?; ¿Qué es más sano, atún en agua o en aceite?
 
 ## 15. cuanta proteina al dia (mujer)
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-21
+- **URL:** https://www.davegamba.com/es/cuantas-proteinas-al-dia
 - **Italiano:** `content/blog/quante-proteine-al-giorno.mdx`
 - **Slug spagnolo proposto:** `cuantas-proteinas-al-dia`
 - **Ricerche:** cuántas proteínas al día; cuántas proteínas al día para adelgazar; cuántas proteínas al día mujer; cuántos gramos de proteína por kilo
