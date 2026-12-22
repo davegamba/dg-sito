@@ -143,7 +143,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 10. Olio extravergine
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `olio-extravergine-fa-ingrassare`
 - **Ricerche:** l'olio fa ingrassare; quanto olio a dieta; olio crudo o cotto fa ingrassare; olio extravergine tutti i giorni
 - **Domande Google** (14/12/2026, hl=it):

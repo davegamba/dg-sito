@@ -29,7 +29,7 @@ Stati: `da scrivere` · `in scrittura <AAAA-MM-GG HH:MM>` · `bozza pronta` · `
 | 2027-01-26 | 22 | Proteine in polvere | `proteine-in-polvere-fanno-male` | no | bozza pronta |
 | 2027-01-29 | 9 | Cioccolato fondente | `cioccolato-fondente-fa-ingrassare` | sì | bozza pronta |
 | 2027-02-02 | 23 | Caffè | `caffe-fa-male` | sì | bozza pronta |
-| 2027-02-05 | 10 | Olio extravergine | `olio-extravergine-fa-ingrassare` | sì | da scrivere |
+| 2027-02-05 | 10 | Olio extravergine | `olio-extravergine-fa-ingrassare` | sì | bozza pronta |
 | 2027-02-09 | 24 | Dolcificanti | `dolcificanti-fanno-male` | sì | da scrivere |
 | 2027-02-12 | 11 | Pizza | `pizza-a-dieta` | sì | da scrivere |
 | 2027-02-16 | 25 | Prosciutto crudo | `prosciutto-crudo-fa-ingrassare` | sì | da scrivere |
