@@ -1,170 +1,94 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { rateLimit, DIECI_MINUTI } from "@/lib/rate-limit";
-import { promises as dns } from "dns";
 import { determineProfile } from "@/lib/quiz";
+import { notificaDave } from "@/lib/notify";
+import { inserisci } from "@/lib/supabase-rest";
+import { aggiungiASysteme, TAG_NURTURE_ATTIVO, TAG_PROFILO_FISICO } from "@/lib/systeme";
+import { dominioEsiste, leggiEmail, leggiJson, leggiNome, leggiTesto } from "@/lib/validazione";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const VALID_KEYS = new Set(["obiettivo", "blocchi", "fisico", "tempo", "sessioni", "livello", "luogo"]);
+const CHIAVI = ["obiettivo", "blocchi", "fisico", "tempo", "sessioni", "livello", "luogo"];
 
+/** Solo le risposte attese, accorciate: il resto della richiesta si butta. */
+function leggiRisposte(v: unknown): Record<string, string | string[]> {
+  if (!v || typeof v !== "object") return {};
+  const risposte: Record<string, string | string[]> = {};
+  for (const chiave of CHIAVI) {
+    const valore = (v as Record<string, unknown>)[chiave];
+    if (Array.isArray(valore)) risposte[chiave] = valore.slice(0, 12).map((x) => leggiTesto(x, 60));
+    else if (typeof valore === "string") risposte[chiave] = valore.slice(0, 60);
+  }
+  return risposte;
+}
+
+// La pagina del quiz legge la risposta così:
+//   400 con campo "email" → mostra l'errore accanto al campo;
+//   qualsiasi altra cosa  → fa vedere comunque il profilo.
+// Per questo, se un salvataggio fallisce, il contatto arriva a Dave via mail:
+// chi ha fatto il quiz non se ne accorgerebbe mai.
 export async function POST(req: NextRequest) {
   const limite = rateLimit(req, "quiz-submit", 8, DIECI_MINUTI);
   if (limite) return limite;
-  const { name, email, answers, website } = await req.json();
+
+  const body = await leggiJson(req);
+  if (!body) return NextResponse.json({ ok: false, error: "Richiesta non valida" }, { status: 400 });
 
   // Honeypot: campo invisibile agli utenti, compilato solo dai bot
-  if (website) return NextResponse.json({ ok: true });
+  if (body.hp_riferimento) return NextResponse.json({ ok: true });
 
-  if (!name || !email || !EMAIL_RE.test(email)) {
-    return NextResponse.json({ ok: false, error: "name e email obbligatori" }, { status: 400 });
+  const nome = leggiNome(body.name);
+  const email = leggiEmail(body.email);
+  if (!nome) {
+    return NextResponse.json({ ok: false, campo: "nome", error: "Scrivi il tuo nome." }, { status: 400 });
+  }
+  if (!email || !(await dominioEsiste(email))) {
+    return NextResponse.json(
+      { ok: false, campo: "email", error: "Questa email non esiste: controlla di averla scritta bene." },
+      { status: 400 }
+    );
   }
 
-  // Verifica MX del dominio — timeout 2s, se non risponde lascia passare
-  const domain = email.split("@")[1];
+  const risposte = leggiRisposte(body.answers);
+  const profilo = determineProfile(risposte);
+
+  // Prima il nostro database, poi Systeme: se Systeme è fermo il contatto c'è.
+  let erroreDb = "";
   try {
-    const mx = await Promise.race([
-      dns.resolveMx(domain),
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 2000)),
-    ]);
-    if (!mx.length) return NextResponse.json({ ok: false, error: "Email non valida" }, { status: 400 });
+    await inserisci("quiz_leads", {
+      name: nome,
+      email,
+      answers: risposte,
+      profile: profilo,
+      created_at: new Date().toISOString(),
+    });
   } catch (e) {
-    if ((e as Error).message !== "timeout") {
-      return NextResponse.json({ ok: false, error: "Email non valida" }, { status: 400 });
-    }
+    erroreDb = String(e);
+    console.error("[quiz-submit] salvataggio fallito:", e);
   }
 
-  // Filtra solo le chiavi attese per non salvare payload arbitrari
-  const safeAnswers: Record<string, unknown> = {};
-  if (answers && typeof answers === "object") {
-    for (const key of VALID_KEYS) {
-      if (key in answers) safeAnswers[key] = answers[key];
-    }
-  }
+  // Dopo la risposta: chi fa il quiz non aspetta i tempi di Systeme.
+  after(async () => {
+    // profilo-fisico: sempre, serve a segmentare.
+    // nurture-attivo: SOLO ai contatti nuovi. Accende il "Funnel SOS": darlo a un
+    // iscritto storico gli rimanderebbe il benvenuto e un percorso di un anno.
+    const systeme = await aggiungiASysteme(email, nome, [TAG_PROFILO_FISICO], {
+      tagSoloSeNuovo: [TAG_NURTURE_ATTIVO],
+      intero: true,
+    });
+    if (!erroreDb && systeme.ok) return;
+    await notificaDave("⚠️ Contatto del quiz da sistemare a mano", {
+      text: [
+        "Una persona ha finito il quiz, ma qualcosa non si è salvato.",
+        "",
+        `Nome: ${nome}`,
+        `Email: ${email}`,
+        `Profilo: ${profilo}`,
+        "",
+        `Database: ${erroreDb ? "NON salvato" : "salvato"}`,
+        `Systeme: ${systeme.ok ? "salvato" : `problema (${systeme.errore})`}`,
+        ...(systeme.ok ? [] : ["", "Cosa fare: apri Systeme, cerca il contatto (o crealo) e aggiungi i tag profilo-fisico e, se è nuovo, nurture-attivo."]),
+      ].join("\n"),
+    });
+  });
 
-  const errors: string[] = [];
-
-  /* ── 1. SYSTEME.IO (API ufficiale: crea contatto + assegna tag) ── */
-  // profilo-fisico: sempre (serve solo a segmentare e ad accendere la mail di
-  //   benvenuto del quiz).
-  // nurture-attivo: SOLO ai contatti nuovi. Su Systeme quel tag accende il
-  //   "Funnel SOS", che a fine corsa iscrive al "Funnel Nurturing 52 Settimane".
-  //   Darlo a un iscritto storico (la lista migrata da Podia non ce l'ha)
-  //   significherebbe rimandargli il benvenuto e infilarlo in un percorso di un
-  //   anno. Stessa logica di dgclub/netlify/functions/add-contact.js.
-  const TAG_PROFILO_FISICO = 2064441;
-  const TAG_NURTURE_ATTIVO = 2064505;
-  const systemeKey = process.env.SYSTEME_API_KEY;
-
-  if (systemeKey) {
-    const sysHeaders = {
-      "X-API-Key": systemeKey,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    };
-    try {
-      // 1a. Crea il contatto (409 = esiste già, va bene)
-      let contactId: number | null = null;
-      let contattoNuovo = false;   // true solo se l'abbiamo creato ORA
-      // Il nome va dentro `fields`, slug `first_name`. La creazione contatto di
-      // Systeme accetta solo email, locale e fields: un `firstName` al primo
-      // livello viene ignorato in silenzio, senza errore.
-      const nome = String(name).trim();
-      const createRes = await fetch("https://api.systeme.io/api/contacts", {
-        method: "POST",
-        headers: sysHeaders,
-        body: JSON.stringify(
-          nome ? { email, fields: [{ slug: "first_name", value: nome }] } : { email },
-        ),
-      });
-      const createText = await createRes.text();
-      if (createRes.ok) {
-        try {
-          contactId = JSON.parse(createText).id;
-          contattoNuovo = true;
-        } catch {}
-      } else {
-        // 422/409 = contatto già esistente: non è un errore, lo cerchiamo sotto.
-        console.log(`Systeme.io create ${createRes.status} (probabile contatto esistente)`);
-      }
-
-      // 1b. Recupera l'ID se il contatto esisteva già
-      if (!contactId) {
-        const findRes = await fetch(
-          `https://api.systeme.io/api/contacts?email=${encodeURIComponent(email)}`,
-          { headers: sysHeaders },
-        );
-        if (findRes.ok) {
-          const data = await findRes.json();
-          contactId = (data.items || [])[0]?.id ?? null;
-        }
-      }
-      if (!contactId) throw new Error("contactId non trovato");
-
-      // 1b-bis. Contatto già esistente: la POST non ha scritto niente, quindi il
-      // nome lo mettiamo con una PATCH. Non tocca il resto del contatto.
-      if (nome && !contattoNuovo) {
-        const patchRes = await fetch(`https://api.systeme.io/api/contacts/${contactId}`, {
-          method: "PATCH",
-          headers: { ...sysHeaders, "Content-Type": "application/merge-patch+json" },
-          body: JSON.stringify({ fields: [{ slug: "first_name", value: nome }] }),
-        });
-        if (!patchRes.ok) {
-          console.warn(`Systeme.io: nome non aggiornato (${patchRes.status})`);
-        }
-      }
-
-      // 1c. Assegna i tag per ID
-      const assignTag = (tagId: number) =>
-        fetch(`https://api.systeme.io/api/contacts/${contactId}/tags`, {
-          method: "POST",
-          headers: sysHeaders,
-          body: JSON.stringify({ tagId }),
-        });
-
-      await assignTag(TAG_PROFILO_FISICO);
-      if (contattoNuovo) {
-        await assignTag(TAG_NURTURE_ATTIVO);
-      } else {
-        console.log("Contatto gia esistente: salto nurture-attivo per non far ripartire il funnel.");
-      }
-    } catch (e) {
-      errors.push("systeme");
-      console.error("Systeme.io error:", e);
-    }
-  } else {
-    errors.push("systeme");
-    console.error("Systeme.io error: SYSTEME_API_KEY mancante");
-  }
-
-  /* ── 2. SUPABASE — salva lead + crea utente Auth ── */
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (supabaseUrl && supabaseKey) {
-    // 2a. Salva in quiz_leads
-    try {
-      const supabaseRes = await fetch(`${supabaseUrl}/rest/v1/quiz_leads`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          answers: safeAnswers,
-          profile: determineProfile(safeAnswers as Record<string, string | string[]>),
-          created_at: new Date().toISOString(),
-        }),
-      });
-      if (!supabaseRes.ok) throw new Error(`Supabase ${supabaseRes.status}`);
-    } catch (e) {
-      errors.push("supabase");
-      console.error("Supabase error:", e);
-    }
-  }
-
-  return NextResponse.json({ ok: errors.length === 0, errors });
+  return NextResponse.json({ ok: true });
 }
-

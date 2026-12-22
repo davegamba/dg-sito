@@ -20,12 +20,19 @@ export type EsitoNotifica = { inviata: boolean; errore?: string };
 
 type Corpo = { html: string; text?: never } | { text: string; html?: never };
 
-async function invia(apiKey: string, from: string, subject: string, corpo: Corpo) {
+type Opzioni = {
+  /** Stessa chiave entro 24 ore = Resend manda la mail una volta sola. */
+  idempotencyKey?: string;
+};
+
+async function invia(apiKey: string, from: string, subject: string, corpo: Corpo, chiave?: string) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
+      ...(chiave ? { "Idempotency-Key": chiave } : {}),
     },
     body: JSON.stringify({ from, to: [DAVE_EMAIL], subject, ...corpo }),
   });
@@ -33,26 +40,35 @@ async function invia(apiKey: string, from: string, subject: string, corpo: Corpo
   return `${res.status} ${await res.text()}`;
 }
 
-export async function notificaDave(subject: string, corpo: Corpo): Promise<EsitoNotifica> {
+export async function notificaDave(
+  subject: string,
+  corpo: Corpo,
+  { idempotencyKey }: Opzioni = {}
+): Promise<EsitoNotifica> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("[notify] RESEND_API_KEY mancante: notifica non inviata —", subject);
     return { inviata: false, errore: "RESEND_API_KEY mancante" };
   }
 
-  try {
-    const errPrimario = await invia(apiKey, FROM_PRIMARIO, subject, corpo);
-    if (!errPrimario) return { inviata: true };
+  // Una chiave per mittente: con la stessa chiave e un corpo diverso Resend
+  // rifiuta il secondo tentativo.
+  const tenta = async (from: string, sigla: string) => {
+    try {
+      return await invia(apiKey, from, subject, corpo, idempotencyKey && `${idempotencyKey}-${sigla}`);
+    } catch (e) {
+      return `rete: ${String(e)}`;
+    }
+  };
 
-    // Tipicamente dominio non verificato (403). Non perdiamo la notifica.
-    console.error(`[notify] mittente primario rifiutato (${errPrimario}), riprovo con il fallback`);
-    const errFallback = await invia(apiKey, FROM_FALLBACK, subject, corpo);
-    if (!errFallback) return { inviata: true };
+  const errPrimario = await tenta(FROM_PRIMARIO, "a");
+  if (!errPrimario) return { inviata: true };
 
-    console.error(`[notify] anche il fallback ha fallito (${errFallback}) — notifica persa:`, subject);
-    return { inviata: false, errore: errFallback };
-  } catch (e) {
-    console.error("[notify] errore di rete verso Resend:", e);
-    return { inviata: false, errore: String(e) };
-  }
+  // Tipicamente dominio non verificato (403). Non perdiamo la notifica.
+  console.error(`[notify] mittente primario rifiutato (${errPrimario}), riprovo con il fallback`);
+  const errFallback = await tenta(FROM_FALLBACK, "b");
+  if (!errFallback) return { inviata: true };
+
+  console.error(`[notify] anche il fallback ha fallito (${errFallback}) — notifica persa:`, subject);
+  return { inviata: false, errore: errFallback };
 }

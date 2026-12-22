@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 
@@ -51,7 +52,7 @@ export default function BlogSection() {
               {/* Thumbnail */}
               <div className="flex-none w-[60px] h-[60px] sm:w-[80px] sm:h-[80px] rounded-[10px] overflow-hidden bg-[#111] relative shrink-0">
                 {a.image ? (
-                  <img src={a.image} alt={a.title} className="w-full h-full object-cover" />
+                  <Image src={a.image} alt="" fill sizes="80px" className="object-cover" />
                 ) : (
                   <div
                     className="w-full h-full flex items-center justify-center"

@@ -1,20 +1,9 @@
 import type { NextConfig } from "next";
-import fs from "fs";
-import path from "path";
-
-// Articoli spagnoli veri (content/es/*.mdx). Vanno esclusi dal redirect dei
-// vecchi URL Podia /es/... qui sotto: i redirect girano PRIMA delle pagine, e
-// senza questa esclusione /es/<slug> finirebbe sulla home.
-const ES_SLUGS = (() => {
-  const dir = path.join(process.cwd(), "content/es");
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".mdx")).map((f) => f.replace(/\.mdx$/, ""));
-})();
-const ES_REDIRECT_SOURCE = ES_SLUGS.length
-  ? `/es/:path((?!(?:${ES_SLUGS.join("|")})$).*)`
-  : "/es/:path*";
 
 const nextConfig: NextConfig = {
+  // L'unica pagina che può leggere gli articoli anche dopo la build: uno slug
+  // nuovo (articolo programmato) si genera alla prima visita.
+  outputFileTracingIncludes: { "/blog/*": ["./content/blog/**/*"] },
   async headers() {
     return [
       {
@@ -24,8 +13,14 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          // Solo le regole che non toccano script e immagini (GA, Pixel, YouTube,
+          // R2): niente plugin, niente <base> altrui, niente sito dentro altri siti.
+          { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" },
         ],
       },
+      // L'editor degli articoli non deve finire su Google.
+      { source: "/admin", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Pagine in spagnolo: il layout radice scrive <html lang="it"> lato
       // server (strada leggera del test, vedi components/HtmlLang.tsx).
       // Questa intestazione dichiara la lingua giusta già nella risposta HTTP,
@@ -47,7 +42,15 @@ const nextConfig: NextConfig = {
       // Google si sia già mangiato l'URL come permanente.
       { source: "/sfida-estiva", destination: "/", permanent: false },
       { source: "/sfida-estiva/:path*", destination: "/", permanent: false },
-      { source: "/checkout/sfida-estiva", destination: "/", permanent: false },
+      // Dal 22/12/2026 il sito non vende più niente da solo e non ha più un'area
+      // riservata: Addominali è dentro il Club, il vecchio checkout e il vecchio
+      // login portano là.
+      { source: "/addominali", destination: "https://club.davegamba.com/entra-nel-club", permanent: true },
+      { source: "/checkout/:path*", destination: "https://club.davegamba.com/entra-nel-club", permanent: true },
+      { source: "/grazie", destination: "https://club.davegamba.com", permanent: true },
+      { source: "/club/:path*", destination: "https://club.davegamba.com", permanent: true },
+      { source: "/login", destination: "https://club.davegamba.com", permanent: true },
+      { source: "/auth/:path*", destination: "https://club.davegamba.com", permanent: true },
       // /quiz → /quiz-fisico
       {
         source: "/quiz",
@@ -261,7 +264,6 @@ const nextConfig: NextConfig = {
       { source: "/blog/creatina-alzheimer", destination: "/blog/creatina-a-cosa-serve", permanent: true },
       { source: "/blog/bruciare-calorie-camminando", destination: "/blog/quanti-passi-al-giorno", permanent: true },
       { source: "/blog/variare-esercizi-allenamento-massa", destination: "/blog/quante-volte-allenarsi-a-settimana", permanent: true },
-      { source: "/blog/creatina-donne", destination: "/blog/creatina-a-cosa-serve", permanent: true },
       { source: "/blog/benefici-nicotinammide-nad-nr-nmn", destination: "/blog/quali-integratori-prendere", permanent: true },
       { source: "/blog/camminata-dimagrire-perdere-grasso", destination: "/blog/quanti-passi-al-giorno", permanent: true },
       { source: "/blog/maggiore-di-zero", destination: "/blog/stato-di-flow", permanent: true },
@@ -296,19 +298,13 @@ const nextConfig: NextConfig = {
       // Endpoint di sistema Podia ancora indicizzati
       { source: "/posts/:id*", destination: "/blog", permanent: true },
       { source: "/registration/new", destination: "/", permanent: true },
-      // Locale EN/ES di Podia, mai esistite nel nuovo sito → homepage.
-      // Eccezione: gli articoli spagnoli di content/es (test dal 06/10/2026).
-      { source: "/en", destination: "/", permanent: true },
+      // Versione inglese di Podia, mai esistita nel nuovo sito → homepage. Quella
+      // spagnola no: /es è una sezione vera e un indirizzo sbagliato dà 404.
       { source: "/en/:path*", destination: "/", permanent: true },
-      // "/es" non va più alla home: dal 27/10/2026 è l'indice degli articoli spagnoli.
-      { source: ES_REDIRECT_SOURCE, destination: "/", permanent: true },
     ];
   },
   images: {
     remotePatterns: [
-      // Immagini Podia (legacy durante migrazione)
-      { protocol: "https", hostname: "**.podia.com" },
-      { protocol: "https", hostname: "**.podiausercontent.com" },
       // Cloudflare R2 — solo il NOSTRO bucket. Con "**.r2.dev" l'ottimizzatore
       // immagini di Next accettava qualsiasi bucket R2 pubblico del mondo,
       // diventando un proxy aperto a nostre spese di banda.

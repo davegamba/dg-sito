@@ -44,6 +44,26 @@ function getFiles(dir: string): string[] {
   return fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"));
 }
 
+type File = { data: Record<string, unknown>; content: string };
+
+/** Legge un .mdx. Se l'intestazione è rotta, o manca il titolo o la data, l'articolo
+ *  si salta con un avviso: prima faceva fallire tutta la build, e il sito restava
+ *  fermo alla versione vecchia finché qualcuno non se ne accorgeva. */
+function leggiFile(filePath: string): File | null {
+  const nome = path.basename(filePath);
+  try {
+    // Le opzioni {} spengono la cache di gray-matter, che dopo un errore
+    // restituirebbe lo stesso file come se fosse vuoto ma valido.
+    const { data, content } = matter(fs.readFileSync(filePath, "utf-8"), {});
+    if (!data.title) throw new Error("manca il titolo");
+    if (!data.date || Number.isNaN(new Date(String(data.date)).getTime())) throw new Error("manca la data, o non è una data");
+    return { data, content };
+  } catch (e) {
+    console.warn(`⚠️ ARTICOLO SALTATO: ${nome} — ${e instanceof Error ? e.message.split("\n")[0] : e}`);
+    return null;
+  }
+}
+
 function isPublished(data: Record<string, unknown>): boolean {
   if (data.published === false) return false;
   if (data.date) {
@@ -75,23 +95,29 @@ export function extractToc(content: string): { id: string; text: string }[] {
   });
 }
 
+const testo = (v: unknown) => (v === undefined || v === null ? "" : String(v));
+
+function metaDi(slug: string, { data, content }: File): PostMeta {
+  return {
+    slug,
+    title: testo(data.title),
+    date: testo(data.date),
+    category: testo(data.category),
+    excerpt: testo(data.excerpt),
+    image: testo(data.image) || null,
+    imageAi: data.imageAi === true,
+    published: isPublished(data),
+    readingTime: calcReadingTime(content),
+  };
+}
+
 export function getAllPosts(dir: string = POSTS_DIR): PostMeta[] {
   return getFiles(dir)
-    .map((file) => {
-      const slug = file.replace(/\.mdx$/, "");
-      const raw = fs.readFileSync(path.join(dir, file), "utf-8");
-      const { data, content } = matter(raw);
-      return {
-        slug,
-        title: data.title ?? "",
-        date: data.date ? String(data.date) : "",
-        category: data.category ?? "",
-        excerpt: data.excerpt ?? "",
-        image: data.image ?? null,
-        imageAi: data.imageAi === true,
-        published: isPublished(data),
-        readingTime: calcReadingTime(content),
-      };
+    .flatMap((nome) => {
+      // Senza turbopackIgnore la build impacchetta tutto il progetto (public
+      // compresa) con ogni pagina. Gli articoli entrano da next.config.ts.
+      const file = leggiFile(path.join(/*turbopackIgnore: true*/ dir, nome));
+      return file ? [metaDi(nome.replace(/\.mdx$/, ""), file)] : [];
     })
     .filter((p) => p.published)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -102,22 +128,14 @@ export function getAllSlugs(dir: string = POSTS_DIR): string[] {
 }
 
 export function getPostBySlug(slug: string, dir: string = POSTS_DIR): Post | null {
-  const filePath = path.join(dir, `${slug}.mdx`);
+  const filePath = path.join(/*turbopackIgnore: true*/ dir, `${slug}.mdx`);
   if (!fs.existsSync(filePath)) return null;
-  const raw = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(raw);
-  if (!isPublished(data)) return null;
+  const file = leggiFile(filePath);
+  if (!file || !isPublished(file.data)) return null;
+  const { data, content } = file;
   return {
-    slug,
-    title: data.title ?? "",
-    date: data.date ? String(data.date) : "",
-    category: data.category ?? "",
-    excerpt: data.excerpt ?? "",
-    image: data.image ?? null,
-    imageAi: data.imageAi === true,
-    published: true,
+    ...metaDi(slug, file),
     content,
-    readingTime: calcReadingTime(content),
     toc: extractToc(content),
     faq: extractFaq(content),
     ...(Array.isArray(data.keywords) ? { keywords: data.keywords.map(String) } : {}),
@@ -128,7 +146,10 @@ export function getPostBySlug(slug: string, dir: string = POSTS_DIR): Post | nul
  *  Cerca un H2 contenente "FAQ", "Domande Frequenti" o (articoli spagnoli)
  *  "Preguntas frecuentes" / "Perguntas frequentes", poi raccoglie ### titolo + paragrafo. */
 export function extractFaq(content: string): FaqItem[] {
-  const faqMatch = content.match(/^## .*(FAQ|Domande Frequenti|Preguntas frecuentes|Perguntas frequentes).*/im);
+  const faqMatch =
+    content.match(/^## .*(FAQ|Domande Frequenti|Preguntas frecuentes|Perguntas frequentes).*/im) ??
+    // Articoli vecchi senza una sezione FAQ vera e propria
+    content.match(/^## .*Domande che la Gente Fa.*/im);
   if (!faqMatch || faqMatch.index === undefined) return [];
   const faqSection = content.slice(faqMatch.index);
   const items: FaqItem[] = [];
@@ -136,7 +157,13 @@ export function extractFaq(content: string): FaqItem[] {
   let match;
   while ((match = regex.exec(faqSection)) !== null) {
     const question = match[1].trim();
-    const answer = match[2].trim().replace(/\*\*/g, "").replace(/\n+/g, " ");
+    // Testo semplice: Google legge questa risposta, non il markdown.
+    const answer = match[2]
+      .trim()
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/\*\*|`/g, "")
+      .replace(/(^|\s)[*_](\S(?:[^*_\n]*\S)?)[*_](?=[\s.,;:!?)]|$)/g, "$1$2")
+      .replace(/\n+/g, " ");
     if (question && answer) items.push({ question, answer });
   }
   return items;

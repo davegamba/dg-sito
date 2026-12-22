@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { isForeignPath } from "@/lib/translations";
 
 const STANDALONE_PAGES = ["/links"];
-const STANDALONE_PREFIXES = ["/club", "/login", "/auth", "/quiz", "/protocollo"];
+const STANDALONE_PREFIXES = ["/quiz", "/protocollo"];
 
 const WA_NUMBER = "393520433445";
 const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Ciao Dave, ho visto il tuo sito e volevo scriverti 👋")}`;
@@ -77,7 +77,12 @@ export default function MobileBottomBar() {
   };
 
   return (
+    <>
+    {/* Posto libero sotto la barra: senza, a fine pagina copriva Privacy e
+        Preferenze cookie, che sul telefono non si potevano toccare. */}
+    <div aria-hidden className="sm:hidden shrink-0" style={{ height: "calc(96px + env(safe-area-inset-bottom))" }} />
     <nav
+      aria-label="Menu rapido"
       className="sm:hidden fixed z-40"
       style={{
         bottom: "calc(16px + env(safe-area-inset-bottom))",
@@ -104,7 +109,7 @@ export default function MobileBottomBar() {
             >
               <span
                 style={{
-                  opacity: active ? 1 : 0.55,
+                  opacity: active ? 1 : 0.75,
                   filter: active ? `drop-shadow(0 0 6px ${item.color}cc)` : "none",
                   transition: "opacity 0.2s, filter 0.2s",
                   display: "flex",
@@ -118,7 +123,7 @@ export default function MobileBottomBar() {
                   fontWeight: 600,
                   letterSpacing: "0.06em",
                   textTransform: "uppercase",
-                  color: active ? item.color : item.color === "#25D366" ? "rgba(37,211,102,0.6)" : "rgba(255,255,255,0.45)",
+                  color: active ? item.color : item.color === "#25D366" ? "rgba(37,211,102,0.85)" : "rgba(255,255,255,0.75)",
                   transition: "color 0.2s",
                 }}
               >
@@ -129,5 +134,6 @@ export default function MobileBottomBar() {
         })}
       </div>
     </nav>
+    </>
   );
 }

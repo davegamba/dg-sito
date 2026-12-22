@@ -1,12 +1,13 @@
+import { metaPagina } from "@/lib/metadata";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Privacy Policy — Dave Gamba",
-  description: "Informativa sulla privacy ai sensi dell'art. 13 Reg. UE n. 679/2016.",
-  robots: { index: true, follow: true },
-};
+export const metadata = metaPagina({
+  percorso: "/privacy",
+  titolo: "Privacy Policy — Dave Gamba",
+  descrizione: "Informativa sulla privacy ai sensi dell'art. 13 Reg. UE n. 679/2016.",
+});
 
 const sections = [
   {
@@ -31,6 +32,7 @@ const sections = [
             "Dati di navigazione — indirizzo IP, tipo di browser, pagine visitate, durata della sessione. Quelli raccolti tramite Google Analytics e Meta Pixel vengono trattati solo se accetti i cookie dal banner",
             "Risposte al Quiz Fisico — obiettivo, abitudini e tempo a disposizione, che ci servono per mostrarti il tuo profilo e collegarlo alla tua email",
             "Dati del coaching — se avvii un percorso di coaching 1-1: data di nascita, telefono o WhatsApp, peso e misure, foto, obiettivi e, se decidi di scriverli, informazioni sulla tua salute (infortuni, patologie, farmaci, intolleranze). Vedi la sezione 5",
+            "Lista d'attesa in spagnolo o portoghese — se la lasci nel box degli articoli in quelle lingue: email, lingua, pagina e testo del consenso",
             "Dati di acquisto — gestiti direttamente da Stripe; non conserviamo dati di pagamento sui nostri server",
             "Log di sistema — file tecnici registrati durante la navigazione per finalità di manutenzione e sicurezza",
             "Dati da interazioni su Instagram — se commenti un nostro post o ci scrivi un messaggio diretto, conserviamo il tuo nome utente Instagram, il nome del profilo, il testo dell'interazione e la data, per poterti rispondere",
@@ -50,7 +52,8 @@ const sections = [
     content: (
       <ul className="space-y-2">
         {[
-          "Invio di comunicazioni email con contenuti formativi, offerte e aggiornamenti (con tuo consenso)",
+          "Invio di comunicazioni email con contenuti formativi, offerte e aggiornamenti (con tuo consenso). Se ti candidi al coaching le ricevi solo se spunti la casella facoltativa",
+          "Avviso quando il programma sarà disponibile in spagnolo o portoghese, per chi si iscrive alla lista d'attesa (con tuo consenso)",
           "Erogazione dei servizi acquistati e gestione dell'accesso ai contenuti",
           "Gestione di richieste di informazioni e candidature al coaching",
           "Calcolo e invio del profilo del Quiz Fisico",
@@ -83,7 +86,8 @@ const sections = [
       <>
         <p>Quando compili il questionario del coaching puoi indicarci infortuni, patologie, limitazioni fisiche, intolleranze e farmaci, e caricare una foto del tuo fisico. Sono dati sulla salute: una categoria particolare di dati personali (art. 9 GDPR).</p>
         <p className="mt-3">Li usiamo solo per costruire il tuo piano di allenamento e alimentazione. Il trattamento si basa sul tuo <strong className="text-[#F0F0F0]">consenso esplicito</strong> (art. 9.2.a GDPR), che puoi revocare in qualsiasi momento scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00BEDB] hover:underline">info@davegamba.com</a>. Se non vuoi indicare questi dati, puoi lasciare vuoti i campi relativi: il piano sarà costruito con le informazioni che ci dai.</p>
-        <p className="mt-3">Le foto sono conservate in un archivio privato, non accessibile dal pubblico. Non pubblichiamo né cediamo a terzi le foto e i dati sulla salute; sono trattati solo dai fornitori tecnici indicati nella sezione 7.</p>
+        <p className="mt-3">La foto che invii con il questionario di questo sito è conservata in un archivio privato: si apre solo con un collegamento temporaneo riservato a me. L&apos;email che mi avvisa del tuo questionario non contiene le risposte né la foto, ma un collegamento riservato per leggerle; solo se il salvataggio non riesce le risposte mi arrivano per email, per non perderle.</p>
+        <p className="mt-3">Non pubblichiamo né cediamo a terzi le foto e i dati sulla salute; sono trattati solo dai fornitori tecnici indicati nella sezione 7.</p>
         <p className="mt-3">Il coaching non è un servizio medico e non sostituisce il parere del tuo medico.</p>
       </>
     ),
@@ -93,7 +97,7 @@ const sections = [
     content: (
       <ul className="space-y-2">
         {[
-          "Consenso (art. 6.1.a GDPR) — per l'invio di comunicazioni email di marketing, compresa la misurazione di aperture e clic, e per i cookie di statistica e di marketing (Google Analytics, Meta Pixel)",
+          "Consenso (art. 6.1.a GDPR) — per l'invio di comunicazioni email di marketing e per la lista d'attesa in altre lingue, compresa la misurazione di aperture e clic, e per i cookie di statistica e di marketing (Google Analytics, Meta Pixel)",
           "Consenso esplicito (art. 9.2.a GDPR) — per i dati sulla salute forniti nel questionario di coaching",
           "Esecuzione del contratto (art. 6.1.b GDPR) — per l'erogazione dei servizi acquistati e per gestire la tua richiesta di coaching o il profilo del Quiz Fisico",
           "Obbligo legale (art. 6.1.c GDPR) — per adempimenti fiscali e normativi",
@@ -114,10 +118,12 @@ const sections = [
         <p>I tuoi dati possono essere condivisi con i seguenti servizi terzi:</p>
         <ul className="mt-3 space-y-2">
           {[
-            { name: "Supabase", desc: "database per la gestione dei lead, delle candidature, dei questionari e degli acquisti, server UE", href: "https://supabase.com/privacy" },
+            { name: "Supabase", desc: "database e archivio privato delle foto del questionario: iscrizioni, candidature, questionari, liste d'attesa e acquisti, server UE", href: "https://supabase.com/privacy" },
             { name: "Vercel", desc: "hosting di questo sito", href: "https://vercel.com/legal/privacy-policy" },
             { name: "Systeme.io", desc: "gestione dell'elenco contatti, invio delle email e misurazione di aperture e clic", href: "https://systeme.io/privacy-policy" },
-            { name: "Resend", desc: "invio delle email di servizio, come la conferma di accesso dopo l'acquisto", href: "https://resend.com/legal/privacy-policy" },
+            { name: "Resend", desc: "invio delle email di servizio, compresi gli avvisi che ricevo quando arriva una candidatura o un questionario", href: "https://resend.com/legal/privacy-policy" },
+            { name: "Gmail (Google)", desc: "casella di posta in cui ricevo gli avvisi e i messaggi che mi scrivi", href: "https://policies.google.com/privacy" },
+            { name: "Cloudflare", desc: "server da cui vengono caricate molte immagini di questo sito e i video del Club: riceve il tuo indirizzo IP, come ogni server da cui il browser scarica un file. Non installa cookie di marketing", href: "https://www.cloudflare.com/privacypolicy/" },
             { name: "Brevo", desc: "invio delle email di accesso all'area Club, come il benvenuto e il recupero della password", href: "https://www.brevo.com/legal/privacypolicy/" },
             { name: "Stripe", desc: "elaborazione dei pagamenti", href: "https://stripe.com/it/privacy" },
             { name: "Google Analytics", desc: "analisi del traffico web, solo con il tuo consenso ai cookie", href: "https://policies.google.com/privacy" },
@@ -139,7 +145,7 @@ const sections = [
     title: "8. Trasferimento dati extra-UE",
     content: (
       <>
-        <p>Alcuni fornitori terzi (es. Systeme.io, Stripe, Google, Meta, Vercel, Netlify, Resend) potrebbero trasferire dati verso Paesi extra-UE. In tali casi il trasferimento avviene in conformità agli artt. 44 e seguenti del GDPR, sulla base di decisioni di adeguatezza della Commissione Europea o clausole contrattuali standard approvate.</p>
+        <p>Alcuni fornitori terzi (es. Systeme.io, Stripe, Google, Meta, Vercel, Netlify, Resend, Cloudflare) potrebbero trasferire dati verso Paesi extra-UE. In tali casi il trasferimento avviene in conformità agli artt. 44 e seguenti del GDPR, sulla base di decisioni di adeguatezza della Commissione Europea o clausole contrattuali standard approvate.</p>
         <p>Puoi richiedere informazioni sulle garanzie adottate contattando il Titolare.</p>
       </>
     ),
@@ -151,6 +157,7 @@ const sections = [
         {[
           "Dati forniti per newsletter, Quiz Fisico e contenuti gratuiti: conservati fino alla tua richiesta di cancellazione o alla revoca del consenso",
           "Candidature e questionari di coaching, foto e dati sulla salute: conservati per la durata del percorso e, dopo, fino alla tua richiesta di cancellazione",
+          "Lista d'attesa in spagnolo o portoghese: conservata fino all'avviso di apertura o alla tua richiesta di cancellazione",
           "Dati relativi agli acquisti: conservati per il periodo previsto dalla normativa fiscale italiana (10 anni)",
           "Dati di navigazione (Google Analytics): conservati per il periodo impostato nel nostro account Google Analytics, che non supera i 14 mesi",
         ].map((item, i) => (
@@ -204,7 +211,7 @@ const sections = [
           ))}
         </ul>
         <p className="mt-3"><strong className="text-[#F0F0F0]">Email.</strong> Le mie email possono contenere strumenti di tracciamento (come pixel e link tracciati) che misurano aperture e clic, per capire quali contenuti ti sono utili. Lo faccio solo con il tuo consenso, che dai quando ti iscrivi (per chi era già iscritto, ti ho informato con una comunicazione del 10 novembre 2026) e puoi revocare in qualsiasi momento disiscrivendoti da una mail o scrivendo a <a href="mailto:info@davegamba.com" className="text-[#00BEDB] hover:underline">info@davegamba.com</a>. Le email di servizio (come l&apos;accesso all&apos;area riservata) possono usare solo gli strumenti tecnici necessari alla consegna e conteggi aggregati e anonimi di aperture e clic, non associati a singole persone.</p>
-        <p className="mt-3">Se scegli &quot;Solo essenziali&quot;, o non scegli, Google Analytics e Meta Pixel non vengono caricati. Puoi cambiare o revocare la scelta in qualsiasi momento dal link &quot;Preferenze cookie&quot; in fondo a ogni pagina. La scelta viene riproposta dopo circa 6 mesi.</p>
+        <p className="mt-3">Se scegli &quot;Solo essenziali&quot;, o non scegli, Google Analytics e Meta Pixel non vengono caricati. Se avevi accettato e cambi idea, i loro cookie vengono cancellati. Puoi cambiare o revocare la scelta in qualsiasi momento dal link &quot;Preferenze cookie&quot; in fondo a ogni pagina. La scelta viene riproposta dopo circa 6 mesi.</p>
         <p className="mt-3">Puoi anche disabilitare i cookie analitici nelle impostazioni del tuo browser o tramite <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-[#00BEDB] hover:underline">Google Analytics Opt-out</a>.</p>
       </>
     ),
@@ -236,6 +243,35 @@ const sections = [
   },
 ];
 
+const RIASSUNTI = [
+  {
+    id: "es",
+    lang: "es",
+    titolo: "Privacidad: resumen en español",
+    testi: [
+      "Responsable del tratamiento: Dave Gamba (P.IVA 09230900962), Via della Moscova 50, 20100 Milano, Italia. Correo: info@davegamba.com.",
+      "Lista de espera: si dejas tu correo en un artículo en español, guardamos el correo, el idioma, la página y el texto del consentimiento. Lo usamos solo para avisarte cuando el programa esté disponible en español. La base legal es tu consentimiento (art. 6.1.a RGPD). Los datos se guardan en Supabase, en servidores de la UE, hasta el aviso o hasta que pidas borrarlos.",
+      "Cookies: Google Analytics y Meta Pixel se cargan solo si los aceptas. Puedes cambiar de idea cuando quieras con el enlace «Preferencias de cookies» al final de cada página.",
+      "Alojamiento e imágenes: Vercel y Cloudflare reciben tu dirección IP para poder mostrarte la página. Algunos proveedores pueden tratar datos fuera de la UE con las garantías previstas en los arts. 44 y siguientes del RGPD.",
+      "Tus derechos: acceso, rectificación, supresión, limitación, portabilidad, oposición y retirada del consentimiento. Escribe a info@davegamba.com y respondemos en un plazo de 30 días. También puedes reclamar ante la autoridad de protección de datos de tu país.",
+      "El texto completo es el italiano, más arriba en esta página.",
+    ],
+  },
+  {
+    id: "pt",
+    lang: "pt-BR",
+    titolo: "Privacidade: resumo em português",
+    testi: [
+      "Responsável pelo tratamento: Dave Gamba (P.IVA 09230900962), Via della Moscova 50, 20100 Milano, Itália. E-mail: info@davegamba.com.",
+      "Lista de espera: se você deixar seu e-mail em um artigo em português, guardamos o e-mail, o idioma, a página e o texto do consentimento. Usamos só para avisar quando o programa estiver disponível em português. A base legal é o seu consentimento (art. 6.1.a do GDPR e art. 7, I, da LGPD). Os dados ficam no Supabase, em servidores da UE, até o aviso ou até você pedir a exclusão.",
+      "Cookies: Google Analytics e Meta Pixel só são carregados se você aceitar. Você pode mudar de ideia quando quiser no link “Preferências de cookies” no fim de cada página.",
+      "Hospedagem e imagens: Vercel e Cloudflare recebem o seu endereço IP para poder mostrar a página. Alguns fornecedores podem tratar dados fora da UE, com as garantias previstas nos arts. 44 e seguintes do GDPR.",
+      "Seus direitos: acesso, correção, exclusão, limitação, portabilidade, oposição e revogação do consentimento. Escreva para info@davegamba.com e respondemos em até 30 dias. Você também pode reclamar à autoridade de proteção de dados do seu país (no Brasil, a ANPD).",
+      "O texto completo é o italiano, mais acima nesta página.",
+    ],
+  },
+];
+
 export default function PrivacyPage() {
   return (
     <>
@@ -253,7 +289,13 @@ export default function PrivacyPage() {
             Ai sensi dell&apos;art. 13 Reg. UE n. 679/2016
           </p>
           <h1 className="font-serif text-4xl md:text-5xl text-[#F0F0F0] mb-3">Privacy Policy</h1>
-          <p className="text-[#444444] text-sm mb-16">Ultimo aggiornamento: 8 dicembre 2026</p>
+          <p className="text-[#8a8a8a] text-sm mb-6">Ultimo aggiornamento: 22 dicembre 2026</p>
+
+          <p className="text-sm mb-12 text-[#8a8a8a]">
+            <a href="#es" lang="es" hrefLang="es" className="text-[#00BEDB] hover:underline">Resumen en español</a>
+            {" · "}
+            <a href="#pt" lang="pt-BR" hrefLang="pt-BR" className="text-[#00BEDB] hover:underline">Resumo em português</a>
+          </p>
 
           {/* Warning sanitaria */}
           <div className="mb-8 p-6 rounded-2xl border border-yellow-500/20 bg-yellow-500/5">
@@ -272,6 +314,18 @@ export default function PrivacyPage() {
                 <h2 className="text-[#00BEDB] text-xs font-semibold uppercase tracking-wider mb-4">{s.title}</h2>
                 <div className="text-sm text-[#888888] leading-relaxed space-y-3">
                   {s.content}
+                </div>
+              </div>
+            ))}
+
+            {/* Chi arriva da /es e /pt non legge l'italiano: le cose essenziali nella sua lingua */}
+            {RIASSUNTI.map((r) => (
+              <div key={r.lang} id={r.id} lang={r.lang} className="p-6 rounded-2xl border border-[#1e1e2e] bg-[#0d0d14] scroll-mt-24">
+                <h2 className="text-[#00BEDB] text-xs font-semibold uppercase tracking-wider mb-4">{r.titolo}</h2>
+                <div className="text-sm text-[#888888] leading-relaxed space-y-3">
+                  {r.testi.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
                 </div>
               </div>
             ))}

@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
+import { metaPagina } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 import ClubCard from "./ClubCard";
 import CoachingToggle from "./CoachingToggle";
 import CardStyles from "./CardStyles";
+import CookiePrefsLink from "@/components/CookiePrefsLink";
 
-export const metadata: Metadata = {
-  title: "Dave Gamba — Link",
-  description: "Personal trainer online dal 2009. Metodo Breve-Intenso-Mirato.",
-};
+export const metadata = metaPagina({
+  percorso: "/links",
+  titolo: "Dave Gamba — Link",
+  descrizione: "Personal trainer online dal 2009. Metodo Breve-Intenso-Mirato.",
+});
 
 const SOCIAL = [
   {
@@ -120,7 +122,7 @@ export default function LinksPage() {
                   style={{ flexShrink: 0, width: 290, textDecoration: "none", color: "#fff" }}>
                   <div style={{ position: "relative", width: 290, height: 190, borderRadius: 10, overflow: "hidden", background: "#111" }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`https://img.youtube.com/vi/${id}/mqdefault.jpg`} alt={`Video ${id}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    <img src={`https://img.youtube.com/vi/${id}/mqdefault.jpg`} alt="Guarda il video su YouTube" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     <div className="yt-play" style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.3)", fontSize: "1.5rem", color: "rgba(255,255,255,0.85)", transition: "background 0.2s" }}>▶</div>
                   </div>
                 </a>
@@ -145,8 +147,7 @@ export default function LinksPage() {
                   style={{ flexShrink: 0, width: 230, textDecoration: "none", color: "#fff" }}>
                   <div style={{ position: "relative", width: 230, height: 150, borderRadius: 10, overflow: "hidden", background: "#111", marginBottom: 10 }}>
                     {a.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={a.image} alt={a.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      <Image src={a.image} alt="" fill sizes="230px" style={{ objectFit: "cover" }} />
                     ) : (
                       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(135deg, #111 0%, #1a1a1a 100%)" }}>
                         <span style={{ fontFamily: "var(--font-dm-serif, 'DM Serif Display', serif)", fontSize: "1.5rem", color: "#333" }}>DG</span>
@@ -169,9 +170,10 @@ export default function LinksPage() {
         </div>
 
         {/* FOOTER */}
-        <div style={{ textAlign: "center", padding: "18px 24px 0", fontSize: "0.65rem", color: "rgba(136,136,136,0.4)", letterSpacing: "0.1em" }}>
-          <a href="/privacy" style={{ color: "rgba(136,136,136,0.5)", textDecoration: "none", margin: "0 8px" }}>Privacy</a>·
-          <a href="/termini" style={{ color: "rgba(136,136,136,0.5)", textDecoration: "none", margin: "0 8px" }}>Termini</a>
+        <div style={{ textAlign: "center", padding: "18px 24px 0", fontSize: "0.7rem", color: "#8a8a8a", letterSpacing: "0.06em" }}>
+          <a href="/privacy" style={{ color: "inherit", textDecoration: "none", margin: "0 8px" }}>Privacy</a>·
+          <a href="/termini" style={{ color: "inherit", textDecoration: "none", margin: "0 8px" }}>Termini</a>·
+          <span style={{ margin: "0 8px" }}><CookiePrefsLink /></span>
         </div>
 
       </div>

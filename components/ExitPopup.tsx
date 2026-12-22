@@ -1,32 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { X, ArrowRight } from "lucide-react";
 import { isForeignPath } from "@/lib/translations";
 
 const STORAGE_KEY = "dg_exit_popup_seen";
 const COOLDOWN_DAYS = 7;
 
+// Pagine dove il pop-up non deve mai comparire.
+// "/quiz" copre anche "/quiz-fisico": il pop-up invita a fare il quiz, quindi
+// dentro al quiz interromperebbe per proporre quello che si sta già facendo,
+// e il clic riporterebbe all'inizio cancellando le risposte.
+const ESCLUSE = [
+  "/links", "/coaching", "/piani-coaching", "/regala-coaching", "/questionario-acquisto",
+  "/start-coaching", "/protocollo", "/quiz",
+];
+
+// In spagnolo e portoghese no: il popup è in italiano e propone il quiz italiano.
+const esclusa = (path: string) => ESCLUSE.some((p) => path.startsWith(p)) || isForeignPath(path);
+
 export default function ExitPopup() {
+  const pathname = usePathname();
+  const router = useRouter();
   const [visible, setVisible] = useState(false);
 
+  // Il componente vive nel layout e non si rimonta cambiando pagina: la pagina
+  // va guardata nel momento in cui il popup sta per uscire, non solo all'inizio.
+  const paginaAttuale = useRef(pathname);
   useEffect(() => {
-    // Non mostrare nella pagina club, links, coaching (funnel proprio) né nel questionario acquisto
-    const path = window.location.pathname;
-    // Pagine dove il pop-up non deve mai comparire.
-    // "/quiz" copre anche "/quiz-fisico": il pop-up invita a fare il quiz, quindi
-    // dentro al quiz interromperebbe per proporre quello che si sta gia' facendo,
-    // e il clic riporterebbe all'inizio cancellando le risposte.
-    // Checkout e grazie: mai interrompere chi sta pagando o ha appena pagato.
-    // Login e auth: sono passaggi tecnici, non pagine da cui "uscire".
-    const ESCLUSE = [
-      "/club", "/links", "/coaching", "/piani-coaching", "/regala-coaching", "/questionario-acquisto",
-      "/start-coaching", "/protocollo", "/quiz", "/checkout", "/grazie", "/login", "/auth",
-    ];
-    if (ESCLUSE.some((p) => path.startsWith(p))) return;
-    // Pagine in spagnolo: il popup è in italiano e propone il quiz italiano.
-    if (isForeignPath(path)) return;
+    paginaAttuale.current = pathname;
+  }, [pathname]);
 
+  useEffect(() => {
     // Forza popup se ?popup=1 nell'URL
     const force = new URLSearchParams(window.location.search).get("popup") === "1";
 
@@ -50,7 +56,7 @@ export default function ExitPopup() {
       // Desktop: exit intent — mouse che esce dalla finestra verso l'alto
       let triggered = false;
       const handleMouseLeave = (e: MouseEvent) => {
-        if (triggered || e.clientY > 10) return;
+        if (triggered || e.clientY > 10 || esclusa(paginaAttuale.current)) return;
         triggered = true;
         setVisible(true);
       };
@@ -63,7 +69,7 @@ export default function ExitPopup() {
       let scrollReady = false;
 
       const tryTrigger = () => {
-        if (triggered || !timerReady || !scrollReady) return;
+        if (triggered || !timerReady || !scrollReady || esclusa(paginaAttuale.current)) return;
         triggered = true;
         setVisible(true);
       };
@@ -95,11 +101,11 @@ export default function ExitPopup() {
   };
 
   const handleStartQuiz = () => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ts: Date.now(), converted: true }));
-    window.location.href = "/quiz-fisico";
+    dismiss(true);
+    router.push("/quiz-fisico");
   };
 
-  if (!visible) return null;
+  if (!visible || esclusa(pathname)) return null;
 
   return (
     <div

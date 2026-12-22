@@ -9,6 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { controlliComuni } from "./controlli-comuni.mjs";
 
 const slug = process.argv[2];
 if (!slug) {
@@ -31,6 +32,7 @@ if (errors.length) report();
 
 const mdx = fs.readFileSync(mdxPath, "utf8");
 const html = fs.readFileSync(htmlPath, "utf8");
+controlliComuni({ root, mdx, percorso: `/es/${slug}` }).forEach(fail);
 
 // --- Contenuto (file .mdx) ---
 const fm = mdx.match(/^---\n([\s\S]*?)\n---/);
@@ -45,7 +47,7 @@ for (const line of mdx.split("\n")) {
 }
 if (/\bBIM\b/.test(mdx)) fail('acronimo "BIM" nel testo: il metodo si scrive per esteso');
 if (/Breve-Intenso-Mirato/.test(mdx)) fail('"Breve-Intenso-Mirato" in un testo spagnolo: è "Breve-Intenso-Específico"');
-if (/<(ClubCta|QuizCta|QuizCtaMid|QuizCtaTop|ClubCtaMid|CalcCtaMid|ArticleCta)\b/.test(mdx)) fail("CTA italiana nel testo spagnolo");
+if (/<(ClubCta|QuizCta|QuizCtaMid|ClubCtaMid|CalcCtaMid|ArticleCta)\b/.test(mdx)) fail("CTA italiana nel testo spagnolo");
 if (/\]\(\/blog\//.test(mdx) || /davegamba\.com\/blog\//.test(mdx)) fail("link verso una pagina italiana (/blog/): i link interni vanno solo verso /es/");
 if (!/^## Preguntas frecuentes/m.test(mdx)) fail('manca la sezione "## Preguntas frecuentes"');
 if (!/\*\*Sube de nivel, Dave\.\*\*/.test(mdx)) fail('manca la firma "Sube de nivel, Dave."');
@@ -103,7 +105,7 @@ for (const doi of dois) {
     if (!r.ok) { fail(`DOI inesistente: ${doi} (HTTP ${r.status})`); continue; }
     const m = (await r.json()).message;
     console.log(`  ${doi}\n    → ${m.title?.[0]} | ${m.author?.[0]?.family ?? "?"} ${m.issued?.["date-parts"]?.[0]?.[0] ?? ""}`);
-  } catch (e) {
+  } catch {
     // Senza verifica delle fonti non si pubblica: era un avviso, ma nel cloud
     // la rete bloccata faceva passare l'articolo con zero DOI controllati.
     fail(`DOI non verificabile (rete non raggiungibile): ${doi}`);

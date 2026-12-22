@@ -1,13 +1,14 @@
+import { metaPagina } from "@/lib/metadata";
 import { getAllPosts } from "@/lib/posts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogList from "@/components/BlogList";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Blog — Dave Gamba | Allenamento, Nutrizione, Breve-Intenso-Mirato",
-  description: "Articoli scientifici su allenamento, nutrizione e longevità. Dati reali, niente fuffa.",
-};
+export const metadata = metaPagina({
+  percorso: "/blog",
+  titolo: "Blog — Dave Gamba | Allenamento, Nutrizione, Breve-Intenso-Mirato",
+  descrizione: "Articoli scientifici su allenamento, nutrizione e longevità. Dati reali, niente fuffa.",
+});
 
 export default function BlogPage() {
   const posts = getAllPosts();

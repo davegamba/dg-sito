@@ -13,7 +13,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/auth/", "/club/", "/admin", "/checkout/"],
+        // /admin non è qui: ha già "noindex", e Google per leggerlo deve poterci entrare.
+        disallow: ["/api/"],
       },
       // Crawler AI: allow esplicito per AI Overviews, ChatGPT, Perplexity, Claude
       { userAgent: "GPTBot", allow: "/" },

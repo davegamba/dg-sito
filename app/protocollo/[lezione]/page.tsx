@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { metaPagina } from "@/lib/metadata";
 import LezioneView from "../LezioneView";
 import { LEZIONI, lezioneDaSlug } from "@/lib/lezioni";
 
@@ -14,9 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lezione: 
   const lezione = lezioneDaSlug(slug);
   if (!lezione) return {};
   return {
-    title: `${lezione.titolo} | Protocollo Dimagrimento`,
-    description: lezione.descrizione,
-    alternates: { canonical: `/protocollo/${lezione.slug}` },
+    ...metaPagina({
+      percorso: `/protocollo/${lezione.slug}`,
+      titolo: `${lezione.titolo} | Protocollo Dimagrimento`,
+      descrizione: lezione.descrizione,
+    }),
     // Una lezione senza video e' una pagina quasi vuota: resta noindex finche' non c'e' l'ID YouTube.
     robots: lezione.youtubeId ? { index: true, follow: true } : { index: false, follow: false },
   };

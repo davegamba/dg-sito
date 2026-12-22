@@ -18,6 +18,7 @@ import { CalcCtaMid } from "@/components/CalcCtaMid";
 import { VideoYoutube } from "@/components/VideoYoutube";
 import type { Metadata } from "next";
 import { BASE_URL } from "@/lib/site";
+import { accorcia } from "@/lib/metadata";
 import { groupFor, languageAlternates } from "@/lib/translations";
 import { LOCALES, slugifyHeading, type LangCode } from "@/lib/locales";
 import { LangSwitch, otherVersions } from "@/components/lang/LangChrome";
@@ -113,15 +114,16 @@ export async function generateMetadata({
   // hreflang solo sugli articoli che hanno una versione tradotta
   const group = groupFor("it", slug);
   return {
-    title: `${post.title} — Dave Gamba`,
-    description: post.excerpt.slice(0, 155),
+    // Il nome solo se ci sta: oltre 65 caratteri Google taglia il titolo.
+    title: post.title.length <= 52 ? `${post.title} — Dave Gamba` : post.title,
+    description: accorcia(post.excerpt),
     alternates: {
       canonical: pageUrl,
       ...(group ? { languages: languageAlternates(group) } : {}),
     },
     openGraph: {
       title: post.title,
-      description: post.excerpt.slice(0, 155),
+      description: accorcia(post.excerpt),
       url: pageUrl,
       // Un openGraph nella pagina sostituisce per intero quello del layout
       // radice: senza ripeterli qui, locale e siteName sparivano.
@@ -133,6 +135,10 @@ export async function generateMetadata({
       authors: ["Dave Gamba"],
       images: absoluteImage ? [{ url: absoluteImage, width: 1200, height: 630 }] : [],
     },
+    // Senza, su X compariva la foto generica del layout e non la copertina.
+    ...(absoluteImage
+      ? { twitter: { card: "summary_large_image", title: post.title, description: accorcia(post.excerpt), images: [absoluteImage] } }
+      : {}),
   };
 }
 
@@ -178,7 +184,7 @@ export default async function PostPage({
         "@type": "BlogPosting",
         "@id": `${pageUrl}#article`,
         headline: post.title,
-        description: post.excerpt.slice(0, 155),
+        description: accorcia(post.excerpt),
         author: {
           "@type": "Person",
           name: "Dave Gamba",
@@ -195,7 +201,7 @@ export default async function PostPage({
           "@type": "Organization",
           name: "DaveGamba.com",
           url: BASE_URL,
-          logo: { "@type": "ImageObject", url: `${BASE_URL}/images/logo.png` },
+          logo: { "@type": "ImageObject", url: `${BASE_URL}/icon-512.png` },
         },
         datePublished: dateIso,
         dateModified: dateIso,

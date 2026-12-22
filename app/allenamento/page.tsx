@@ -1,12 +1,13 @@
+import { metaPagina } from "@/lib/metadata";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Allenamento per Zona Muscolare — Dave Gamba",
-  description: "Guide complete su come allenare ogni zona muscolare: tecnica corretta, errori comuni e schema Breve-Intenso-Mirato. Dorsali, gambe, spalle, braccia, glutei, petto e core.",
-};
+export const metadata = metaPagina({
+  percorso: "/allenamento",
+  titolo: "Allenamento per Zona Muscolare — Dave Gamba",
+  descrizione: "Guide complete su come allenare ogni zona muscolare: tecnica corretta, errori comuni e schema Breve-Intenso-Mirato. Dorsali, gambe, spalle, braccia, glutei, petto e core.",
+});
 
 const zone = [
   {
@@ -108,7 +109,7 @@ export default function AllenamentoPage() {
               ⚡ Metodo Breve-Intenso-Mirato
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-white mb-4">
-              Meno di mezz'ora. 3 volte a settimana.
+              Meno di mezz&apos;ora. 3 volte a settimana.
             </h2>
             <p className="text-[#888] text-base mb-8 max-w-lg mx-auto">
               Scopri il tuo profilo fisico e ricevi il programma giusto per te — con la tecnica corretta per ogni zona muscolare.

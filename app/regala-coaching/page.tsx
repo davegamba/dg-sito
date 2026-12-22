@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/metadata";
 import Link from "next/link";
 import Testimonials from "@/components/home/Testimonials";
+import CookiePrefsLink from "@/components/CookiePrefsLink";
 
 // Pagina natalizia: il coaching come regalo (gift card).
 // Copia semplificata di /coaching senza questionario: pacchetti, cosa comprende,
 // come funziona il regalo. Si spegne dopo le feste.
 
-export const metadata: Metadata = {
-  title: "Gift Card 2027: regala il Coaching personale con Dave Gamba",
-  description:
+export const metadata: Metadata = metaPagina({
+  percorso: "/regala-coaching",
+  nascosta: true,
+  titolo: "Gift Card 2027: regala il Coaching personale con Dave Gamba",
+  descrizione:
     "Regala il coaching personale con Dave a chi vuoi tu: card regalo da scaricare, stampare e mettere sotto l'albero. Percorsi da 3, 6 o 12 mesi.",
-  robots: { index: false, follow: true },
-};
+});
 
 const WHATSAPP =
   "https://wa.me/393520433445?text=Ciao%2C%20vorrei%20regalare%20un%20percorso%20di%20coaching%20con%20Dave";
@@ -102,7 +105,8 @@ export default function RegalaCoachingPage() {
         .gc-wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#000;font-size:15px;font-weight:800;padding:16px 32px;border-radius:14px;text-decoration:none}
         .gc-firma{font-size:14px;color:var(--gray-6);margin-top:22px}
         .gc-footer{text-align:center;padding:28px 24px;border-top:1px solid var(--border);font-size:11px;color:var(--gray-6)}
-        .gc-footer a{color:var(--gray-4);text-decoration:none;margin:0 8px}
+        .gc-footer a,.gc-cookie{color:var(--gray-4);text-decoration:none;margin:0 8px}
+        .gc-cookie{font:inherit;background:none;border:0;padding:0;cursor:pointer}
         @media(max-width:900px){.gc-grid{grid-template-columns:1fr;max-width:400px}}
         @media(max-width:640px){.gc-feat{grid-template-columns:1fr}.gc-section{padding:56px 20px}.gc-hero{min-height:88vh}}
       `}</style>
@@ -230,6 +234,7 @@ export default function RegalaCoachingPage() {
           © Dave Gamba &nbsp;·&nbsp;
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/termini">Termini e Condizioni</Link>
+          <CookiePrefsLink className="gc-cookie" />
         </div>
       </div>
     </>

@@ -1,4 +1,12 @@
+import { metaPagina } from "@/lib/metadata";
 import Link from "next/link";
+import CookiePrefsLink from "@/components/CookiePrefsLink";
+
+export const metadata = metaPagina({
+  percorso: "/piani-coaching",
+  titolo: "Prezzi del coaching online: 3, 6 o 12 mesi | Dave Gamba",
+  descrizione: "Allenamento e alimentazione costruiti su di te, check ogni settimana e supporto su WhatsApp. Tre durate, da 420 €, anche a rate.",
+});
 
 const PIANI = [
   {
@@ -56,7 +64,8 @@ export default function PianiCoachingPage() {
         .pc-btn-plan:hover{filter:brightness(1.06);transform:translateY(-1px)}
         .pc-note{text-align:center;font-size:12px;color:var(--gray-6);margin-top:24px;line-height:1.9}
         .pc-footer{text-align:center;padding:28px 24px;border-top:1px solid var(--border);font-size:11px;color:var(--gray-6)}
-        .pc-footer a{color:var(--gray-4);text-decoration:none;margin:0 8px}
+        .pc-footer a,.pc-cookie{color:var(--gray-4);text-decoration:none;margin:0 8px}
+        .pc-cookie{font:inherit;background:none;border:0;padding:0;cursor:pointer}
         @media(max-width:900px){.pc-plans{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}}
         @media(max-width:480px){.pc-plan-card{padding:44px 20px 24px}.pc-section{padding:40px 16px 60px}}
       `}</style>
@@ -94,6 +103,7 @@ export default function PianiCoachingPage() {
           © Dave Gamba &nbsp;·&nbsp;
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/termini">Termini e Condizioni</Link>
+          <CookiePrefsLink className="pc-cookie" />
         </div>
       </div>
     </>

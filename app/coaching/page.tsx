@@ -4,6 +4,7 @@ import Link from "next/link";
 import Testimonials from "@/components/home/Testimonials";
 import { fbqTrack } from "@/lib/analytics";
 import { onConsent } from "@/lib/consent";
+import CookiePrefsLink from "@/components/CookiePrefsLink";
 
 const HERO_FEATURES = [
   "Consulenza personale con Dave",
@@ -149,7 +150,8 @@ export default function CoachingPage() {
         .ch-cta-block p{font-size:16px;color:var(--gray-4);line-height:1.7;margin:20px 0 36px}
         .ch-cta-firma{font-size:14px;color:var(--gray-6);margin-top:20px}
         .ch-footer{position:relative;z-index:1;text-align:center;padding:28px 24px;border-top:1px solid var(--border);font-size:11px;color:var(--gray-6)}
-        .ch-footer a{color:var(--gray-4);text-decoration:none;margin:0 8px}
+        .ch-footer a,.ch-cookie{color:var(--gray-4);text-decoration:none;margin:0 8px}
+        .ch-cookie{font:inherit;background:none;border:0;padding:0;cursor:pointer}
         .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
         .reveal.in{opacity:1;transform:translateY(0)}
         @keyframes chFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -338,6 +340,7 @@ export default function CoachingPage() {
           © Dave Gamba &nbsp;·&nbsp;
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/termini">Termini e Condizioni</Link>
+          <CookiePrefsLink className="ch-cookie" />
         </div>
       </div>
     </>

@@ -1,31 +1,47 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState } from "react";
+import Link from "next/link";
+import CookiePrefsLink from "@/components/CookiePrefsLink";
+import { riduciFoto } from "@/lib/riduci-foto";
 
 export default function QuestionarioAcquisto() {
   const [success, setSuccess] = useState(false);
+  const [fotoScartata, setFotoScartata] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const formRef = useRef<HTMLFormElement>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setError("");
     const formData = new FormData(e.currentTarget);
+    const foto = formData.get("foto");
+    if (foto instanceof File && foto.size > 0) {
+      const ridotta = await riduciFoto(foto);
+      if (!ridotta) {
+        setError("Questa foto è troppo pesante e non riesco a rimpicciolirla. Scegline un'altra, oppure togli la foto e invia lo stesso: me la mandi dopo su WhatsApp.");
+        setLoading(false);
+        return;
+      }
+      formData.set("foto", ridotta);
+    }
     try {
       const res = await fetch("/api/questionario-acquisto", {
         method: "POST",
         body: formData,
       });
-      const json = await res.json();
-      if (json.ok) {
+      const json = await res.json().catch(() => null);
+      if (json?.ok) {
+        setFotoScartata(Boolean(json.fotoScartata));
         setSuccess(true);
         window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (res.status === 413) {
+        setError("La foto è troppo pesante. Scegline un'altra, oppure togli la foto e invia lo stesso: me la mandi dopo su WhatsApp.");
       } else {
-        setError(json.error ?? "Errore durante l'invio. Riprova.");
+        setError(json?.error ?? "Errore durante l'invio. Riprova tra qualche minuto: le risposte restano qui.");
       }
     } catch {
-      setError("Errore di rete. Controlla la connessione e riprova.");
+      setError("Errore di rete. Controlla la connessione e riprova: le risposte restano qui.");
     } finally {
       setLoading(false);
     }
@@ -34,7 +50,7 @@ export default function QuestionarioAcquisto() {
   return (
     <>
       <style>{`
-        :root{--accent:#00BEDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--bg-2:#161616;--bg-3:#1c1c1c;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525;--border-2:#333}
+        :root{--accent:#00BEDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--bg-2:#161616;--bg-3:#1c1c1c;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#8a8a84;--border:#252525;--border-2:#333}
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
         .qa-wrap{min-height:100dvh;background:var(--bg)}
@@ -54,8 +70,8 @@ export default function QuestionarioAcquisto() {
         .qa-label{font-size:13px;font-weight:600;color:#1a1a17;letter-spacing:0.02em}
         .qa-label .req{color:var(--accent);margin-left:2px}
         .qa-hint{font-size:12px;color:#7a7365;line-height:1.5}
-        .qa-input,.qa-textarea{background:#ffffff;border:1px solid #D8CFB8;border-radius:12px;padding:14px 16px;color:#1a1a17;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color 0.2s;width:100%}
-        .qa-input:focus,.qa-textarea:focus{border-color:rgba(0,190,219,0.6)}
+        .qa-input,.qa-textarea{background:#ffffff;border:1px solid #D8CFB8;border-radius:12px;padding:14px 16px;color:#1a1a17;font-family:'DM Sans',sans-serif;font-size:15px;transition:border-color 0.2s;width:100%}
+        .qa-input:focus,.qa-textarea:focus{outline:2px solid #007C8F;outline-offset:1px}
         .qa-input::placeholder,.qa-textarea::placeholder{color:#9a9488}
         .qa-textarea{resize:vertical;min-height:110px;line-height:1.6}
         .qa-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -80,7 +96,7 @@ export default function QuestionarioAcquisto() {
 
       <div className="qa-wrap">
         <div className="qa-header">
-          <a href="https://davegamba.com" className="qa-logo">Dave Gamba</a>
+          <Link href="/" className="qa-logo">Dave Gamba</Link>
           <div className="qa-badge">✓ Acquisto confermato</div>
         </div>
 
@@ -90,7 +106,8 @@ export default function QuestionarioAcquisto() {
               <span className="qa-success-icon">✅</span>
               <h2 className="qa-success-title">Questionario ricevuto!</h2>
               <p className="qa-success-text">
-                Riceverai una conferma via email. Dave preparerà il tuo piano personalizzato entro <strong style={{ color: "#fafaf8" }}>2–3 giorni lavorativi</strong>.<br /><br />
+                Ho tutto quello che mi serve. Preparo il tuo piano personalizzato entro <strong style={{ color: "#fafaf8" }}>2-3 giorni lavorativi</strong> e ti scrivo io.<br /><br />
+                {fotoScartata && <><strong style={{ color: "#fafaf8" }}>Manca solo la foto:</strong> non sono riuscito a salvarla. Mandamela su WhatsApp al +39 352 043 3445.<br /><br /></>}
                 A presto,<br /><em>Dave</em>
               </p>
             </div>
@@ -102,30 +119,30 @@ export default function QuestionarioAcquisto() {
                 <p className="qa-sub">Compila questo questionario per prepararti i tuoi piani personalizzati. Le schede vengono preparate in ordine di acquisto.</p>
               </div>
 
-              <form ref={formRef} onSubmit={handleSubmit} encType="multipart/form-data">
+              <form onSubmit={handleSubmit}>
 
                 {/* 01 - Dati */}
                 <div className="qa-section">
                   <div className="qa-section-title"><span>01</span> I tuoi dati</div>
                   <div className="qa-row">
                     <div className="qa-field">
-                      <label className="qa-label">Nome e Cognome <span className="req">*</span></label>
-                      <input className="qa-input" type="text" name="nome" placeholder="Marco Rossi" required />
+                      <label className="qa-label" htmlFor="qa-nome">Nome e Cognome <span className="req">*</span></label>
+                      <input id="qa-nome" className="qa-input" type="text" name="nome" placeholder="Marco Rossi" maxLength={50} autoComplete="name" required />
                     </div>
                     <div className="qa-field">
-                      <label className="qa-label">Data di nascita</label>
-                      <input className="qa-input" type="date" name="data_nascita" />
+                      <label className="qa-label" htmlFor="qa-data_nascita">Data di nascita</label>
+                      <input id="qa-data_nascita" className="qa-input" type="date" name="data_nascita" />
                     </div>
                   </div>
                   <div className="qa-row">
                     <div className="qa-field">
-                      <label className="qa-label">Email <span className="req">*</span></label>
-                      <input className="qa-input" type="email" name="email" placeholder="marco@email.com" required />
+                      <label className="qa-label" htmlFor="qa-email">Email <span className="req">*</span></label>
+                      <input id="qa-email" className="qa-input" type="email" name="email" placeholder="marco@email.com" maxLength={254} autoComplete="email" required />
                     </div>
                     <div className="qa-field">
-                      <label className="qa-label">Numero WhatsApp</label>
+                      <label className="qa-label" htmlFor="qa-whatsapp">Numero WhatsApp</label>
                       <div className="qa-hint" style={{ marginBottom: 4 }}>Con prefisso internazionale (es. +39 333 1234567)</div>
-                      <input className="qa-input" type="tel" name="whatsapp" placeholder="+39 333 1234567" />
+                      <input id="qa-whatsapp" className="qa-input" type="tel" name="whatsapp" placeholder="+39 333 1234567" />
                     </div>
                   </div>
                 </div>
@@ -135,18 +152,18 @@ export default function QuestionarioAcquisto() {
                   <div className="qa-section-title"><span>02</span> Misure fisiche</div>
                   <div className="qa-row">
                     <div className="qa-field">
-                      <label className="qa-label">Peso (kg)</label>
-                      <input className="qa-input" type="number" name="peso" placeholder="75" min="30" max="300" />
+                      <label className="qa-label" htmlFor="qa-peso">Peso (kg)</label>
+                      <input id="qa-peso" className="qa-input" type="number" name="peso" placeholder="75" min="30" max="300" />
                     </div>
                     <div className="qa-field">
-                      <label className="qa-label">Altezza (cm)</label>
-                      <input className="qa-input" type="number" name="altezza" placeholder="178" min="100" max="250" />
+                      <label className="qa-label" htmlFor="qa-altezza">Altezza (cm)</label>
+                      <input id="qa-altezza" className="qa-input" type="number" name="altezza" placeholder="178" min="100" max="250" />
                     </div>
                   </div>
                   <div className="qa-field">
-                    <label className="qa-label">BIA</label>
+                    <label className="qa-label" htmlFor="qa-bia">BIA</label>
                     <div className="qa-hint">% massa grassa, massa magra, acqua corporea — oppure lascia vuoto</div>
-                    <input className="qa-input" type="text" name="bia" placeholder="es. 18% grassa, 62% magra, 20% acqua" />
+                    <input id="qa-bia" className="qa-input" type="text" name="bia" placeholder="es. 18% grassa, 62% magra, 20% acqua" />
                   </div>
                 </div>
 
@@ -156,16 +173,16 @@ export default function QuestionarioAcquisto() {
                   <p className="qa-hint" style={{ marginBottom: 20 }}>Le aggiornerai ogni settimana nell&apos;app — inserisci quelle di oggi per iniziare</p>
                   <div className="qa-row-3">
                     <div className="qa-field">
-                      <label className="qa-label">Braccio (cm)</label>
-                      <input className="qa-input" type="number" name="braccio" placeholder="34" />
+                      <label className="qa-label" htmlFor="qa-braccio">Braccio (cm)</label>
+                      <input id="qa-braccio" className="qa-input" type="number" name="braccio" placeholder="34" />
                     </div>
                     <div className="qa-field">
-                      <label className="qa-label">Vita (cm)</label>
-                      <input className="qa-input" type="number" name="vita" placeholder="82" />
+                      <label className="qa-label" htmlFor="qa-vita">Vita (cm)</label>
+                      <input id="qa-vita" className="qa-input" type="number" name="vita" placeholder="82" />
                     </div>
                     <div className="qa-field">
-                      <label className="qa-label">Coscia (cm)</label>
-                      <input className="qa-input" type="number" name="coscia" placeholder="55" />
+                      <label className="qa-label" htmlFor="qa-coscia">Coscia (cm)</label>
+                      <input id="qa-coscia" className="qa-input" type="number" name="coscia" placeholder="55" />
                     </div>
                   </div>
                 </div>
@@ -174,9 +191,9 @@ export default function QuestionarioAcquisto() {
                 <div className="qa-section">
                   <div className="qa-section-title"><span>04</span> Foto di partenza</div>
                   <div className="qa-field">
-                    <label className="qa-label">Foto attuale in costume</label>
-                    <div className="qa-hint" style={{ marginBottom: 8 }}>Ambiente luminoso, posa frontale. Sarà il tuo punto di riferimento per il &ldquo;Dopo&rdquo;. JPG/PNG, max 10MB.</div>
-                    <input className="qa-file-input" type="file" name="foto" accept="image/jpeg,image/png,image/webp" />
+                    <label className="qa-label" htmlFor="qa-foto">Foto attuale in costume</label>
+                    <div className="qa-hint" style={{ marginBottom: 8 }}>Ambiente luminoso, posa frontale. Sarà il tuo punto di riferimento per il &ldquo;Dopo&rdquo;. Va bene anche direttamente dal telefono.</div>
+                    <input id="qa-foto" className="qa-file-input" type="file" name="foto" accept="image/jpeg,image/png,image/webp" />
                   </div>
                 </div>
 
@@ -184,13 +201,13 @@ export default function QuestionarioAcquisto() {
                 <div className="qa-section">
                   <div className="qa-section-title"><span>05</span> Obiettivo e allenamento</div>
                   <div className="qa-field">
-                    <label className="qa-label">Il tuo obiettivo fisico</label>
+                    <label className="qa-label" htmlFor="qa-obiettivo">Il tuo obiettivo fisico</label>
                     <div className="qa-hint">Sii specifico: non solo &ldquo;dimagrire&rdquo; ma quanto, entro quando, per quale motivo</div>
-                    <textarea className="qa-textarea" name="obiettivo" rows={4} placeholder="Es. Voglio perdere 8 kg entro settembre, tornare al peso che avevo a 30 anni, e ritrovare energia per il lavoro..." />
+                    <textarea id="qa-obiettivo" className="qa-textarea" name="obiettivo" maxLength={4000} rows={4} placeholder="Es. Voglio perdere 8 kg entro settembre, tornare al peso che avevo a 30 anni, e ritrovare energia per il lavoro..." />
                   </div>
                   <div className="qa-field">
-                    <label className="qa-label">Quante volte puoi allenarti a settimana?</label>
-                    <div className="qa-radio-group">
+                    <span className="qa-label">Quante volte puoi allenarti a settimana?</span>
+                    <div className="qa-radio-group" role="radiogroup" aria-label="Quante volte puoi allenarti a settimana?">
                       {["1-2 volte a settimana", "3 volte a settimana", "4-5 volte a settimana"].map(v => (
                         <label key={v} className="qa-radio-row">
                           <input type="radio" name="frequenza" value={v} />
@@ -200,8 +217,8 @@ export default function QuestionarioAcquisto() {
                     </div>
                   </div>
                   <div className="qa-field">
-                    <label className="qa-label">Dove ti alleni?</label>
-                    <div className="qa-radio-group">
+                    <span className="qa-label">Dove ti alleni?</span>
+                    <div className="qa-radio-group" role="radiogroup" aria-label="Dove ti alleni?">
                       {["Solo palestra", "Solo casa", "Palestra + casa (entrambe)"].map(v => (
                         <label key={v} className="qa-radio-row">
                           <input type="radio" name="luogo" value={v} />
@@ -211,9 +228,9 @@ export default function QuestionarioAcquisto() {
                     </div>
                   </div>
                   <div className="qa-field">
-                    <label className="qa-label">Il tuo allenamento attuale</label>
+                    <label className="qa-label" htmlFor="qa-allenamento_attuale">Il tuo allenamento attuale</label>
                     <div className="qa-hint">Cosa fai ora, con che frequenza, da quanto tempo</div>
-                    <textarea className="qa-textarea" name="allenamento_attuale" rows={3} placeholder="Es. Vado in palestra 2 volte a settimana da 6 mesi, faccio corpo libero e qualche macchina..." />
+                    <textarea id="qa-allenamento_attuale" className="qa-textarea" name="allenamento_attuale" maxLength={4000} rows={3} placeholder="Es. Vado in palestra 2 volte a settimana da 6 mesi, faccio corpo libero e qualche macchina..." />
                   </div>
                 </div>
 
@@ -221,14 +238,14 @@ export default function QuestionarioAcquisto() {
                 <div className="qa-section">
                   <div className="qa-section-title"><span>06</span> Alimentazione</div>
                   <div className="qa-field">
-                    <label className="qa-label">La tua giornata alimentare tipo</label>
+                    <label className="qa-label" htmlFor="qa-alimentazione">La tua giornata alimentare tipo</label>
                     <div className="qa-hint">Descrivi colazione, pranzo, cena e spuntini di un giorno normale — più sei preciso, più il piano sarà su misura</div>
-                    <textarea className="qa-textarea" name="alimentazione" rows={5} placeholder="Colazione: caffè e cornetto&#10;Pranzo: pasta o secondo con verdure&#10;Cena: ..." />
+                    <textarea id="qa-alimentazione" className="qa-textarea" name="alimentazione" maxLength={4000} rows={5} placeholder="Colazione: caffè e cornetto&#10;Pranzo: pasta o secondo con verdure&#10;Cena: ..." />
                   </div>
                   <div className="qa-field">
-                    <label className="qa-label">Cibi di cui fai fatica a fare a meno</label>
+                    <label className="qa-label" htmlFor="qa-cibi_preferiti">Cibi di cui fai fatica a fare a meno</label>
                     <div className="qa-hint">Nessun giudizio — serve per costruire un piano realistico e sostenibile</div>
-                    <textarea className="qa-textarea" name="cibi_preferiti" rows={2} placeholder="Es. pane, pasta, dolci la sera..." />
+                    <textarea id="qa-cibi_preferiti" className="qa-textarea" name="cibi_preferiti" maxLength={4000} rows={2} placeholder="Es. pane, pasta, dolci la sera..." />
                   </div>
                 </div>
 
@@ -237,7 +254,7 @@ export default function QuestionarioAcquisto() {
                   <div className="qa-section-title"><span>07</span> Altro</div>
                   <div className="qa-field">
                     <div className="qa-hint" style={{ marginBottom: 8 }}>Infortuni, patologie, limitazioni fisiche, intolleranze, farmaci...</div>
-                    <textarea className="qa-textarea" name="altro" rows={4} placeholder="Qualsiasi cosa possa essere utile a Dave per costruire il tuo piano su misura..." />
+                    <textarea className="qa-textarea" name="altro" aria-label="Infortuni, patologie, intolleranze, farmaci" maxLength={4000} rows={4} placeholder="Qualsiasi cosa possa essere utile a Dave per costruire il tuo piano su misura..." />
                   </div>
                 </div>
 
@@ -246,11 +263,11 @@ export default function QuestionarioAcquisto() {
                   <span>Acconsento al trattamento dei dati sulla salute e della foto che inserisco, per costruire il mio piano. Ho letto la <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>Privacy Policy</a>.</span>
                 </label>
 
-                <p style={{ fontSize: 13, color: "var(--gray-6)", textAlign: "center", marginTop: 24 }}>
-                  Dopo l&apos;invio riceverai una conferma via email. Dave preparerà il tuo piano entro <strong style={{ color: "var(--gray-4)" }}>2–3 giorni lavorativi</strong>.
+                <p style={{ fontSize: 13, color: "var(--gray-4)", textAlign: "center", marginTop: 24 }}>
+                  Dopo l&apos;invio vedrai la conferma qui. Il tuo piano è pronto entro <strong style={{ color: "var(--gray-4)" }}>2-3 giorni lavorativi</strong>.
                 </p>
 
-                {error && <div className="qa-error">{error}</div>}
+                {error && <div className="qa-error" role="alert">{error}</div>}
 
                 <button type="submit" className="qa-btn" disabled={loading}>
                   {loading ? "Invio in corso..." : "Invia per prepararti i Piani →"}
@@ -263,7 +280,7 @@ export default function QuestionarioAcquisto() {
         <div className="qa-footer">
           <a href="mailto:info@davegamba.com" style={{ color: "var(--gray-6)", textDecoration: "none" }}>info@davegamba.com</a>
           {" · "}A presto, Dave
-          <br />© DaveGamba.com — Tutti i diritti riservati
+          <br />© DaveGamba.com · <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}>Privacy</a> · <CookiePrefsLink />
         </div>
       </div>
     </>

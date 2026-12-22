@@ -1,5 +1,5 @@
 // Freebie in cima a ogni articolo del blog: la Scheda Start gratuita.
-// Sostituisce il vecchio banner quiz (QuizCtaTop, ancora nel repo ma non piu' usato).
+// Sostituisce il vecchio banner quiz.
 // Il titolo e' un <p> e non un <h1>/<h2> per non toccare la gerarchia dei titoli dell'articolo.
 // Per aggiornare il messaggio ovunque, modifica solo questo file.
 export function SchedaStartCta() {

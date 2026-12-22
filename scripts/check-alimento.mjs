@@ -16,6 +16,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { controlliComuni } from "./controlli-comuni.mjs";
 
 const args = process.argv.slice(2);
 const slug = args.find((a) => !a.startsWith("--"));
@@ -43,6 +44,7 @@ if (errors.length) report();
 
 const mdx = fs.readFileSync(mdxPath, "utf8");
 const html = fs.readFileSync(htmlPath, "utf8");
+controlliComuni({ root, mdx, percorso: `/blog/${slug}` }).forEach(fail);
 const hub = fs.readFileSync(hubPath, "utf8");
 
 // --- Frontmatter ---
@@ -123,7 +125,7 @@ for (const doi of dois) {
     if (!r.ok) { fail(`DOI inesistente: ${doi} (HTTP ${r.status})`); continue; }
     const m = (await r.json()).message;
     console.log(`  ${doi}\n    → ${m.title?.[0]} | ${m.author?.[0]?.family ?? "?"} ${m.issued?.["date-parts"]?.[0]?.[0] ?? ""}`);
-  } catch (e) {
+  } catch {
     fail(`DOI non verificabile (rete non raggiungibile): ${doi}`);
   }
   await new Promise((r) => setTimeout(r, 400));

@@ -1,6 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import CookiePrefsLink from "@/components/CookiePrefsLink";
 import "@/lib/analytics";
 import { determineProfile } from "@/lib/quiz";
 
@@ -249,7 +252,7 @@ const CTA_CATALOG: Record<string, CtaCard> = {
     badge: "Servizio Premium",
     badgeColor: "#f5c842",
     title: "Coaching<br />Personale 1:1",
-    href: "https://davegamba.com/coaching#candidati",
+    href: "/coaching#candidati",
     img: "https://pub-7d3698aed8524dc8aa7cc9808575f501.r2.dev/sfondo-links-1.jpeg",
     cta: "Prenota una call →",
     accent: "#f5c842",
@@ -283,6 +286,11 @@ export default function QuizFisicoPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [errore, setErrore] = useState<{ campo: string; testo: string } | null>(null);
+  // Tra il tocco e la domanda dopo passano 300 ms: un secondo tocco in quel
+  // tempo saltava una domanda, e sull'ultima portava a una che non esiste.
+  const inPassaggio = useRef(false);
+  const giaRiprovato = useRef(false);
   const [profileKey, setProfileKey] = useState<string>("stallo");
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -294,8 +302,13 @@ export default function QuizFisicoPage() {
   const currentStepData = STEPS[step - 1];
 
   function selectSingle(key: string, value: string) {
+    if (inPassaggio.current) return;
+    inPassaggio.current = true;
     setAnswers(prev => ({ ...prev, [key]: value }));
-    setTimeout(() => advance({ ...answers, [key]: value }), 300);
+    setTimeout(() => {
+      inPassaggio.current = false;
+      advance();
+    }, 300);
   }
 
   function toggleCheckbox(key: string, value: string) {
@@ -306,38 +319,52 @@ export default function QuizFisicoPage() {
     });
   }
 
-  function advance(currentAnswers = answers) {
-    if (step < STEPS.length) {
-      setStep(s => s + 1);
-    } else {
-      setScreen("email");
-      // Pixel Lead event
-      if (typeof window !== "undefined") {
-        window.fbq?.("track", "Lead");
-      }
-    }
-    void currentAnswers;
+  function advance() {
+    if (step < STEPS.length) setStep(step + 1);
+    else setScreen("email");
   }
 
-  async function submitEmail(e: React.FormEvent) {
+  async function submitEmail(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!name || !email) return;
+    if (submitting) return;
+    const hp = new FormData(e.currentTarget).get("hp_riferimento");
     setSubmitting(true);
+    setErrore(null);
+    let registrato = false;
     try {
-      await fetch("/api/quiz-submit", {
+      const res = await fetch("/api/quiz-submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, answers, website: "" }),
+        body: JSON.stringify({ name, email, answers, hp_riferimento: hp }),
       });
-    } catch { /* non blocchiamo se fallisce */ }
+      registrato = res.ok;
+      if (res.status === 400) {
+        const esito = await res.json().catch(() => null);
+        setErrore({ campo: esito?.campo ?? "email", testo: esito?.error ?? "Controlla nome ed email." });
+        setSubmitting(false);
+        return;
+      }
+    } catch { /* rete assente: vale come non registrato */ }
+    // Email non arrivata (rete, server, troppe richieste): prima chiediamo di
+    // riprovare. Al secondo giro a vuoto il profilo glielo mostriamo lo stesso.
+    if (!registrato && !giaRiprovato.current) {
+      giaRiprovato.current = true;
+      setErrore({ campo: "email", testo: "Non sono riuscito a registrare la tua email. Aspetta qualche secondo e riprova." });
+      setSubmitting(false);
+      return;
+    }
     const pk = determineProfile(answers);
     setProfileKey(pk);
     // Passaggio di analisi prima del risultato: il profilo è già calcolato,
     // questa pausa serve a far arrivare il risultato come una conclusione e
     // non come un salto di pagina.
     setScreen("analisi");
-    if (typeof window !== "undefined") window.fbq?.("track", "CompleteRegistration");
-    if (typeof window !== "undefined") window.gtag?.("event", "quiz_complete", { profile: pk });
+    // Il Lead parte qui, dopo l'email: prima contava anche chi non la lasciava.
+    if (registrato) {
+      window.fbq?.("track", "Lead");
+      window.fbq?.("track", "CompleteRegistration");
+    }
+    window.gtag?.("event", "quiz_complete", { profile: pk });
     setSubmitting(false);
   }
 
@@ -354,6 +381,7 @@ export default function QuizFisicoPage() {
     setStep(1);
     setName("");
     setEmail("");
+    setErrore(null);
     setScreen("hero");
   }
 
@@ -406,7 +434,7 @@ export default function QuizFisicoPage() {
                 {[{ v: "3.000+", l: "Clienti seguiti" }, { v: "15+", l: "Anni di esperienza" }, { v: "2 min", l: "Per il tuo profilo" }].map(s => (
                   <div key={s.l} style={{ textAlign: "center" }}>
                     <strong style={{ display: "block", fontSize: 22, fontWeight: 700, color: "#00BEDB", marginBottom: 4 }}>{s.v}</strong>
-                    <span style={{ fontSize: 12, color: "#5a5a55" }}>{s.l}</span>
+                    <span style={{ fontSize: 12, color: "#8a8a84" }}>{s.l}</span>
                   </div>
                 ))}
               </div>
@@ -414,7 +442,7 @@ export default function QuizFisicoPage() {
                 style={{ display: "inline-block", background: "#00BEDB", color: "#0a0a0a", fontSize: 16, fontWeight: 700, padding: "18px 48px", borderRadius: 12, border: "none", cursor: "pointer", width: "100%", maxWidth: 360, letterSpacing: "0.01em", transition: "all 0.2s" }}>
                 Inizia il Quiz →
               </button>
-              <p style={{ fontSize: 11, color: "#5a5a55", marginTop: 16, lineHeight: 1.5 }}>
+              <p style={{ fontSize: 11, color: "#8a8a84", marginTop: 16, lineHeight: 1.5 }}>
                 Gratuito. Unisciti alle 15.000 persone che lo hanno già provato.
               </p>
 
@@ -428,7 +456,7 @@ export default function QuizFisicoPage() {
                   alt="Dave Gamba"
                   style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", objectPosition: "center 30%", borderRadius: 16, display: "block" }}
                 />
-                <p style={{ fontSize: 11, color: "#5a5a55", marginTop: 10, lineHeight: 1.5 }}>
+                <p style={{ fontSize: 11, color: "#8a8a84", marginTop: 10, lineHeight: 1.5 }}>
                   Dave Gamba. 15 anni di metodo Breve-Intenso-Mirato, oltre 3.000 persone seguite.
                 </p>
               </div>
@@ -475,15 +503,15 @@ export default function QuizFisicoPage() {
               {currentStepData.type === "image-grid-2" && (
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                   {currentStepData.options.map(opt => (
-                    <div key={opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
-                      style={{ position: "relative", borderRadius: 12, overflow: "hidden", cursor: "pointer", border: `2px solid ${answers[currentStepData.key] === opt.value ? "#00BEDB" : "transparent"}`, transition: "all 0.2s", background: "#1a1a18", aspectRatio: "1/1" }}>
-                      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: opt.gradient }}>
+                    <button key={opt.value} type="button" aria-pressed={answers[currentStepData.key] === opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
+                      style={{ position: "relative", borderRadius: 12, overflow: "hidden", cursor: "pointer", fontFamily: "inherit", border: `2px solid ${answers[currentStepData.key] === opt.value ? "#00BEDB" : "transparent"}`, transition: "all 0.2s", background: "#1a1a18", aspectRatio: "1/1" }}>
+                      <span style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: opt.gradient }}>
                         <span style={{ fontSize: 52 }}>{opt.icon}</span>
-                      </div>
-                      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent,rgba(0,0,0,0.88))", padding: "32px 14px 14px", fontSize: 14, fontWeight: 600, color: answers[currentStepData.key] === opt.value ? "#00BEDB" : "#fafaf8", lineHeight: 1.3, textAlign: "center" }}>
+                      </span>
+                      <span style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "linear-gradient(transparent,rgba(0,0,0,0.88))", padding: "32px 14px 14px", fontSize: 14, fontWeight: 600, color: answers[currentStepData.key] === opt.value ? "#00BEDB" : "#fafaf8", lineHeight: 1.3, textAlign: "center" }}>
                         {opt.label}
-                      </div>
-                    </div>
+                      </span>
+                    </button>
                   ))}
                 </div>
               )}
@@ -497,28 +525,28 @@ export default function QuizFisicoPage() {
                   {currentStepData.options.map(opt => {
                     const sel = answers[currentStepData.key] === opt.value;
                     return (
-                      <div key={opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
-                        style={{ position: "relative", borderRadius: 16, overflow: "hidden", cursor: "pointer", border: `2px solid ${sel ? "#00BEDB" : "transparent"}`, transition: "all 0.2s", background: "#1a1a18", aspectRatio: "16/7" }}>
+                      <button key={opt.value} type="button" aria-pressed={sel} onClick={() => selectSingle(currentStepData.key, opt.value)}
+                        style={{ position: "relative", width: "100%", borderRadius: 16, overflow: "hidden", cursor: "pointer", fontFamily: "inherit", border: `2px solid ${sel ? "#00BEDB" : "transparent"}`, transition: "all 0.2s", background: "#1a1a18", aspectRatio: "16/7" }}>
                         {/* Background: foto reale o gradiente/emoji.
                             "center 25%" e non "center top": il taglio largo su una
                             foto verticale, ancorato in alto, tagliava le teste. */}
                         {opt.img ? (
-                          <div style={{ position: "absolute", inset: 0, backgroundImage: `url('${opt.img}')`, backgroundSize: "cover", backgroundPosition: "center 25%" }} />
+                          <span style={{ position: "absolute", inset: 0, backgroundImage: `url('${opt.img}')`, backgroundSize: "cover", backgroundPosition: "center 25%" }} />
                         ) : (
-                          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: opt.gradient }}>
+                          <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: opt.gradient }}>
                             <span style={{ fontSize: 42 }}>{opt.icon}</span>
-                          </div>
+                          </span>
                         )}
-                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.2) 55%,transparent 100%)" }} />
-                        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "26px 18px 14px", fontSize: 17, fontWeight: 600, color: sel ? "#00BEDB" : "#fafaf8", lineHeight: 1.25, textAlign: "left" }}>
+                        <span style={{ position: "absolute", inset: 0, background: "linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.2) 55%,transparent 100%)" }} />
+                        <span style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "26px 18px 14px", fontSize: 17, fontWeight: 600, color: sel ? "#00BEDB" : "#fafaf8", lineHeight: 1.25, textAlign: "left" }}>
                           {opt.label}
-                        </div>
+                        </span>
                         {sel && (
-                          <div style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: "50%", background: "#00BEDB", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <span style={{ position: "absolute", top: 8, right: 8, width: 22, height: 22, borderRadius: "50%", background: "#00BEDB", display: "flex", alignItems: "center", justifyContent: "center" }}>
                             <span style={{ color: "#0a0a0a", fontSize: 11, fontWeight: 700 }}>✓</span>
-                          </div>
+                          </span>
                         )}
-                      </div>
+                      </button>
                     );
                   })}
                 </div>
@@ -531,13 +559,13 @@ export default function QuizFisicoPage() {
                     {currentStepData.options.map(opt => {
                       const sel = checkboxAnswers.includes(opt.value);
                       return (
-                        <div key={opt.value} onClick={() => toggleCheckbox(currentStepData.key, opt.value)}
-                          style={{ display: "flex", alignItems: "center", gap: 14, background: sel ? "rgba(0,190,219,0.06)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00BEDB" : "#222220"}`, borderRadius: 12, padding: "16px 18px", cursor: "pointer", transition: "all 0.2s", fontSize: 15, color: sel ? "#fafaf8" : "#e4e4e0", lineHeight: 1.5 }}>
-                          <div style={{ width: 20, height: 20, borderRadius: 5, border: `1.5px solid ${sel ? "#00BEDB" : "#5a5a55"}`, background: sel ? "#00BEDB" : "transparent", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.2s" }}>
+                        <button key={opt.value} type="button" role="checkbox" aria-checked={sel} onClick={() => toggleCheckbox(currentStepData.key, opt.value)}
+                          style={{ display: "flex", width: "100%", textAlign: "left", fontFamily: "inherit", alignItems: "center", gap: 14, background: sel ? "rgba(0,190,219,0.06)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00BEDB" : "#222220"}`, borderRadius: 12, padding: "16px 18px", cursor: "pointer", transition: "all 0.2s", fontSize: 15, color: sel ? "#fafaf8" : "#e4e4e0", lineHeight: 1.5 }}>
+                          <span style={{ width: 20, height: 20, borderRadius: 5, border: `1.5px solid ${sel ? "#00BEDB" : "#5a5a55"}`, background: sel ? "#00BEDB" : "transparent", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.2s" }}>
                             {sel && <span style={{ color: "#0a0a0a", fontSize: 12, fontWeight: 700 }}>✓</span>}
-                          </div>
+                          </span>
                           <span>{opt.label}</span>
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
@@ -554,7 +582,7 @@ export default function QuizFisicoPage() {
                   {currentStepData.options.map(opt => {
                     const sel = answers[currentStepData.key] === opt.value;
                     return (
-                      <button key={opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
+                      <button key={opt.value} type="button" aria-pressed={sel} onClick={() => selectSingle(currentStepData.key, opt.value)}
                         style={{ background: sel ? "rgba(0,190,219,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00BEDB" : "#222220"}`, borderRadius: 12, color: sel ? "#fafaf8" : "#e4e4e0", fontFamily: "inherit", fontSize: 15, fontWeight: 400, padding: "17px 20px", cursor: "pointer", transition: "all 0.2s", textAlign: "left" }}>
                         {opt.label}
                       </button>
@@ -569,16 +597,16 @@ export default function QuizFisicoPage() {
                   {currentStepData.options.map(opt => {
                     const sel = answers[currentStepData.key] === opt.value;
                     return (
-                      <div key={opt.value} onClick={() => selectSingle(currentStepData.key, opt.value)}
-                        style={{ display: "flex", alignItems: "center", gap: 20, background: sel ? "rgba(0,190,219,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00BEDB" : "#222220"}`, borderRadius: 12, padding: "20px 22px", cursor: "pointer", transition: "all 0.2s" }}>
-                        <div style={{ width: 44, height: 44, borderRadius: "50%", border: `2px solid ${sel ? "#00BEDB" : "rgba(0,190,219,0.55)"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 700, color: "#00BEDB", flexShrink: 0, transition: "all 0.2s" }}>
+                      <button key={opt.value} type="button" aria-pressed={sel} onClick={() => selectSingle(currentStepData.key, opt.value)}
+                        style={{ display: "flex", width: "100%", textAlign: "left", fontFamily: "inherit", alignItems: "center", gap: 20, background: sel ? "rgba(0,190,219,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${sel ? "#00BEDB" : "#222220"}`, borderRadius: 12, padding: "20px 22px", cursor: "pointer", transition: "all 0.2s" }}>
+                        <span style={{ width: 44, height: 44, borderRadius: "50%", border: `2px solid ${sel ? "#00BEDB" : "rgba(0,190,219,0.55)"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 700, color: "#00BEDB", flexShrink: 0, transition: "all 0.2s" }}>
                           {opt.num}
-                        </div>
-                        <div>
+                        </span>
+                        <span>
                           <strong style={{ display: "block", fontSize: 16, fontWeight: 600, color: "#fafaf8", marginBottom: 3 }}>{opt.label}</strong>
                           <span style={{ fontSize: 13, color: "#9a9a94", fontWeight: 300 }}>{opt.sub}</span>
-                        </div>
-                      </div>
+                        </span>
+                      </button>
                     );
                   })}
                 </div>
@@ -609,11 +637,16 @@ export default function QuizFisicoPage() {
               </p>
               <form onSubmit={submitEmail} style={{ display: "grid", gap: 12 }}>
                 {/* Honeypot */}
-                <input type="text" name="website" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
-                <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Nome" autoComplete="given-name" required
-                  style={{ width: "100%", height: 52, padding: "0 18px", background: "rgba(255,255,255,0.05)", border: "1px solid #222220", borderRadius: 12, color: "#fafaf8", fontFamily: "inherit", fontSize: 16, outline: "none", textAlign: "left" }} />
-                <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" autoComplete="email" required
-                  style={{ width: "100%", height: 52, padding: "0 18px", background: "rgba(255,255,255,0.05)", border: "1px solid #222220", borderRadius: 12, color: "#fafaf8", fontFamily: "inherit", fontSize: 16, outline: "none", textAlign: "left" }} />
+                <input type="text" name="hp_riferimento" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Nome" aria-label="Nome" autoComplete="given-name" maxLength={50} required
+                  aria-invalid={errore?.campo === "nome"} aria-describedby={errore?.campo === "nome" ? "quiz-errore" : undefined}
+                  style={{ width: "100%", height: 52, padding: "0 18px", background: "rgba(255,255,255,0.05)", border: "1px solid #222220", borderRadius: 12, color: "#fafaf8", fontFamily: "inherit", fontSize: 16, textAlign: "left" }} />
+                <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" aria-label="Email" autoComplete="email" maxLength={254} required
+                  aria-invalid={errore?.campo === "email"} aria-describedby={errore?.campo === "email" ? "quiz-errore" : undefined}
+                  style={{ width: "100%", height: 52, padding: "0 18px", background: "rgba(255,255,255,0.05)", border: `1px solid ${errore?.campo === "email" ? "#ff8a80" : "#222220"}`, borderRadius: 12, color: "#fafaf8", fontFamily: "inherit", fontSize: 16, textAlign: "left" }} />
+                {errore && (
+                  <p id="quiz-errore" role="alert" style={{ fontSize: 14, color: "#ff8a80", textAlign: "left", lineHeight: 1.5 }}>{errore.testo}</p>
+                )}
                 <button type="submit" disabled={submitting}
                   style={{ width: "100%", background: "#00BEDB", color: "#0a0a0a", fontFamily: "inherit", fontSize: 16, fontWeight: 700, padding: 18, borderRadius: 12, border: "none", cursor: "pointer", marginTop: 6, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: submitting ? 0.7 : 1 }}>
                   {submitting ? "Un momento..." : "Mostrami il mio profilo →"}
@@ -625,7 +658,7 @@ export default function QuizFisicoPage() {
               </p>
               <div style={{ display: "flex", justifyContent: "center", gap: 20, marginTop: 16, flexWrap: "wrap" }}>
                 {["🔒 100% Privato", "🚫 Zero Spam", "⚡ Accesso Immediato"].map(t => (
-                  <span key={t} style={{ fontSize: 12, color: "#5a5a55", display: "flex", alignItems: "center", gap: 5 }}>{t}</span>
+                  <span key={t} style={{ fontSize: 12, color: "#8a8a84", display: "flex", alignItems: "center", gap: 5 }}>{t}</span>
                 ))}
               </div>
 
@@ -767,14 +800,14 @@ export default function QuizFisicoPage() {
 
               {/* Seconda offerta: presente ma subordinata, per chi si riconosce
                   nell'altra strada. Riga di testo, non card gemella. */}
-              <p style={{ fontSize: 13, color: "#5a5a55", textAlign: "center", lineHeight: 1.6, marginBottom: 24 }}>
+              <p style={{ fontSize: 13, color: "#8a8a84", textAlign: "center", lineHeight: 1.6, marginBottom: 24 }}>
                 {ctaPair[1].href.includes("coaching")
                   ? <>Vuoi che ti segua io, personalmente? <a href={ctaPair[1].href} target="_blank" rel="noopener noreferrer" style={{ color: "#9a9a94", textDecoration: "underline" }}>Guarda il Coaching 1:1</a></>
                   : <>Preferisci partire da solo, con tutto già pronto? <a href={ctaPair[1].href} target="_blank" rel="noopener noreferrer" style={{ color: "#9a9a94", textDecoration: "underline" }}>Guarda il DG Athletic Club</a></>}
               </p>
 
               <button onClick={restart}
-                style={{ display: "block", textAlign: "center", fontSize: 13, color: "#5a5a55", cursor: "pointer", marginTop: 8, background: "none", border: "none", fontFamily: "inherit", width: "100%", transition: "color 0.2s" }}>
+                style={{ display: "block", textAlign: "center", fontSize: 13, color: "#8a8a84", cursor: "pointer", marginTop: 8, background: "none", border: "none", fontFamily: "inherit", width: "100%", transition: "color 0.2s" }}>
                 ↩ Rifai il quiz
               </button>
             </div>
@@ -784,10 +817,10 @@ export default function QuizFisicoPage() {
               <style>{`
                 @keyframes marqueeQuiz { from { transform: translateX(0); } to { transform: translateX(-50%); } }
               `}</style>
-              <p style={{ textAlign: "center", fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#5a5a55", marginBottom: 16 }}>Risultati reali da clienti reali</p>
+              <p style={{ textAlign: "center", fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#8a8a84", marginBottom: 16 }}>Risultati reali da clienti reali</p>
               <div style={{ display: "flex", gap: 12, width: "max-content", animation: "marqueeQuiz 40s linear infinite" }}>
                 {[...TESTIMONIAL_PHOTOS, ...TESTIMONIAL_PHOTOS].map((src, i) => (
-                  <img key={i} src={src} alt="Risultato" loading="lazy"
+                  <Image key={i} src={src} alt={i < TESTIMONIAL_PHOTOS.length ? "Risultato di un cliente" : ""} width={160} height={160}
                     style={{ width: 160, height: 160, objectFit: "cover", objectPosition: "center top", borderRadius: 14, flexShrink: 0 }} />
                 ))}
               </div>
@@ -795,10 +828,10 @@ export default function QuizFisicoPage() {
           </div>
         )}
 
-        {/* Footer */}
-        {screen === "result" && (
-          <div style={{ textAlign: "center", padding: "32px 24px", fontSize: 12, color: "#5a5a55" }}>
-            © Dave Gamba · <a href="https://davegamba.com" style={{ color: "#5a5a55", textDecoration: "none" }}>davegamba.com</a>
+        {/* Piè di pagina: non durante le domande e l'analisi, dove distrae */}
+        {(screen === "hero" || screen === "email" || screen === "result") && (
+          <div style={{ textAlign: "center", padding: "32px 24px", fontSize: 12, color: "#8a8a84" }}>
+            © Dave Gamba · <Link href="/" style={{ color: "inherit", textDecoration: "none" }}>davegamba.com</Link> · <a href="/privacy" style={{ color: "inherit", textDecoration: "none" }}>Privacy</a> · <CookiePrefsLink />
           </div>
         )}
       </div>

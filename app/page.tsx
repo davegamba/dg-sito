@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import AuthHashRedirect from "@/components/AuthHashRedirect";
+import ScrollAnimations from "@/components/ScrollAnimations";
 import Hero from "@/components/home/Hero";
 import PressStrip from "@/components/home/PressStrip";
 import ChiSono from "@/components/home/ChiSono";
@@ -9,7 +9,9 @@ import Testimonials from "@/components/home/Testimonials";
 import ClubBlock from "@/components/home/ClubBlock";
 import YoutubeScroll from "@/components/home/YoutubeScroll";
 import OptinStrip from "@/components/home/OptinStrip";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const homepageJsonLd = {
   "@context": "https://schema.org",
@@ -37,7 +39,7 @@ const homepageJsonLd = {
       url: "https://www.davegamba.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.davegamba.com/images/logo.png",
+        url: "https://www.davegamba.com/icon-512.png",
         width: 512,
         height: 512,
       },
@@ -93,7 +95,6 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }}
       />
-      <AuthHashRedirect />
       <Header />
       <main className="flex-1">
         <Hero />
@@ -106,6 +107,7 @@ export default function HomePage() {
         <OptinStrip />
       </main>
       <Footer />
+      <ScrollAnimations />
     </>
   );
 }

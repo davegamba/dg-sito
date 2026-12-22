@@ -1,3 +1,5 @@
+import CookiePrefsLink from "@/components/CookiePrefsLink";
+
 export const metadata = {
   title: "Start Coaching — Dave Gamba",
   robots: { index: false, follow: false },
@@ -98,6 +100,10 @@ export default function StartCoachingPage() {
           >
             Al tuo Piano →
           </a>
+
+          <p style={{ textAlign: "center", fontSize: 12, color: "#8a8a84", marginTop: 28 }}>
+            <a href="/privacy" style={{ color: "inherit" }}>Privacy Policy</a> · <CookiePrefsLink />
+          </p>
         </div>
       </div>
     </div>

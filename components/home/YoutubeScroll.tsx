@@ -3,12 +3,13 @@
 import { useRef } from "react";
 import { Play, ChevronLeft, ChevronRight } from "lucide-react";
 
-const videos = [
+const videos: { id: string; miniatura?: string }[] = [
   { id: "hGA0z6hRihk" },
   { id: "Dv8NRpmSXE0" },
   { id: "WCLaVNUxjfU" },
-  { id: "VLaos7K2jMQ" },
-  { id: "oAxIWT0hK5U" },
+  // Questi due non hanno la miniatura grande: YouTube risponde 404.
+  { id: "VLaos7K2jMQ", miniatura: "hqdefault" },
+  { id: "oAxIWT0hK5U", miniatura: "hqdefault" },
 ];
 
 export default function YoutubeScroll() {
@@ -72,13 +73,15 @@ export default function YoutubeScroll() {
             href={`https://www.youtube.com/watch?v=${v.id}`}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Guarda il video ${i + 1} su YouTube`}
             className="group flex-none w-[300px] sm:w-[320px]"
           >
             {/* Thumbnail */}
             <div className="relative w-full aspect-video rounded-[14px] overflow-hidden bg-[#111] mb-3">
               <img
-                src={`https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`}
-                alt="Video"
+                src={`https://img.youtube.com/vi/${v.id}/${v.miniatura ?? "maxresdefault"}.jpg`}
+                alt=""
+                loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               {/* Overlay play */}

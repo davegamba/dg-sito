@@ -10,6 +10,7 @@ import { LangFooter, LangHeader, LangPostCard, otherVersions } from "@/component
 import LangWaitlistCta from "@/components/lang/LangWaitlistCta";
 import { getAllPosts, getAllSlugs, getPostBySlug, postsDirFor, splitContent } from "@/lib/posts";
 import { BASE_URL } from "@/lib/site";
+import { accorcia } from "@/lib/metadata";
 import { LOCALES, slugifyHeading, type LangCode, type LocaleConfig } from "@/lib/locales";
 import { groupFor, itUrl, langUrl, languageAlternates } from "@/lib/translations";
 
@@ -27,15 +28,16 @@ import { groupFor, itUrl, langUrl, languageAlternates } from "@/lib/translations
 function makeH2(references: string) {
   return function CustomH2({ children }: { children: ReactNode }) {
   const raw = typeof children === "string" ? children : "";
+  const cleaned = raw.replace(/\*\*/g, "").replace(/[_`]/g, "").trim();
+  const id = cleaned ? slugifyHeading(cleaned) : undefined;
   if (raw.trim().toLowerCase().includes(references)) {
+    // Resta nell'indice: senza id la voce del menu non portava da nessuna parte.
     return (
-      <h3 style={{ fontSize: "1.1rem", color: "#14181a", fontWeight: 700, borderTop: "1px solid #e8e0d4", paddingTop: "1.5rem", marginTop: "2.5rem", marginBottom: "0.75rem" }}>
+      <h3 id={id} style={{ scrollMarginTop: "5rem", fontSize: "1.1rem", color: "#14181a", fontWeight: 700, borderTop: "1px solid #e8e0d4", paddingTop: "1.5rem", marginTop: "2.5rem", marginBottom: "0.75rem" }}>
         🔬 {children}
       </h3>
     );
   }
-  const cleaned = raw.replace(/\*\*/g, "").replace(/[_`]/g, "").trim();
-  const id = cleaned ? slugifyHeading(cleaned) : undefined;
   return (
     <h2 id={id} className="font-serif" style={{ scrollMarginTop: "5rem" }}>
       {children}
@@ -75,9 +77,8 @@ export function langPostMetadata(lang: LangCode, slug: string): Metadata {
   if (!post) return {};
   const pageUrl = langUrl(lang, slug);
   const group = groupFor(lang, slug);
-  const itSlug = group?.it ?? null;
   const image = absoluteImageFor(post.image);
-  const description = post.excerpt.slice(0, 155);
+  const description = accorcia(post.excerpt);
   return {
     title: `${post.title} | Dave Gamba`,
     description,
@@ -146,7 +147,7 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
     "@type": "BlogPosting",
     "@id": `${pageUrl}#article`,
     headline: post.title,
-    description: post.excerpt.slice(0, 155),
+    description: accorcia(post.excerpt),
     author: {
       "@type": "Person",
       name: "Dave Gamba",
@@ -163,7 +164,7 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
       "@type": "Organization",
       name: "DaveGamba.com",
       url: BASE_URL,
-      logo: { "@type": "ImageObject", url: `${BASE_URL}/images/logo.png` },
+      logo: { "@type": "ImageObject", url: `${BASE_URL}/icon-512.png` },
     },
     datePublished: dateIso,
     dateModified: dateIso,

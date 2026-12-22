@@ -1,76 +1,116 @@
-// Crea (o ritrova) un contatto su Systeme.io e gli assegna un tag.
+// Crea (o ritrova) un contatto su Systeme.io e gli assegna i tag.
 //
-// Due cose imparate a caro prezzo, non "semplificare":
+// Cose imparate a caro prezzo, non "semplificare":
 // 1. Il nome va dentro `fields` con slug `first_name`. Un `firstName` al primo
 //    livello viene ignorato in silenzio, senza errore.
-// 2. Qui NON si assegna mai `nurture-attivo`. Quel tag accende il Funnel SOS,
-//    che vende il Club a €19: non ha senso per chi si candida a un coaching da
-//    €920 o l'ha gia' comprato.
+// 2. `nurture-attivo` accende il Funnel SOS, che vende il Club a €19: si dà solo
+//    ai contatti NUOVI del quiz, mai a chi si candida al coaching o è già in lista.
+// 3. Se il contatto ha già un nome non si tocca: chiunque può scrivere l'email di
+//    un altro in un modulo pubblico, e quel nome finisce nelle newsletter.
+// 4. Ogni risposta va controllata: un tag rifiutato non è un'eccezione, e un
+//    contatto senza tag non riceve le mail senza che nessuno se ne accorga.
 
 const API = "https://api.systeme.io/api";
 
-export const TAG_LEAD_COACHING = 2176329;
 export const TAG_COACHING_ACQUIRENTE = 2064450;
+export const TAG_PROFILO_FISICO = 2064441;
+export const TAG_NURTURE_ATTIVO = 2064505;
 
-export async function aggiungiASysteme(email: string, nome: string, tagId: number) {
+type Contatto = {
+  id: number;
+  fields?: { slug: string; value?: string | null }[];
+  tags?: { id: number }[];
+};
+
+export type EsitoSysteme = { ok: true } | { ok: false; errore: string };
+
+/** Una chiamata a Systeme, con tempo massimo e un secondo tentativo se è un
+ *  intoppo passeggero. La creazione si ripete solo se Systeme l'ha rifiutata per
+ *  troppe richieste (429): negli altri casi il contatto può essere già nato, e al
+ *  secondo giro sembrerebbe "vecchio" e perderebbe il tag dei nuovi. */
+async function chiama(key: string, metodo: string, percorso: string, corpo?: object): Promise<Response> {
+  const richiesta = () =>
+    fetch(`${API}${percorso}`, {
+      method: metodo,
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        "X-API-Key": key,
+        Accept: "application/json",
+        "Content-Type": metodo === "PATCH" ? "application/merge-patch+json" : "application/json",
+      },
+      ...(corpo ? { body: JSON.stringify(corpo) } : {}),
+    });
+  const creazione = percorso === "/contacts" && metodo === "POST";
+  try {
+    const res = await richiesta();
+    if (res.status !== 429 && (creazione || res.status < 500)) return res;
+  } catch (e) {
+    if (creazione) throw e;
+  }
+  await new Promise((r) => setTimeout(r, 600));
+  return richiesta();
+}
+
+export async function aggiungiASysteme(
+  email: string,
+  nome: string,
+  tag: number[],
+  opzioni: { tagSoloSeNuovo?: number[]; intero?: boolean } = {}
+): Promise<EsitoSysteme> {
   const key = process.env.SYSTEME_API_KEY;
   if (!key) {
     console.error("[systeme] SYSTEME_API_KEY mancante");
-    return;
+    return { ok: false, errore: "SYSTEME_API_KEY mancante" };
   }
 
-  const headers = {
-    "X-API-Key": key,
-    "Content-Type": "application/json",
-    Accept: "application/json",
-  };
-
-  // "Mario Rossi" → first_name "Mario", surname "Rossi"
-  const pulito = (nome || "").trim().replace(/\s+/g, " ");
-  const [primo, ...resto] = pulito ? pulito.split(" ") : [];
-  const fields: { slug: string; value: string }[] = [];
-  if (primo) fields.push({ slug: "first_name", value: primo });
-  if (resto.length) fields.push({ slug: "surname", value: resto.join(" ") });
+  // "Mario Rossi" → first_name "Mario", surname "Rossi". Con `intero` (quiz, dove
+  // si chiede solo il nome) resta tutto in first_name.
+  const parti = nome ? nome.split(" ") : [];
+  const primo = opzioni.intero ? nome : parti[0];
+  const cognome = opzioni.intero ? "" : parti.slice(1).join(" ");
+  const fields = [
+    ...(primo ? [{ slug: "first_name", value: primo }] : []),
+    ...(cognome ? [{ slug: "surname", value: cognome }] : []),
+  ];
 
   try {
-    let contactId: number | null = null;
+    let contatto: Contatto | null = null;
     let nuovo = false;
 
-    const createRes = await fetch(`${API}/contacts`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(fields.length ? { email, locale: "it", fields } : { email, locale: "it" }),
+    const creato = await chiama(key, "POST", "/contacts", {
+      email,
+      locale: "it",
+      ...(fields.length ? { fields } : {}),
     });
-    if (createRes.ok) {
-      try {
-        contactId = (await createRes.json()).id;
-        nuovo = true;
-      } catch { /* corpo non parsabile: lo ritroviamo per email sotto */ }
+    if (creato.ok) {
+      contatto = await creato.json().catch(() => null);
+      nuovo = true;
     }
 
-    // 422/409 = contatto gia' esistente, non e' un errore
-    if (!contactId) {
-      const findRes = await fetch(`${API}/contacts?email=${encodeURIComponent(email)}`, { headers });
-      if (findRes.ok) contactId = ((await findRes.json()).items || [])[0]?.id ?? null;
+    // 422/409 = il contatto c'è già: lo ritroviamo per email.
+    if (!contatto?.id) {
+      const trovato = await chiama(key, "GET", `/contacts?email=${encodeURIComponent(email)}`);
+      if (trovato.ok) contatto = ((await trovato.json()).items ?? [])[0] ?? null;
     }
-    if (!contactId) throw new Error("contactId non trovato");
+    if (!contatto?.id) throw new Error(`contatto non creato né trovato (${creato.status})`);
 
-    // Esisteva gia': la POST non ha scritto il nome, serve una PATCH
-    if (!nuovo && fields.length) {
-      await fetch(`${API}/contacts/${contactId}`, {
-        method: "PATCH",
-        headers: { ...headers, "Content-Type": "application/merge-patch+json" },
-        body: JSON.stringify({ fields }),
-      });
+    const haNome = contatto.fields?.some((f) => f.slug === "first_name" && f.value?.trim());
+    if (!nuovo && fields.length && !haNome) {
+      const res = await chiama(key, "PATCH", `/contacts/${contatto.id}`, { fields });
+      if (!res.ok) console.warn(`[systeme] nome non aggiornato (${res.status})`);
     }
 
-    await fetch(`${API}/contacts/${contactId}/tags`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ tagId }),
-    });
+    const giaPresenti = new Set((contatto.tags ?? []).map((t) => t.id));
+    const daDare = [...tag, ...(nuovo ? opzioni.tagSoloSeNuovo ?? [] : [])].filter((t) => !giaPresenti.has(t));
+    const falliti: string[] = [];
+    for (const tagId of daDare) {
+      const res = await chiama(key, "POST", `/contacts/${contatto.id}/tags`, { tagId });
+      if (!res.ok) falliti.push(`${tagId} (${res.status})`);
+    }
+    if (falliti.length) throw new Error(`contatto salvato, ma tag non assegnati: ${falliti.join(", ")}`);
+    return { ok: true };
   } catch (e) {
-    // Best-effort: se Systeme non risponde, la candidatura su Supabase resta valida
     console.error("[systeme] errore:", e);
+    return { ok: false, errore: e instanceof Error ? e.message : String(e) };
   }
 }

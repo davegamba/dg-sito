@@ -122,12 +122,14 @@ export default function Hero() {
 
       {/* FOTO: intera, non ritagliata. Su desktop occupa la destra e il lato sinistro sfuma dal nero */}
       <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[64%] h-[480px] sm:h-[560px] lg:h-auto pointer-events-none -mt-6 lg:mt-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="https://pub-7d3698aed8524dc8aa7cc9808575f501.r2.dev/affondo-dave-intera.jpg"
           alt="Dave Gamba, coach fitness, in affondo"
-          className="absolute inset-0 w-full h-full object-cover"
+          fill
+          sizes="(max-width: 1024px) 100vw, 64vw"
+          className="object-cover"
           style={{ objectPosition: "50% 18%" }}
+          loading="eager"
           fetchPriority="high"
         />
         {/* Sfumatura da nero a immagine: a sinistra (desktop) e in alto (telefono) */}

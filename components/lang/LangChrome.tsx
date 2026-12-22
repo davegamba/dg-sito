@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import CookiePrefsLink from "@/components/CookiePrefsLink";
 import LangNav, { type LangNavItem } from "@/components/lang/LangNav";
 import { getAllPosts, postsDirFor, type PostMeta } from "@/lib/posts";
 import { LOCALES, categoryAnchor, type LocaleConfig } from "@/lib/locales";
@@ -88,7 +89,10 @@ export function LangHeader({ locale, links = [] }: { locale: LocaleConfig; links
   );
 }
 
-/** Piè di pagina minimo. La privacy policy esiste solo in italiano: si dice. */
+const PREFERENZE_COOKIE = { es: "Preferencias de cookies", pt: "Preferências de cookies" };
+
+/** Piè di pagina minimo. La privacy policy completa è in italiano, con un riassunto
+ *  in spagnolo e portoghese in fondo: il link porta lì. */
 export function LangFooter({ locale }: { locale: LocaleConfig }) {
   return (
     <footer className="border-t border-[#1e1e2e] bg-[#0b0d1a]">
@@ -96,9 +100,11 @@ export function LangFooter({ locale }: { locale: LocaleConfig }) {
         <Link href={locale.base} className="hover:text-[#00BEDB] transition-colors">
           {`© Dave Gamba · ${locale.t.footerArticles}`}
         </Link>
-        <a href="/privacy" lang="it" hrefLang="it" className="hover:text-[#00BEDB] transition-colors">
+        <a href={`/privacy#${locale.code}`} className="hover:text-[#00BEDB] transition-colors">
           {locale.t.privacy}
         </a>
+        {/* Chi ha accettato i cookie sul sito italiano è tracciato anche qui */}
+        <CookiePrefsLink testo={PREFERENZE_COOKIE[locale.code]} className="hover:text-[#00BEDB] transition-colors cursor-pointer" />
       </div>
     </footer>
   );

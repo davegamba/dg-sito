@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import ExitPopup from "@/components/ExitPopup";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileBottomBar from "@/components/MobileBottomBar";
-import ScrollAnimations from "@/components/ScrollAnimations";
 import CookieBanner from "@/components/CookieBanner";
 import { BASE_URL } from "@/lib/site";
 import "./globals.css";
@@ -34,7 +32,8 @@ export const metadata: Metadata = {
   // metadataBase mancava: senza, Next non sa risolvere gli URL relativi nei
   // metadata e lo segnala a ogni build.
   metadataBase: new URL(BASE_URL),
-  alternates: { canonical: "/" },
+  // Niente canonical qui: ogni pagina lo erediterebbe e per Google sarebbe una
+  // copia della home. Si scrive pagina per pagina (vedi lib/metadata.ts).
   manifest: "/manifest.json",
   title: "Dave Gamba — Personal Trainer Online da oltre 15 anni",
   description:
@@ -73,9 +72,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-dvh flex flex-col antialiased">
         {children}
-        <ScrollAnimations />
         <ExitPopup />
-        <WhatsAppButton />
         <MobileBottomBar />
         <CookieBanner />
       </body>

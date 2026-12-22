@@ -9,6 +9,8 @@ import { LOCALES, categoryAnchor, type LangCode } from "@/lib/locales";
 // cartella della lingua. Nessun hreflang verso /blog: gli elenchi non hanno
 // lo stesso contenuto.
 
+const IMMAGINE = "https://pub-7d3698aed8524dc8aa7cc9808575f501.r2.dev/atletico-sbarra-spiaggia.jpg";
+
 export function langIndexMetadata(lang: LangCode): Metadata {
   const locale = LOCALES[lang];
   const { title: TITLE, description: DESCRIPTION, keywords } = locale.t.index;
@@ -24,8 +26,9 @@ export function langIndexMetadata(lang: LangCode): Metadata {
       siteName: "Dave Gamba",
       locale: locale.ogLocale,
       type: "website",
+      images: [{ url: IMMAGINE, width: 1200, height: 630, alt: "Dave Gamba" }],
     },
-    twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+    twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMMAGINE] },
   };
 }
 

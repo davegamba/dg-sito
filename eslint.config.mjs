@@ -18,7 +18,6 @@ const eslintConfig = defineConfig([
     "node_modules/**",
     "public/**",
     "tina/__generated__/**",
-    ".sanity/**",
   ]),
 ]);
 

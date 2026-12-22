@@ -41,6 +41,7 @@ yarn-error.log*
 next-env.d.ts
 blog-memory.md
 
-# TinaCMS
+# TinaCMS: li ricrea "tinacms build" a ogni pubblicazione. Mai nel repo: nel
+# client finisce il token, ed è già successo.
 .tina/__generated__
-tina/__generated__/client.ts
+tina/__generated__/

@@ -1,12 +1,13 @@
+import { metaPagina } from "@/lib/metadata";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Termini e Condizioni — Dave Gamba",
-  description: "Termini e condizioni di utilizzo dei servizi e prodotti di Dave Gamba.",
-  robots: { index: true, follow: true },
-};
+export const metadata = metaPagina({
+  percorso: "/termini",
+  titolo: "Termini e Condizioni — Dave Gamba",
+  descrizione: "Termini e condizioni di utilizzo dei servizi e prodotti di Dave Gamba.",
+});
 
 const sections = [
   {

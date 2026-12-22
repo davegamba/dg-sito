@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { metaPagina } from "@/lib/metadata";
 import LezioneView from "./LezioneView";
 import { LEZIONI } from "@/lib/lezioni";
 
 export const metadata: Metadata = {
-  title: "Protocollo Dimagrimento con Dave Gamba",
-  description: "Il metodo Breve-Intenso-Mirato con Dave Gamba, in 7 step gratuiti.",
-  // Il canonical va scritto: senza, la pagina eredita quello della home (/) e Google la scarta come duplicato.
-  alternates: { canonical: "/protocollo" },
+  ...metaPagina({
+    percorso: "/protocollo",
+    titolo: "Protocollo Dimagrimento con Dave Gamba",
+    descrizione: "Il metodo Breve-Intenso-Mirato con Dave Gamba, in 7 step gratuiti.",
+  }),
   robots: { index: true, follow: true },
 };
 

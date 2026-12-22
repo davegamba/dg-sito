@@ -32,15 +32,31 @@ export function hasConsent(): boolean {
   return readConsent() === "accepted";
 }
 
-/** Esegue `fn` subito se il consenso c'e' gia', altrimenti quando arriva.
- *  Ritorna la funzione di cleanup per il useEffect. */
+/** Esegue `fn` quando il Pixel è pronto: subito se è già caricato, altrimenti
+ *  quando il CookieBanner lo carica (chi ha già accettato in passato compreso: gli
+ *  effetti delle pagine partono prima di quello del banner, che sta nel layout, e
+ *  l'evento andava perso). Ritorna la funzione di cleanup per il useEffect. */
 export function onConsent(fn: () => void): () => void {
   if (typeof window === "undefined") return () => {};
-  if (hasConsent()) {
+  if (hasConsent() && window.fbq) {
     fn();
     return () => {};
   }
   const handler = () => fn();
   window.addEventListener(CONSENT_EVENT, handler, { once: true });
   return () => window.removeEventListener(CONSENT_EVENT, handler);
+}
+
+/** Cancella i cookie di Google Analytics e del Pixel. Vanno tolti su ogni
+ *  dominio possibile: GA li scrive su .davegamba.com, non su www. */
+export function cancellaCookieTracciamento() {
+  const parti = window.location.hostname.split(".");
+  const domini = ["", ...parti.map((_, i) => `; domain=.${parti.slice(i).join(".")}`)];
+  for (const cookie of document.cookie.split(";")) {
+    const nome = cookie.split("=")[0].trim();
+    if (!/^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(nome)) continue;
+    for (const dominio of domini) {
+      document.cookie = `${nome}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dominio}`;
+    }
+  }
 }

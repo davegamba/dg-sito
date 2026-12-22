@@ -1,3 +1,4 @@
+import Image from "next/image";
 
 export default function ChiSono() {
   return (
@@ -20,9 +21,11 @@ export default function ChiSono() {
 
           {/* Foto */}
           <div style={{ flex: 1, minWidth: 0 }}>
-            <img
+            <Image
               src="https://pub-7d3698aed8524dc8aa7cc9808575f501.r2.dev/img_06.jpeg"
               alt="Dave Gamba"
+              width={560}
+              height={300}
               style={{
                 width: "100%",
                 height: "300px",

@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isForeignPath } from "@/lib/translations";
-import { CONSENT_KEY, CONSENT_AT_KEY, CONSENT_EVENT, CONSENT_REOPEN_EVENT, GA_ID, PIXEL_ID, readConsent } from "@/lib/consent";
+import { CONSENT_KEY, CONSENT_AT_KEY, CONSENT_EVENT, CONSENT_REOPEN_EVENT, GA_ID, PIXEL_ID, cancellaCookieTracciamento, readConsent } from "@/lib/consent";
 
 let caricato = false;
 
@@ -52,6 +52,26 @@ function loadTracking() {
 
 const STANDALONE_PAGES = ["/links"];
 
+const TESTI = {
+  it: {
+    testo: "Questo sito usa cookie tecnici e di profilazione (Meta Pixel, Google Analytics) per migliorare l'esperienza e mostrare contenuti pertinenti.",
+    privacy: "Privacy policy",
+    rifiuta: "Solo essenziali",
+    accetta: "Accetta tutti",
+  },
+  es: {
+    testo: "Este sitio usa cookies técnicas y de perfilado (Meta Pixel, Google Analytics) para mejorar la experiencia y mostrar contenidos relevantes.",
+    privacy: "Política de privacidad (en italiano)",
+    rifiuta: "Solo las esenciales",
+    accetta: "Aceptar todas",
+  },
+  pt: {
+    testo: "Este site usa cookies técnicos e de perfil (Meta Pixel, Google Analytics) para melhorar a experiência e mostrar conteúdos relevantes.",
+    privacy: "Política de privacidade (em italiano)",
+    rifiuta: "Só os essenciais",
+    accetta: "Aceitar todos",
+  },
+};
 
 // Il consenso vive in localStorage, che sul server non esiste. useSyncExternalStore
 // legge il valore reale al primo render client e "" durante l'SSR, senza il
@@ -101,7 +121,8 @@ export default function CookieBanner() {
     localStorage.setItem(CONSENT_AT_KEY, String(Date.now()));
     setScelto(true);
     setRiaperto(false);
-    // Gli script gia' caricati restano in memoria finche' la pagina non si ricarica
+    cancellaCookieTracciamento();
+    // Gli script già caricati restano in memoria finché la pagina non si ricarica
     if (eraAccettato) window.location.reload();
   }
 
@@ -119,6 +140,9 @@ export default function CookieBanner() {
       !isForeignPath(pathname));
 
   if (!visible) return null;
+
+  const lingua = isForeignPath(pathname) ? (pathname.startsWith("/pt") ? "pt" : "es") : "it";
+  const t = TESTI[lingua];
 
   return (
     <div
@@ -140,9 +164,9 @@ export default function CookieBanner() {
       }}
     >
       <p style={{ color: "#aaa", fontSize: "13px", margin: 0, lineHeight: 1.5, flex: "1 1 280px", maxWidth: 600 }}>
-        Questo sito usa cookie tecnici e di profilazione (Meta Pixel, Google Analytics) per migliorare l&apos;esperienza e mostrare contenuti pertinenti.{" "}
+        {t.testo}{" "}
         <Link href="/privacy" style={{ color: "#00BEDB", textDecoration: "underline" }}>
-          Privacy policy
+          {t.privacy}
         </Link>
       </p>
       <div style={{ display: "flex", gap: "8px", flexShrink: 0 }}>
@@ -159,7 +183,7 @@ export default function CookieBanner() {
             cursor: "pointer",
           }}
         >
-          Solo essenziali
+          {t.rifiuta}
         </button>
         <button
           onClick={accept}
@@ -174,7 +198,7 @@ export default function CookieBanner() {
             cursor: "pointer",
           }}
         >
-          Accetta tutti
+          {t.accetta}
         </button>
       </div>
     </div>

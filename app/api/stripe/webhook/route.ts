@@ -1,309 +1,232 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { notificaDave } from "@/lib/notify";
+import { inserisci, supabase } from "@/lib/supabase-rest";
 
-const CLUB_URL = "https://club.davegamba.com";
-const PRODUCT_NAMES: Record<string, string> = {
-  sfida: "Protocollo Estivo da 8 Settimane",
-  addominali: "Protocollo Addominali Scolpiti",
-  club: "DG Athletic Club",
+// Webhook Stripe del sito (riscritto il 22/12/2026).
+//
+// Il sito non vende più niente da solo: Club, coaching e Restart passano dal
+// webhook del Club (dgclub/netlify/functions/stripe-webhook.js), che riceve gli
+// stessi eventi. Qui resta solo quello che di là non c'è:
+//   1. un acquisto arrivato da un vecchio Payment Link di un prodotto ritirato
+//      (Addominali, Sfida Estiva): si registra e si avvisa Dave;
+//   2. un pagamento che nessuno dei due webhook sa abbinare a un prodotto;
+//   3. il coaching ai prezzi attuali (vedi IMPORTI_COACHING);
+//   4. rimborsi e contestazioni, che da soli NON tolgono accesso né rinnovo.
+//
+// Eventi da attivare sull'endpoint in Stripe (indirizzo CON www: senza, il sito
+// risponde 308 e Stripe non segue i redirect):
+//   https://www.davegamba.com/api/stripe/webhook
+//   checkout.session.completed, checkout.session.async_payment_succeeded,
+//   charge.refunded, charge.dispute.created
+//
+// Regola: se qualcosa fallisce si risponde 500, così Stripe riprova da solo.
+
+// Prodotti ritirati, venduti in passato con un Payment Link.
+const PREZZI_RITIRATI: Record<string, string[]> = {
+  price_1TbEFWIyNONJea71jucLKRSE: ["sfida"],
+  price_1TjOmSIyNONJea71Fi7KSrBl: ["sfida", "addominali"],
+  price_1TjOl3IyNONJea717l3NmgVG: ["addominali"],
 };
 
-async function notifyDave(subject: string, text: string) {
-  await notificaDave(subject, { text });
+// Importi (in centesimi) che il webhook del Club sa già abbinare a un prodotto.
+// Copia di AMOUNT_TO_PRODUCT in dgclub/netlify/functions/stripe-webhook.js: se
+// là cambia un prezzo, aggiornalo anche qui o arriva un avviso di troppo.
+const IMPORTI_GESTITI_DAL_CLUB = new Set([
+  1700, 1900, 17900, 2800, 3300, 3700, 4700, 29000, 53000, 96000, 106000,
+]);
+
+// Coaching ai prezzi di /coaching, /piani-coaching e /regala-coaching (420, 650,
+// 1.100 €). Il webhook del Club conosce solo i vecchi importi (290, 530, 960,
+// 1.060 €): senza questo elenco la vendita non risulterebbe da nessuna parte.
+// Se cambi i prezzi in quelle pagine, cambiali anche qui.
+const IMPORTI_COACHING = new Set([42000, 65000, 110000]);
+// Le stesse vendite a rate (3 da 140 €, 5 da 130 €, 10 da 110 €): se Stripe le
+// incassa come abbonamento, qui arriva solo la prima rata.
+const RATE_COACHING = new Set([14000, 13000, 11000]);
+
+const euro = (centesimi: number | null | undefined) =>
+  `${((centesimi ?? 0) / 100).toFixed(2).replace(".", ",")} €`;
+
+const idDi = (x: string | { id: string } | null | undefined): string | null =>
+  !x ? null : typeof x === "string" ? x : x.id;
+
+/** Qui l'avviso a Dave È il lavoro: se non parte si lancia, e Stripe riprova. */
+async function avvisa(evento: Stripe.Event, oggetto: string, text: string) {
+  // Stessa chiave = stessa mail: se Stripe rimanda l'evento, Dave non la riceve due volte.
+  const { inviata, errore } = await notificaDave(oggetto, { text }, { idempotencyKey: `stripe-${evento.id}` });
+  if (!inviata) throw new Error(`avviso non inviato: ${errore}`);
 }
 
-// Email di accesso al cliente.
-// NOTA: il mittente deve essere su un dominio VERIFICATO in Resend (es. davegamba.com),
-// altrimenti Resend rifiuta l'invio verso email diverse dalla tua. Qui NON si
-// puo' usare il mittente di test come fallback: quello scrive solo a Dave.
-// Se il dominio non e' verificato questa mail non parte, punto — l'unica cosa
-// che possiamo fare e' accorgercene e avvisare Dave (vedi il chiamante).
-async function sendAccessEmail(email: string, products: string[]) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) throw new Error("RESEND_API_KEY mancante");
+// `on_conflict` esplicito: senza, PostgREST ignora i doppioni solo sulla PRIMARY
+// KEY e un secondo invio dello stesso evento esplode con un 23505.
+const registraAcquisto = (email: string, prodotti: string[]) =>
+  inserisci("purchases", prodotti.map((product) => ({ email, product })), "email,product");
 
-  const sbloccati = products
-    .map((p) => PRODUCT_NAMES[p])
-    .filter(Boolean)
-    .map((nome) => `<li style="margin-bottom:6px;color:#0a0a0a;font-weight:600">✅ ${nome}</li>`)
-    .join("");
+async function togliAcquisto(email: string, prodotti: string[]) {
+  for (const product of prodotti) {
+    await supabase(
+      `/rest/v1/purchases?email=eq.${encodeURIComponent(email)}&product=eq.${encodeURIComponent(product)}`,
+      { method: "DELETE" }
+    );
+  }
+}
 
-  // Il controllo su res.ok e' il punto chiave: Resend risponde 403 quando il
-  // dominio non e' verificato, e una fetch che riceve 403 NON lancia. Senza
-  // questo controllo il catch del chiamante non scattava mai e Dave non veniva
-  // avvisato: e' successo per tutti gli acquisti dal 4 agosto 2026.
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      from: "Dave Gamba <info@davegamba.com>",
-      to: [email],
-      subject: "✅ Il tuo accesso è pronto",
-      html: `<div style="background:#f7f4ef;padding:40px 24px;font-family:sans-serif;max-width:560px;margin:0 auto">
-        <h2 style="font-size:22px;color:#0a0a0a;margin-bottom:4px">Grazie per l'acquisto</h2>
-        <p style="font-size:14px;color:#666;margin-bottom:20px">Hai sbloccato:</p>
-        <ul style="font-size:15px;line-height:1.6;padding-left:20px;margin:0 0 24px">${sbloccati}</ul>
-        <div style="background:#fff;border:1px solid #e8e2d8;border-radius:14px;padding:20px;margin-bottom:24px">
-          <p style="font-size:14px;color:#0a0a0a;margin:0 0 14px;font-weight:600">Come accedere:</p>
-          <ol style="font-size:14px;color:#444;line-height:1.7;padding-left:18px;margin:0 0 18px">
-            <li>Vai nella tua area personale</li>
-            <li>Inserisci <strong>questa stessa email</strong> (${email})</li>
-            <li>Apri il link che ti arriva e sei dentro — nessuna password</li>
-          </ol>
-          <a href="${CLUB_URL}" style="display:inline-block;background:#00BEDB;color:#000;font-weight:800;font-size:15px;padding:13px 26px;border-radius:12px;text-decoration:none">Entra nel Club →</a>
-        </div>
-        <p style="font-size:13px;color:#888;margin:0">Sali di livello,<br><strong>Dave</strong></p>
-      </div>`,
-    }),
+async function prodottiRitirati(stripe: Stripe, sessionId: string): Promise<string[]> {
+  const righe = await stripe.checkout.sessions.listLineItems(sessionId, { limit: 20 });
+  return [...new Set(righe.data.flatMap((r) => PREZZI_RITIRATI[r.price?.id ?? ""] ?? []))];
+}
+
+async function acquistoCompletato(stripe: Stripe, evento: Stripe.Event, session: Stripe.Checkout.Session) {
+  // Metodi ad addebito differito (es. SEPA): la sessione è completa ma i soldi
+  // non sono ancora arrivati. Se arrivano, Stripe manda async_payment_succeeded.
+  if (session.payment_status === "unpaid") return;
+  // Gli abbonamenti li gestisce tutti il webhook del Club, tranne il coaching a rate.
+  const aRate = session.mode === "subscription" && RATE_COACHING.has(session.amount_total ?? 0);
+  if (session.mode === "subscription" && !aRate) return;
+
+  const email = (session.customer_details?.email ?? session.customer_email ?? "").trim().toLowerCase();
+  const prodotti = aRate ? [] : await prodottiRitirati(stripe, session.id);
+
+  if (prodotti.length === 0 && (aRate || IMPORTI_COACHING.has(session.amount_total ?? 0))) {
+    // La riga in `purchases` è quella che permette al questionario coaching di
+    // riconoscere chi ha pagato.
+    if (email) await registraAcquisto(email, ["coaching"]);
+    await avvisa(
+      evento,
+      `🎯 Coaching pagato: ${euro(session.amount_total)}${aRate ? " (prima rata)" : ""}`,
+      `${email || "Un cliente senza email"} ha pagato ${euro(session.amount_total)} di coaching.\n\nSe è per sé: aspetta il suo questionario.\nSe è una Gift Card: il questionario arriverà da un'altra persona, con un'altra email.\n\nSessione: ${session.id}`
+    );
+    return;
+  }
+
+  if (prodotti.length === 0) {
+    const gestitoAltrove =
+      Boolean(session.metadata?.product) || IMPORTI_GESTITI_DAL_CLUB.has(session.amount_total ?? 0);
+    if (gestitoAltrove || !session.amount_total) return;
+    await avvisa(
+      evento,
+      `⚠️ Pagamento da controllare: ${euro(session.amount_total)}`,
+      `Stripe ha incassato ${euro(session.amount_total)} da ${email || "(email mancante)"}, ma questo importo non corrisponde a nessun prodotto conosciuto.\n\nNessun accesso è stato attivato in automatico: controlla in Stripe cosa ha comprato.\n\nSessione: ${session.id}`
+    );
+    return;
+  }
+
+  if (email) await registraAcquisto(email, prodotti);
+
+  await avvisa(
+    evento,
+    `⚠️ Venduto un prodotto ritirato: ${prodotti.join(" + ")}`,
+    `${email || "Un cliente senza email"} ha pagato ${euro(session.amount_total)} per "${prodotti.join(" + ")}" da un vecchio link di pagamento.\n\nIl prodotto non si vende più da solo, quindi al cliente NON è partita nessuna mail di accesso.\n\nCosa fare:\n1. rimborsa su Stripe, oppure attiva a mano l'accesso al Club;\n2. disattiva il link di pagamento su Stripe, così non succede più.\n\nSessione: ${session.id}`
+  );
+}
+
+/** Abbonamento pagato con questo addebito, se ce n'è uno. */
+async function abbonamentoDi(stripe: Stripe, charge: Stripe.Charge): Promise<Stripe.Subscription | null> {
+  const paymentIntent = idDi(charge.payment_intent);
+  if (!paymentIntent) return null;
+  const pagamenti = await stripe.invoicePayments.list({
+    payment: { type: "payment_intent", payment_intent: paymentIntent },
+    limit: 1,
   });
-
-  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  const invoiceId = idDi(pagamenti.data[0]?.invoice as string | { id: string } | undefined);
+  if (!invoiceId) return null;
+  const invoice = await stripe.invoices.retrieve(invoiceId);
+  const subId = idDi(invoice.parent?.subscription_details?.subscription);
+  return subId ? stripe.subscriptions.retrieve(subId) : null;
 }
 
-async function revokeAccess(email: string, product: string) {
-  const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-  return fetch(
-    `${SUPABASE_URL}/rest/v1/purchases?email=eq.${encodeURIComponent(email.toLowerCase())}&product=eq.${encodeURIComponent(product)}`,
-    {
-      method: "DELETE",
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-      },
-    }
+const emailDi = (charge: Stripe.Charge) =>
+  (charge.billing_details?.email ?? charge.receipt_email ?? "").trim().toLowerCase();
+
+const siRinnova = (sub: Stripe.Subscription) =>
+  ["active", "trialing", "past_due", "unpaid", "paused"].includes(sub.status) &&
+  !sub.cancel_at_period_end &&
+  !sub.cancel_at;
+
+async function rimborso(stripe: Stripe, evento: Stripe.Event, charge: Stripe.Charge) {
+  // `refunded` è true solo quando il rimborso copre tutto l'importo.
+  if (!charge.refunded) return;
+  const email = emailDi(charge);
+
+  const sub = await abbonamentoDi(stripe, charge);
+  if (sub) {
+    if (!siRinnova(sub)) return;
+    // Solo un avviso: disdire resta una scelta di Dave (può aver rimborsato una
+    // rata per cortesia lasciando il socio dentro).
+    await avvisa(
+      evento,
+      `⚠️ Rimborsato ma ancora abbonato: ${email || sub.id}`,
+      `Hai rimborsato ${euro(charge.amount_refunded)} a ${email || "un cliente"}, ma il suo abbonamento è ancora attivo: tiene l'accesso e verrà addebitato di nuovo.\n\nSe doveva uscire, annulla l'abbonamento su Stripe:\nhttps://dashboard.stripe.com/subscriptions/${sub.id}`
+    );
+    return;
+  }
+
+  // Acquisto singolo: si toglie l'accesso solo per i prodotti di questo sito.
+  const paymentIntent = idDi(charge.payment_intent);
+  if (!paymentIntent || !email) return;
+  const sessioni = await stripe.checkout.sessions.list({ payment_intent: paymentIntent, limit: 1 });
+  const prodotti = sessioni.data[0] ? await prodottiRitirati(stripe, sessioni.data[0].id) : [];
+  if (prodotti.length === 0) return;
+  await togliAcquisto(email, prodotti);
+  await avvisa(
+    evento,
+    `ℹ️ Rimborso: accesso tolto a ${email}`,
+    `Rimborso completo di ${euro(charge.amount_refunded)} per "${prodotti.join(" + ")}". L'accesso è stato tolto in automatico.`
   );
 }
 
-async function recordPurchases(email: string, products: string[]) {
-  const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-  const rows = products.map((product) => ({ email: email.toLowerCase(), product }));
-
-  // `on_conflict=email,product` è obbligatorio: senza, PostgREST applica
-  // resolution=ignore-duplicates solo alla PRIMARY KEY e il vincolo
-  // purchases_email_product_unique esplode con un 23505 (→ 500 → Stripe
-  // ritenta per giorni). Con il conflict target esplicito, riacquistare lo
-  // stesso prodotto è idempotente.
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/purchases?on_conflict=email,product`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        Prefer: "resolution=ignore-duplicates",
-      },
-      body: JSON.stringify(rows),
-    }
+async function contestazione(stripe: Stripe, evento: Stripe.Event, dispute: Stripe.Dispute) {
+  const chargeId = idDi(dispute.charge);
+  const charge = chargeId ? await stripe.charges.retrieve(chargeId) : null;
+  const email = charge ? emailDi(charge) : "";
+  const sub = charge ? await abbonamentoDi(stripe, charge) : null;
+  const scadenza = dispute.evidence_details?.due_by
+    ? new Date(dispute.evidence_details.due_by * 1000).toLocaleDateString("it-IT", { timeZone: "Europe/Rome" })
+    : "vedi Stripe";
+  await avvisa(
+    evento,
+    `🚨 Pagamento contestato: ${euro(dispute.amount)}`,
+    `${email || "Un cliente"} ha contestato con la banca un pagamento di ${euro(dispute.amount)} (motivo: ${dispute.reason}).\n\nHai tempo fino al ${scadenza} per rispondere: se non rispondi, i soldi tornano al cliente.\nhttps://dashboard.stripe.com/disputes/${dispute.id}\n\n${sub && siRinnova(sub) ? `Il suo abbonamento è ancora attivo e si rinnoverà: valuta se annullarlo.\nhttps://dashboard.stripe.com/subscriptions/${sub.id}` : "Non risulta un abbonamento attivo collegato a questo pagamento."}`
   );
-  return res;
-}
-
-const PRICE_TO_PRODUCT: Record<string, string> = {
-  "price_1TbEFWIyNONJea71jucLKRSE": "sfida",
-  "price_1TjOmSIyNONJea71Fi7KSrBl": "sfida+addominali",
-  "price_1TjOl3IyNONJea717l3NmgVG": "addominali",
-  "price_1Tlsa1IyNONJea71nFkbb0rQ": "club",
-  "price_1Tlsa1IyNONJea71lCG65MZZ": "club",
-};
-
-// product_id metadata → lista prodotti da sbloccare in `purchases`.
-// Lista vuota = prodotto non gestito da questo webhook (vedi CLUB sotto).
-function productsFrom(productId: string): string[] {
-  if (productId === "sfida+addominali") return ["sfida", "addominali"];
-  if (productId === "addominali") return ["addominali"];
-  if (productId === "sfida") return ["sfida"];
-  // "club" e qualsiasi altro id: non gestito qui.
-  // Prima il default era ["sfida"], quindi un prodotto sconosciuto sbloccava
-  // la Sfida Estiva e spediva la mail sbagliata. Ora che l'offerta è chiusa
-  // sarebbe anche peggio: meglio non sbloccare nulla e farsi avvisare.
-  return [];
 }
 
 export async function POST(req: NextRequest) {
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2026-04-22.dahlia" });
-  const body = await req.text();
   const sig = req.headers.get("stripe-signature");
-
-  if (!sig || !process.env.STRIPE_WEBHOOK_SECRET) {
-    return NextResponse.json({ error: "Missing signature" }, { status: 400 });
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  const apiKey = process.env.STRIPE_SECRET_KEY;
+  if (!sig) return NextResponse.json({ error: "Missing signature" }, { status: 400 });
+  if (!secret || !apiKey) {
+    console.error("[stripe] STRIPE_WEBHOOK_SECRET o STRIPE_SECRET_KEY mancante");
+    return NextResponse.json({ error: "Not configured" }, { status: 500 });
   }
 
-  let event: Stripe.Event;
+  const stripe = new Stripe(apiKey, { apiVersion: "2026-04-22.dahlia" });
+  let evento: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(body, sig, process.env.STRIPE_WEBHOOK_SECRET);
+    evento = stripe.webhooks.constructEvent(await req.text(), sig, secret);
   } catch (err) {
-    console.error("Webhook signature error:", err);
+    console.error("[stripe] firma non valida:", err);
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
-  let email: string | null | undefined;
-  // Stringa vuota e non "sfida": un prodotto non identificato non deve
-  // sbloccare niente per default, tanto più ora che la Sfida Estiva è chiusa.
-  let productId = "";
-
-  // Checkout embedded (PaymentIntent) — flusso /checkout attuale
-  if (event.type === "payment_intent.succeeded") {
-    const pi = event.data.object as Stripe.PaymentIntent;
-    email = pi.receipt_email ?? pi.metadata?.email;
-    productId = pi.metadata?.product_id ?? "";
-  }
-
-  // Stripe Checkout hosted / Payment Link
-  else if (event.type === "checkout.session.completed") {
-    const session = event.data.object as Stripe.Checkout.Session;
-    email = session.customer_email ?? session.customer_details?.email;
-    productId = session.metadata?.product_id ?? "";
-
-    // Fallback: Payment Link non imposta metadata → recupera line items e mappa dal Price ID
-    if (!productId) {
-      try {
-        const full = await stripe.checkout.sessions.retrieve(session.id, {
-          expand: ["line_items"],
-        });
-        const priceId = full.line_items?.data[0]?.price?.id ?? "";
-        productId = PRICE_TO_PRODUCT[priceId] ?? "";
-      } catch {
-        productId = "";
-      }
-    }
-  }
-
-  // Abbonamento — prima fattura e rinnovi
-  else if (event.type === "invoice.paid") {
-    const invoice = event.data.object as Stripe.Invoice;
-    const sub = invoice.parent?.subscription_details?.subscription;
-    if (!sub) return NextResponse.json({ received: true });
-
-    email = invoice.customer_email ?? undefined;
-    if (!email) {
-      // Recupera email dal customer
-      try {
-        const customerId = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
-        if (customerId) {
-          const customer = await stripe.customers.retrieve(customerId) as Stripe.Customer;
-          email = customer.email ?? undefined;
-        }
-      } catch { /* non bloccante */ }
-    }
-
-    if (!email) {
-      await notifyDave("⚠️ Invoice abbonamento senza email", `Invoice ${invoice.id} pagata ma manca l'email cliente. Controlla Stripe.`);
-      return NextResponse.json({ received: true });
-    }
-
-    // Leggi il product_id dai metadata dell'abbonamento
-    try {
-      const subId = typeof sub === "string" ? sub : (sub as Stripe.Subscription).id;
-      const fullSub = await stripe.subscriptions.retrieve(subId);
-      productId = fullSub.metadata?.product_id ?? "club";
-    } catch {
-      productId = "club";
-    }
-
-    const products = productsFrom(productId);
-
-    // Club → gestito interamente dal webhook dedicato di dgclub (utente auth +
-    // mship_members + mail "crea la password"). Qui non va registrato nulla:
-    // prima "club" cadeva nel fallback "sfida" e a ogni nuovo abbonato veniva
-    // scritto un acquisto Sfida Estiva fasullo + spedita la mail con i link
-    // della Sfida al posto di quelli del Club.
-    if (products.length === 0) {
-      console.log(`Abbonamento "${productId}" gestito da un altro webhook — ignorato qui (${email})`);
-      return NextResponse.json({ received: true, skipped: productId });
-    }
-
-    await recordPurchases(email, products);
-    // Manda l'email solo al primo pagamento (invoice.billing_reason === "subscription_create")
-    if (invoice.billing_reason === "subscription_create") {
-      try { await sendAccessEmail(email, products); } catch { /* best effort */ }
-    }
-    return NextResponse.json({ received: true });
-  }
-
-  // Abbonamento cancellato → revoca accesso
-  else if (event.type === "customer.subscription.deleted") {
-    const sub = event.data.object as Stripe.Subscription;
-    productId = sub.metadata?.product_id ?? "club";
-    try {
-      const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
-      const customer = await stripe.customers.retrieve(customerId) as Stripe.Customer;
-      email = customer.email ?? undefined;
-    } catch { /* non bloccante */ }
-
-    // Come sopra: la revoca del Club avviene su mship_members nel webhook di
-    // dgclub. Qui `purchases` non contiene righe "club", quindi la DELETE non
-    // troverebbe nulla — meglio non fingere di aver revocato qualcosa.
-    if (email && productsFrom(productId).length > 0) {
-      await revokeAccess(email, productId);
-      await notifyDave(
-        `ℹ️ Abbonamento cancellato — ${email}`,
-        `L'abbonamento "${productId}" di ${email} è stato cancellato. Accesso revocato su Supabase.`
-      );
-    }
-    return NextResponse.json({ received: true });
-  }
-
-  // Evento non rilevante
-  else {
-    return NextResponse.json({ received: true });
-  }
-
-  if (!email) {
-    await notifyDave(
-      "⚠️ Acquisto senza email",
-      `Stripe ha confermato un acquisto "${productId}" ma manca l'email. Evento: ${event.type}. Controlla manualmente nel dashboard Stripe.`
-    );
-    return NextResponse.json({ received: true });
-  }
-
-  const products = productsFrom(productId);
-
-  // Il Club ha il suo webhook dedicato (dgclub/netlify/functions/stripe-webhook.js)
-  // che crea l'utente auth + la riga mship_members: l'accesso arriva da lì.
-  // Qui non c'è nulla da fare — prima invece "club" cadeva nel fallback di
-  // productsFrom() e veniva registrato come acquisto "sfida", mandando al socio
-  // la mail con i link della Sfida Estiva che non aveva comprato.
-  if (products.length === 0) {
-    if (productId === "club") {
-      console.log(`Prodotto "club" gestito dal webhook di dgclub — ignorato qui (${email})`);
-    } else {
-      // Prodotto che questo webhook non sa mappare: prima finiva nel default
-      // "sfida" e sbloccava il prodotto sbagliato in silenzio. Ora è un caso
-      // che va visto da un umano.
-      await notifyDave(
-        `⚠️ Prodotto non riconosciuto — ${email}`,
-        `Stripe ha confermato un acquisto ma il product_id "${productId}" non è mappato in productsFrom() né in PRICE_TO_PRODUCT.\n\nEvento: ${event.type}\nCliente: ${email}\n\nNessun accesso è stato sbloccato: assegnalo a mano e aggiungi la mappatura.`
-      );
-    }
-    return NextResponse.json({ received: true, skipped: productId });
-  }
-
-  const res = await recordPurchases(email, products);
-
-  // Se Supabase fallisce, ritorna 500 così Stripe riprova automaticamente
-  if (!res.ok) {
-    const detail = await res.text();
-    console.error(`Supabase insert failed: ${res.status}`, detail);
-    await notifyDave(
-      `⚠️ Acquisto non registrato — ${email}`,
-      `Stripe ha confermato l'acquisto di "${productId}" (${products.join(", ")}) per ${email} ma l'insert su Supabase ha fallito.\n\nDettaglio: ${detail}\n\nAzione richiesta: aggiungi manualmente l'accesso.`
-    );
-    return NextResponse.json({ error: "DB error" }, { status: 500 });
-  }
-
-  // Invia l'email con i link d'accesso (best effort — non blocca la risposta a Stripe)
   try {
-    await sendAccessEmail(email, products);
-  } catch (e) {
-    console.error("sendAccessEmail failed:", e);
-    await notifyDave(
-      `⚠️ Email accesso non inviata — ${email}`,
-      `L'acquisto "${productId}" è registrato su Supabase ma l'email di accesso non è partita. Invia i link manualmente a ${email}.`
-    );
+    switch (evento.type) {
+      case "checkout.session.completed":
+      case "checkout.session.async_payment_succeeded":
+        await acquistoCompletato(stripe, evento, evento.data.object);
+        break;
+      case "charge.refunded":
+        await rimborso(stripe, evento, evento.data.object);
+        break;
+      case "charge.dispute.created":
+        await contestazione(stripe, evento, evento.data.object);
+        break;
+    }
+  } catch (err) {
+    // 500 e non 200: Stripe ritenta l'evento per qualche giorno.
+    console.error(`[stripe] ${evento.type} ${evento.id} fallito:`, err);
+    return NextResponse.json({ error: "Handler failed" }, { status: 500 });
   }
 
   return NextResponse.json({ received: true });

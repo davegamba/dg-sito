@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { clubTestimonials } from "./testimonials-club";
 
 const photos = [
@@ -28,11 +29,14 @@ function PhotoMarquee() {
         }}
       >
         {doubled.map((p, i) => (
-          <img
+          <Image
             key={i}
             src={p.src}
-            alt={p.alt}
-            loading="lazy"
+            // La seconda metà ripete la prima per far girare la striscia: chi usa
+            // un lettore di schermo la sente una volta sola.
+            alt={i < photos.length ? p.alt : ""}
+            width={240}
+            height={240}
             className="w-[200px] h-[200px] sm:w-[240px] sm:h-[240px] object-cover object-center rounded-[16px] flex-shrink-0"
           />
         ))}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CookiePrefsLink from "@/components/CookiePrefsLink";
 
 // Pagina dopo il pagamento della Gift Card 2027 (i 3 link Stripe regalo reindirizzano qui).
 // Chi ha comprato scarica il PDF: card da ritagliare con il nome da scrivere a mano + lettera di Dave.
@@ -22,7 +23,7 @@ export default function GraziePage() {
   return (
     <>
       <style>{`
-        .gz{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#fafaf8;min-height:100vh;padding:72px 22px 56px;--accent:#00BEDB;--gold:#F0C040;--card:#0d1a1e;--gray-4:#9a9a94;--gray-6:#5a5a55}
+        .gz{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#fafaf8;min-height:100vh;padding:72px 22px 56px;--accent:#00BEDB;--gold:#F0C040;--card:#0d1a1e;--gray-4:#9a9a94;--gray-6:#8a8a84}
         .gz-in{max-width:640px;margin:0 auto;text-align:center}
         .gz-eye{display:inline-block;font-size:12px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#000;background:var(--gold);border-radius:100px;padding:6px 16px;margin-bottom:18px}
         .gz-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(34px,5vw,54px);font-weight:700;line-height:1.08;margin:0 0 16px}
@@ -73,6 +74,7 @@ export default function GraziePage() {
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="gz-wa">Scrivici su WhatsApp →</a>
           </div>
           <div className="gz-firma">Sali di livello, Dave</div>
+          <p className="gz-small"><a href="/privacy" style={{ color: "inherit" }}>Privacy Policy</a> · <CookiePrefsLink /></p>
         </div>
       </main>
     </>
