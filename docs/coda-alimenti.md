@@ -338,12 +338,16 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 23. Caffè
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `caffe-fa-male`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** caffè fa male; quanti caffè al giorno; caffè fa male al fegato; caffè a stomaco vuoto
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **caffè fa male**: Perché è meglio non bere caffè?; Quali sono i danni del caffè?; Cosa succede se bevo caffè tutti i giorni?; Il caffè infiamma il corpo?
+  - **quanti caffè al giorno**: Quanti caffè al giorno sono troppi?; Cosa succede se prendo 3 caffè al giorno?; Quanti caffè al giorno fanno bene al cuore?; Cosa succede se prendo 4 caffè al giorno?
+  - **caffè fa male al fegato**: A quale organo fa male il caffè?; Le patate lesse sono dannose per il fegato?; Chi ha problemi di fegato può bere il caffè?; Cosa bere al mattino per il fegato?
+  - **caffè a stomaco vuoto**: Perché non bere il caffè appena svegli?; È meglio bere il caffè prima o dopo colazione?; Il caffè a digiuno alza la glicemia?; Quali sono i benefici di bere caffè a digiuno?
+- **Copertina:** pronta
 - **Prompt copertina:** An Italian espresso cup on a saucer with a moka pot on a marble kitchen counter, morning light. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Limiti di caffeina EFSA (adulti, gravidanza). Rimando al medico per pressione, aritmie, gravidanza.
 
