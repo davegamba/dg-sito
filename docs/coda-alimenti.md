@@ -354,12 +354,16 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 24. Dolcificanti
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `dolcificanti-fanno-male`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** dolcificanti fanno male; aspartame fa male; dolcificanti fanno ingrassare; stevia o zucchero
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **dolcificanti fanno male**: Qual è il dolcificante che fa meno male?; Quali sono i dolcificanti cancerogeni?; Cosa fa più male, lo zucchero o il dolcificante?; Cosa succede al corpo se elimino i dolci?
+  - **aspartame fa male**: Qual è peggio, lo zucchero o l'aspartame?; Quanto aspartame c'è in una coca zero?; Qual è il dolcificante più sicuro?; Cosa fa l'aspartame al corpo?
+  - **dolcificanti fanno ingrassare**: I dolcificanti fanno gonfiare la pancia?; Qual è il dolcificante meno dannoso?; Quanti chili si perdono non mangiando dolci?; Cosa fa più male, il dolcificante o lo zucchero?
+  - **stevia o zucchero**: Qual è il dolcificante più sano?; Quali sono le controindicazioni della stevia?; La stevia è meno dannosa dello zucchero?; 1 grammo di stevia corrisponde a quanto zucchero?
+- **Copertina:** pronta
 - **Prompt copertina:** A cup of coffee with small bowls of white sugar, stevia leaves and plain sweetener tablets beside it on a light table. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Aspartame: classificazione IARC 2023 e dose giornaliera accettabile JECFA/EFSA, spiegate senza allarmismi. Eritritolo: studi recenti con i loro limiti.
 
@@ -370,8 +374,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Slug:** `prosciutto-crudo-fa-ingrassare`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** prosciutto crudo fa ingrassare; prosciutto crudo a dieta; prosciutto crudo o cotto; prosciutto crudo sale pressione
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **prosciutto crudo fa ingrassare**: Quanto prosciutto crudo si può mangiare a dieta?; Qual è l'affettato che fa ingrassare di meno?; Cosa succede se mangio prosciutto crudo tutti i giorni?; Quante calorie hanno 2 etti di prosciutto crudo?
+  - **prosciutto crudo a dieta**: Quanto prosciutto crudo si può mangiare in dieta?; Quale prosciutto va bene per la dieta?; Quale affettato mangiare a dieta?; Quante calorie hanno 2 etti di prosciutto crudo?
+  - **prosciutto crudo o cotto**: Quale prosciutto fa meno male, il crudo o il cotto?; Qual è il prosciutto più sano?; Qual è l'affettato più sano da mangiare?; Quale prosciutto è più digeribile, crudo o cotto?
+  - **prosciutto crudo sale pressione**: Si può mangiare il prosciutto crudo se si ha la pressione alta?; Qual è il prosciutto con meno sale?; Che affettato mangiare con la pressione alta?; Quali sono i 10 alimenti che alzano la pressione?
+- **Copertina:** pronta
 - **Prompt copertina:** Thin slices of prosciutto crudo on a wooden board with melon slices and a few breadsticks. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Carni lavorate: classificazione IARC gruppo 1, spiegata in proporzione. Sale e pressione.
 
