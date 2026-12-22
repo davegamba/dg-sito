@@ -386,7 +386,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 26. Zucchero
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `zucchero-fa-male`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** zucchero fa male; quanto zucchero al giorno; zucchero fa male al fegato; smettere di mangiare zucchero
