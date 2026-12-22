@@ -127,7 +127,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **colágeno para articulações**: Qual é o melhor colágeno para tomar para articulações?; É bom tomar colágeno para o joelho?; Quais são os 3 tipos de colágeno?; Quanto tempo o colágeno começa a fazer efeito nas articulações?
 
 ## 9. vitamina D
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-06
 - **Italiano:** `content/blog/vitamina-d.mdx`
 - **Spagnolo:** quando sarà pubblicato (`content/es/vitamina-d-sintomas-deficit.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `vitamina-d-sintomas-falta`
@@ -140,7 +141,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **tomar sol vitamina D**: É melhor tomar sol ou vitamina D?; Quanto tempo tem que ficar no sol para tomar vitamina D?; Pode tomar 2 horas de sol por dia?; 10 minutos de sol faz bem para a saúde?
 
 ## 10. jejum intermitente
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-13
 - **Italiano:** `content/blog/digiuno-intermittente.mdx`
 - **Spagnolo:** quando sarà pubblicato; se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `jejum-intermitente`
@@ -153,7 +155,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **o que comer no jejum intermitente**: O que comer depois de 16 horas de jejum?; Qual alimento não quebra o jejum intermitente?; Quantos quilos se perde com jejum de 16 horas?; Como perder 5 kg fazendo jejum intermitente?
 
 ## 11. kefir
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-20
 - **Italiano:** `content/blog/kefir-benefici-controindicazioni.mdx`
 - **Spagnolo:** quando sarà pubblicato (`content/es/kefir-beneficios-contraindicaciones.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `kefir-beneficios-contraindicacoes`
