@@ -15,7 +15,7 @@ Stati: `da scrivere` · `in scrittura <AAAA-MM-GG HH:MM>` · `bozza pronta` · `
 
 | Data | N. coda | Articolo | Slug | Hub | Stato |
 |---|---|---|---|---|---|
-| subito | 17 | Dieta dopo le feste | `dieta-dopo-le-feste` | no | da scrivere |
+| subito | 17 | Dieta dopo le feste | `dieta-dopo-le-feste` | no | pubblicato 2026-12-22 |
 | 2026-12-22 | 3 | Skyr | `skyr-cos-e` | sì | scritto dal cloud (vecchio metodo) |
 | 2026-12-25 | 4 | Patate | `patate-fanno-ingrassare` | sì | da scrivere |
 | 2026-12-29 | 18 | Camminare per dimagrire | `camminare-per-dimagrire` | no | da scrivere |

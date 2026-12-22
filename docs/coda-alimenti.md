@@ -242,12 +242,16 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 17. Dieta dopo le feste
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-22 · https://www.davegamba.com/blog/dieta-dopo-le-feste
 - **Slug:** `dieta-dopo-le-feste`
 - **Pagina hub:** no · **Categoria:** Dimagrimento
 - **Ricerche:** dieta dopo le feste; dieta dopo le feste menù settimanale; come smaltire le abbuffate delle feste; quanti chili si prendono a natale
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **dieta dopo le feste**: Come smaltire i chili dopo le feste?; Cosa si mangia dopo le feste?; È normale aumentare di 2 kg dopo le feste?; Cosa mangiare per sgonfiarsi in 3 giorni?
+  - **dieta dopo le feste menù settimanale**: Qual è la dieta consigliata dopo le festività per perdere peso?; Qual è un menu settimanale per perdere 5 kg?; Quali sono alcune idee per un menu leggero dopo le feste?; Cosa mangiare per sgonfiarsi in 3 giorni?
+  - **come smaltire le abbuffate delle feste**: Come smaltire velocemente un'abbuffata?; Come smaltire i kg delle feste?; Come smaltire le abbuffate?; Come disintossicarsi dopo le abbuffate?
+  - **quanti chili si prendono a natale**: È normale aumentare di 2 kg dopo le feste?; È possibile ingrassare 3 kg in un mese?; È normale pesare 2 kg in più il giorno dopo?; Cosa mangiare a Natale per non ingrassare?
+- **Copertina:** pronta
 - **Prompt copertina:** A simple balanced lunch on a light wooden table: grilled chicken, a big mixed salad and a slice of wholegrain bread, with a glass of water, in a bright kitchen with leftover festive decorations softly blurred in the background. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Pagina di gennaio: si aggancia a Restart (iscrizioni dall'1/1 nel Club). Link a sgarro-abbuffata, dieta-detox, come-non-ingrassare-a-natale, deficit-calorico. Niente detox, niente digiuni punitivi. Esce SUBITO appena scritta (non aspetta martedì o venerdì).
 
