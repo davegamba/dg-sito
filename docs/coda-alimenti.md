@@ -228,7 +228,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 16. Mozzarella
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `mozzarella-fa-ingrassare`
 - **Ricerche:** la mozzarella fa ingrassare; mozzarella a cena; mozzarella di bufala calorie; mozzarella a dieta
 - **Domande Google** (19/12/2026, hl=it):
