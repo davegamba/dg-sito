@@ -418,11 +418,15 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 28. Gelato
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `gelato-fa-ingrassare`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** gelato fa ingrassare; gelato la sera; gelato a dieta; gelato calorie
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **gelato fa ingrassare**: Chi è a dieta può mangiare il gelato?; Quanto gelato si può mangiare in un giorno?; Qual è il gelato che fa ingrassare meno?; Se mangio gelato tutti i giorni, ingrasso?
+  - **gelato la sera**: È consigliabile mangiare un gelato prima di dormire?; A che ora è meglio mangiare il gelato?; Cosa è sconsigliato mangiare la sera?; Il gelato dopo cena fa male?
+  - **gelato a dieta**: Quali sono i gelati per la dieta?; Il gelato fa aumentare di peso?; Quante kcal hanno 2 palline di gelato?; Qual è il gelato meno calorico in assoluto?
+  - **gelato calorie**: Quante kcal hanno 2 palline di gelato?; Chi è a dieta può mangiare il gelato?; Quante calorie ha un cono gelato a 2 gusti?; Quante calorie hanno 100 g di gelato artigianale?
+- **Copertina:** pronta
 - **Prompt copertina:** Two scoops of artisanal gelato, pistachio and lemon, in a small cup on a café table. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Gelato artigianale vs industriale, frutta vs creme. Nessun marchio.
