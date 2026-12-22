@@ -214,7 +214,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 15. Miele
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `miele-fa-ingrassare`
 - **Ricerche:** il miele fa ingrassare; miele o zucchero; miele a dieta; miele controindicazioni
 - **Domande Google** (19/12/2026, hl=it):

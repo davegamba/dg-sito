@@ -37,7 +37,7 @@ Stati: `da scrivere` · `in scrittura <AAAA-MM-GG HH:MM>` · `bozza pronta` · `
 | 2027-02-23 | 26 | Zucchero | `zucchero-fa-male` | sì | bozza pronta |
 | 2027-02-26 | 13 | Mandorle e frutta secca | `mandorle-frutta-secca-quante-al-giorno` | sì | bozza pronta |
 | 2027-03-02 | 27 | Bresaola | `bresaola-fa-ingrassare` | sì | bozza pronta |
-| 2027-03-05 | 15 | Miele | `miele-fa-ingrassare` | sì | da scrivere |
+| 2027-03-05 | 15 | Miele | `miele-fa-ingrassare` | sì | bozza pronta |
 | 2027-03-09 | 28 | Gelato | `gelato-fa-ingrassare` | sì | da scrivere |
 | 2027-03-12 | 16 | Mozzarella | `mozzarella-fa-ingrassare` | sì | da scrivere |
 | 2027-03-16 | 14 | Avocado | `avocado-fa-ingrassare` | sì | da scrivere |
