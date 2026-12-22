@@ -306,12 +306,16 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 21. Birra
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `birra-fa-ingrassare`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** birra fa ingrassare; la birra fa ingrassare la pancia; birra analcolica fa ingrassare; birra a dieta
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **birra fa ingrassare**: Chi è a dieta può bere la birra?; Quanto fa ingrassare una birra al giorno?; Perché la birra fa gonfiare la pancia?; Che succede se bevi birra tutti i giorni?
+  - **la birra fa ingrassare la pancia**: Smettere di bere birra fa dimagrire?; Quanto fa ingrassare una birra al giorno?; Cosa gonfia di più la pancia, il vino o la birra?; Cosa succede se si beve una birra tutti i giorni?
+  - **birra analcolica fa ingrassare**: La birra analcolica fa gonfiare la pancia?; Quali sono le controindicazioni della birra analcolica?; Qual è la birra analcolica meno calorica?; La birra analcolica fa male al fegato?
+  - **birra a dieta**: Chi è a dieta può bere la birra?; Quante calorie ha 33 cl di birra?; La birra fa ingrassare o fa solo gonfiare?; Qual è la birra che fa ingrassare meno?
+- **Copertina:** pronta
 - **Prompt copertina:** A glass of beer with foam on a wooden pub table next to a small bowl of olives, warm evening light. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** La 'pancia da birra': cosa dicono gli studi davvero. Birra analcolica a confronto. Mai incoraggiare a bere.
 
