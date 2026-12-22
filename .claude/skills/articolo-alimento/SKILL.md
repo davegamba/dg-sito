@@ -1,13 +1,13 @@
 ---
 name: articolo-alimento
-description: Scrive e pubblica il prossimo articolo italiano della coda alimenti di davegamba.com ("<alimento> fa male / fa ingrassare?"), lo aggiunge alla pagina hub /blog/alimenti-fanno-male-o-ingrassare e manda la mail a Dave. Usa quando parte la routine settimanale del martedì, o quando Dave dice "/articolo-alimento", "fai il prossimo alimento", "pubblica l'alimento della settimana".
+description: Pubblica l'articolo italiano del giorno dal calendario blog di davegamba.com (di solito una bozza già scritta dal Mac; se manca la scrive da zero dalla coda alimenti), lo aggiunge alla pagina hub /blog/alimenti-fanno-male-o-ingrassare quando serve e manda la mail a Dave. Usa quando parte la routine del martedì e venerdì, o quando Dave dice "/articolo-alimento", "fai il prossimo alimento", "pubblica l'articolo del giorno".
 ---
 
 # Articolo alimento della settimana (italiano)
 
-Pubblica **un** articolo italiano su `www.davegamba.com/blog/<slug>`, preso da
-`docs/coda-alimenti.md`. Gira in automatico ogni martedì alle 9:00 (routine cloud,
-dal 08/12/2026) e Dave non approva prima: **i controlli di questa skill sono
+Pubblica **un** articolo italiano su `www.davegamba.com/blog/<slug>`. Gira in automatico
+il martedì e il venerdì alle 9:00 (routine cloud; dal 22/12/2026 due volte a settimana) e
+Dave non approva prima: **i controlli di questa skill sono
 l'unica rete di sicurezza**. Nel dubbio, non pubblicare e scrivilo nella mail.
 
 Questa skill è autosufficiente: nel cloud c'è solo questo repository, non la
@@ -24,7 +24,16 @@ Modelli di tono e struttura (leggine almeno due prima di scrivere):
 
 1. `git pull --rebase` (sul repository lavorano anche altre sessioni).
 2. Leggi `AGENTS.md`: questa è una versione di Next.js diversa da quella che conosci.
-3. Leggi `docs/coda-alimenti.md`. Prendi la **prima voce con stato `da fare`**.
+3. **Dal 22/12/2026 c'è il calendario** `docs/calendario-blog.md`: gli articoli li scrive in anticipo
+   il Mac di Dave come bozze nascoste (`published: false`). Cerca la riga con la **data di oggi**;
+   se non c'è o non è `bozza pronta`, la **più vecchia riga `bozza pronta` con data già passata**.
+   - Trovata → **non scrivere niente da zero: vai alla sezione 0b** e poi salta alla 6.
+   - Nessuna bozza pronta → scrivi da zero come sotto, prendendo dalla coda la voce della riga
+     di oggi del calendario (o, se non c'è, la prima voce `da fare` della coda). **Mai saltare un'uscita.**
+     A fine lavoro segna anche nel calendario quella riga `pubblicato <AAAA-MM-GG>`.
+   Le voci della coda con `Pagina hub: no` (integratori, allenamento, dieta) non vanno nella
+   pagina hub: niente sezione 5.1 e il controllo si lancia con `--no-hub`.
+4. (Solo se scrivi da zero) Leggi `docs/coda-alimenti.md`. Prendi la voce indicata al punto 3.
    - Coda senza voci `da fare` → non scrivere niente, mail "coda finita" (sezione 8) e fermati.
    - La voce ha ancora "Domande Google: (da raccogliere dal Mac)" → **non scrivere**:
      mail "Blog IT: servono le domande Google per <voce>" e fermati. (Google dal
@@ -32,11 +41,27 @@ Modelli di tono e struttura (leggine almeno due prima di scrivere):
    - La voce ha "Copertina: da fare" oppure il file
      `public/images/blog/<slug>-davegamba.jpeg` non esiste → **non scrivere**:
      mail "Blog IT: manca la copertina per <voce>" e fermati.
-4. Guarda la copertina con Read. Se ha scritte, loghi, mani deformi o è chiaramente
+5. Guarda la copertina con Read. Se ha scritte, loghi, mani deformi o è chiaramente
    sbagliata: non pubblicare, mail con il motivo.
-5. Controlla che non esista già un articolo sullo stesso alimento
+6. Controlla che non esista già un articolo sullo stesso alimento
    (`ls content/blog/`, grep del nome nei titoli). Se esiste: stato
    `saltato <data>: esiste già <slug>`, mail, fermati.
+
+## 0b. Uscita di una bozza già scritta
+
+1. Apri `content/blog/<slug>.mdx` e guarda la copertina con Read (stesse regole del punto 0.5).
+   Rileggi l'articolo: se trovi un errore evidente (numero senza fonte, prescrizione al lettore,
+   "BIM", "21 minuti") correggilo; se è grave e non sai correggerlo, non pubblicare e scrivilo nella mail.
+2. Nel frontmatter: `date:` = oggi (`AAAA-MM-GGT00:00:00.000Z`), `published: true`.
+3. Pagina hub "sì" nel calendario → sezione 5.1 (riga in tabella, risposta breve, numero nel titolo).
+4. Sezione 5.2: link verso il nuovo articolo in 1-2 articoli già pubblicati. Se nel calendario ci sono
+   articoli già usciti dello stesso tema (es. birra ↔ vino, zucchero ↔ dolcificanti), aggiungi il link
+   in entrambi i sensi.
+5. Sezione 6 (build + `node scripts/check-alimento.mjs <slug>`, con `--no-hub` se hub "no").
+6. Sezione 7, ma il commit si chiama `Articolo alimento: <slug> (bozza)`, nel `git add` metti anche
+   `docs/calendario-blog.md`; nel calendario la riga diventa `pubblicato <AAAA-MM-GG>`, nella coda
+   la voce `fatto <AAAA-MM-GG> · https://www.davegamba.com/blog/<slug>`.
+7. Sezione 8 (mail). Aggiungi quante righe del calendario sono `bozza pronta` e quante `da scrivere`.
 
 ## 1. Domande vere della gente
 
@@ -202,6 +227,7 @@ Se il connettore Gmail non c'è, scrivi lo stesso riepilogo come ultimo messaggi
 ## Cosa NON fare mai
 
 - Più di un articolo per esecuzione.
+- Pubblicare una bozza con una data diversa da quella di oggi, o pubblicare bozze di date future.
 - Pubblicare con un controllo fallito, senza domande Google o senza copertina.
 - Aggirare verifiche anti-robot.
 - Inventare fonti, numeri, marchi, prodotti o testimonianze.
