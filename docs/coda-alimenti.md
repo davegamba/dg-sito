@@ -59,7 +59,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 4. Patate
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `patate-fanno-ingrassare`
 - **Ricerche:** le patate fanno ingrassare; patate a dieta quante; patate dolci o patate; patate la sera
 - **Domande Google** (07/12/2026, hl=it):
