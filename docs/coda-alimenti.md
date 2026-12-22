@@ -322,12 +322,16 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 22. Proteine in polvere
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `proteine-in-polvere-fanno-male`
 - **Pagina hub:** no · **Categoria:** Nutrizione
 - **Ricerche:** proteine in polvere fanno male; proteine in polvere fanno male ai reni; proteine in polvere a cosa servono; proteine in polvere per dimagrire
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **proteine in polvere fanno male**: Cosa succede se assumo proteine in polvere tutti i giorni?; Che problemi possono dare le proteine in polvere?; Quante volte a settimana prendere le proteine in polvere?; Come cambia il fisico con le proteine?
+  - **proteine in polvere fanno male ai reni**: Quante proteine per non affaticare i reni?; Cosa succede se assumo proteine in polvere tutti i giorni?; Quali sono le proteine che fanno meno male ai reni?; Le proteine sono dannose per i reni?
+  - **proteine in polvere a cosa servono**: Quando è consigliato prendere le proteine in polvere?; Come cambia il corpo con le proteine?; Cosa cambia tra creatina e proteine?; Si possono assumere proteine in polvere tutti i giorni?
+  - **proteine in polvere per dimagrire**: Come usare le proteine in polvere per dimagrire?; Quali proteine in polvere per dimagrire?; Cosa succede al corpo quando si assumono proteine in polvere?; Quale proteina fa dimagrire?
+- **Copertina:** pronta
 - **Prompt copertina:** A plain unbranded shaker with a protein shake next to a scoop of powder, a banana and a bowl of oats on a kitchen counter. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Non ripetere proteine-fanno-male-ai-reni: lì il tema reni è già trattato, qui un paragrafo e il link. Link a quante-proteine-al-giorno, creatina-a-cosa-serve, quali-integratori-prendere. Nessun marchio.
 
