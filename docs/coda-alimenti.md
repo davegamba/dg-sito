@@ -157,7 +157,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 11. Pizza
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `pizza-a-dieta`
 - **Ricerche:** pizza a dieta una volta a settimana; la pizza fa ingrassare; quale pizza a dieta; pizza la sera fa ingrassare
 - **Domande Google** (15/12/2026, hl=it):
