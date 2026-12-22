@@ -3,8 +3,8 @@ import { LOCALES, isForeignPath, type LangCode } from "@/lib/locales";
 
 // Gruppi di articoli tradotti: unica fonte per l'hreflang di tutte le
 // versioni. Una riga qui = hreflang reciproco garantito (se manca il ritorno
-// Google ignora la coppia). Sta nel codice e non nel frontmatter perché
-// TinaCMS valida i campi dei post di content/blog.
+// Google ignora la coppia). Sta nel codice e non nel frontmatter, così
+// una riga sola dichiara tutte le versioni.
 // Ogni riga ha l'italiano e una o più traduzioni (es, pt).
 //
 // Regole complete: references/regole_sito_multilingua.md (sezione C).

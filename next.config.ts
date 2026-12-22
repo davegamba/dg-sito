@@ -18,9 +18,6 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" },
         ],
       },
-      // L'editor degli articoli non deve finire su Google.
-      { source: "/admin", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
-      { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Pagine in spagnolo: il layout radice scrive <html lang="it"> lato
       // server (strada leggera del test, vedi components/HtmlLang.tsx).
       // Questa intestazione dichiara la lingua giusta già nella risposta HTTP,
