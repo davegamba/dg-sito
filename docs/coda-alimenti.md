@@ -402,12 +402,16 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 27. Bresaola
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `bresaola-fa-ingrassare`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** bresaola fa ingrassare; bresaola a dieta; bresaola sale; bresaola proteine
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **bresaola fa ingrassare**: Quanta bresaola mangiare se si è a dieta?; Qual è l'affettato più dietetico?; Qual è più salutare, il prosciutto crudo o la bresaola?; Come mangiare la bresaola a dieta?
+  - **bresaola a dieta**: Quanta bresaola mangiare se si è a dieta?; Quante calorie hanno 2 etti di bresaola?; Qual è l'affettato più dietetico?; Come mangiare la bresaola a dieta?
+  - **bresaola sale**: Quanto sale ha la bresaola?; Qual è più salato, il prosciutto crudo o la bresaola?; Qual è il salume che contiene meno sale?; La bresaola è molto salata?
+  - **bresaola proteine**: Qual è il salume più ricco di proteine?; A cosa fa bene mangiare la bresaola?; Quando non mangiare la bresaola?; 100 grammi di bresaola sono tanti?
+- **Copertina:** pronta
 - **Prompt copertina:** Thin slices of bresaola on a plate with rocket, shaved parmesan and a lemon wedge, carpaccio style. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Molte proteine e poco grasso, ma sale e carne lavorata: tutte e due le facce.
 
