@@ -87,7 +87,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 6. Riso
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `riso-fa-ingrassare`
 - **Ricerche:** il riso fa ingrassare; riso basmati fa ingrassare; riso a dieta quanti grammi; riso bianco o integrale
 - **Domande Google** (10/12/2026, hl=it):
