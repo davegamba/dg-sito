@@ -20,7 +20,7 @@ Stati: `da scrivere` · `in scrittura <AAAA-MM-GG HH:MM>` · `bozza pronta` · `
 | 2026-12-25 | 4 | Patate | `patate-fanno-ingrassare` | sì | bozza pronta |
 | 2026-12-29 | 18 | Camminare per dimagrire | `camminare-per-dimagrire` | no | bozza pronta |
 | 2027-01-01 | 5 | Frutta | `frutta-fa-ingrassare` | sì | bozza pronta |
-| 2027-01-05 | 19 | Vino | `vino-fa-ingrassare` | sì | da scrivere |
+| 2027-01-05 | 19 | Vino | `vino-fa-ingrassare` | sì | bozza pronta |
 | 2027-01-08 | 6 | Riso | `riso-fa-ingrassare` | sì | bozza pronta |
 | 2027-01-12 | 20 | Magnesio | `magnesio-a-cosa-serve` | no | da scrivere |
 | 2027-01-15 | 7 | Banana | `banana-fa-ingrassare` | sì | da scrivere |

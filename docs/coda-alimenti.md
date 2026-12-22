@@ -274,12 +274,16 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 19. Vino
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `vino-fa-ingrassare`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** vino fa ingrassare; il vino fa ingrassare la pancia; vino rosso o bianco calorie; bere vino a dieta
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **vino fa ingrassare**: Quanto vino si può bere al giorno per non ingrassare?; Quanto si dimagrisce smettendo di bere vino?; Quando si fa una dieta si può bere il vino?; Il vino fa gonfiare la pancia?
+  - **il vino fa ingrassare la pancia**: Smettere di bere vino fa dimagrire?; Perché il vino fa gonfiare la pancia?; Quanti bicchieri di vino al giorno per non ingrassare?; Bevo un litro di vino al giorno. Sono considerato alcolizzato?
+  - **vino rosso o bianco calorie**: Quale vino è meglio per chi è a dieta, bianco o rosso?; Chi è a dieta può bere il vino?; Quante calorie ci sono in 2 bicchieri di vino?; Quale vino fa ingrassare meno?
+  - **bere vino a dieta**: Quanto incide il vino sul peso?; Posso bere un bicchiere di vino se sono a dieta?; Quanto vino bere al giorno a dieta?; Bere vino aiuta a dimagrire?
+- **Copertina:** pronta
 - **Prompt copertina:** Two glasses of red and white wine on a dinner table next to a plate of grilled fish and vegetables, evening light. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Su alcol e salute: nessuna dose 'che fa bene' (posizione OMS). Mai incoraggiare a bere.
 
