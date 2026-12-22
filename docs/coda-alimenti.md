@@ -129,7 +129,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 9. Cioccolato fondente
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `cioccolato-fondente-fa-ingrassare`
 - **Ricerche:** il cioccolato fondente fa ingrassare; cioccolato fondente a dieta quanto; cioccolato fondente 85 benefici; cioccolato fondente la sera
 - **Domande Google** (13/12/2026, hl=it):
