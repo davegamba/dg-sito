@@ -22,7 +22,8 @@ ghee, creatina, desayuno proteico. Usali come modello di tono e struttura:
 ## 0. Prima di tutto
 
 1. `git pull --rebase` (sul repository lavorano anche altre sessioni).
-2. Leggi `docs/coda-es.md`. Prendi la **prima voce con stato `da fare` che ha già le domande
+2. Leggi `docs/coda-es.md`. **Prima di tutto cerca una bozza da far uscire** (sezione 0a).
+   Solo se non ce n'è una valida oggi, prendi la **prima voce con stato `da fare` che ha già le domande
    di Google** (riga `- **Domande Google** (<data>, hl=..):` con l'elenco).
    - Mai un'uscita saltata: se nessuna voce `da fare` ha le domande, prendi comunque la prima
      `da fare` e segui il ripiego della sezione 1. Scrivilo nella mail.
@@ -33,9 +34,26 @@ ghee, creatina, desayuno proteico. Usali come modello di tono e struttura:
    articoli spagnoli già pubblicati in `content/es/` per tono e formato.
 4. Leggi `AGENTS.md`: questa è una versione di Next.js diversa da quella che conosci.
 
+## 0a. Bozze già pronte (scritte in anticipo il 23/12/2026)
+
+Alcune voci hanno stato `bozza pronta` e una `Data uscita`. L'articolo esiste già in
+`content/es/<slug>.mdx` con `published: false`: **non si riscrive**.
+
+Prendi la bozza con la `Data uscita` più vecchia tra quelle con data **uguale o precedente a oggi**
+e con la **gemella italiana già uscita** (nel file `content/blog/<slug-it>.mdx`: `published: true` e
+`date` non futura). Una sola per esecuzione, anche se ce ne sono due arretrate. Poi:
+1. nel file spagnolo: `published: true` e `date:` di oggi;
+2. riga in `PAIRS` di `lib/translations.ts` (sezione 4). Mai prima del giorno di uscita;
+3. se l'italiano è stato corretto dopo il 23/12/2026 (`git log` sul file), riporta la correzione;
+4. build e controlli (sezione 5), pubblicazione (sezione 6), mail (sezione 7). Salta le sezioni 1-3.
+
+Se la gemella italiana non è ancora uscita, lascia la bozza com'è, scrivilo nella mail e prova la
+bozza successiva con data valida. Nessuna bozza valida → prima voce `da fare`, come al solito.
+Mai far uscire una bozza prima della sua data. Stato `fermo` = Dave ha bloccato l'uscita: non toccarla.
+
 ## 0b. Coda che si riempie da sola
 
-Dopo aver scelto la voce del giorno, conta le altre voci `da fare` in `docs/coda-es.md`.
+Dopo aver scelto la voce del giorno, conta le altre voci `da fare` **e `bozza pronta`** in `docs/coda-es.md`.
 **Se sono meno di 4**, aggiungi in fondo alla coda **4 voci nuove**, scelte dall'alto di `docs/classifica-it.json` (articoli italiani in ordine di clic e impressioni, aggiornata ogni lunedì dal Mac di Dave).
 
 Salta un articolo se:
@@ -189,7 +207,7 @@ Risposta in UN SOLO paragrafo (il parser legge solo la prima riga).
 - **Zero CTA**: niente `<ClubCta />`, `<QuizCta... />`, `<ArticleCta />`, niente
   link al Club, al quiz, al calcolatore o a qualsiasi pagina `/blog/`. Esistono
   solo in italiano.
-- **Link interni solo verso `/es/<slug>` esistenti**, e solo dove c'entrano.
+- **Link interni solo verso `/es/<slug>` esistenti e con `published: true`** (le bozze danno 404), e solo dove c'entrano.
 - **Copertina**: riusa quella dell'articolo italiano **solo se non ha scritte
   in italiano** (guardala con Read). Se ne ha, usa la copertina di un altro
   articolo spagnolo coerente e scrivilo nella mail.

@@ -3,7 +3,7 @@
 Due a settimana (lunedì e giovedì, dal 03/11/2026), dall'alto in basso. La skill `articolo-es` prende la prima
 voce `da fare` e la aggiorna nello stesso commit dell'articolo.
 
-Stati: `da fare` · `fatto AAAA-MM-GG` · `saltato AAAA-MM-GG: motivo`.
+Stati: `da fare` · `bozza pronta` (articolo già scritto e nascosto, esce alla `Data uscita`, mai prima della gemella italiana) · `fermo` · `fatto AAAA-MM-GG` · `saltato AAAA-MM-GG: motivo`.
 Le domande di Google sono raccolte in anticipo dal Mac di Dave (`hl=es&gl=es`)
 e copiate qui così come le scrive la gente. Ordine e scelta approvati da Dave
 il 27/10/2026 (crema solare tolta).
@@ -265,3 +265,164 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
   - **queso parmesano engorda**: ¿Es bueno el queso parmesano para la dieta?; ¿Cuál es el mejor queso para no engordar?; ¿Es dañino el queso parmesano?; ¿Qué es mejor, el queso parmesano o la mozzarella?
   - **queso parmesano lactosa**: ¿Qué tipo de quesos no tienen lactosa?; ¿El queso Parmesano contiene lactosa?; ¿Por qué el Grana Padano no tiene lactosa?; ¿Cuál es el queso que tiene más lactosa?
   - **queso parmesano todos los días**: ¿Qué tan sano es comer queso parmesano?; ¿Qué pasa si consumo queso todos los días?; ¿El queso parmesano es malo para el colesterol?; ¿Cuál es el queso más sano para consumir?
+
+## 21. la patata engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-11
+- **Italiano:** `content/blog/patate-fanno-ingrassare.mdx`
+- **Slug spagnolo:** `patata-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **la patata engorda**: ¿Cuando estás a dieta, ¿puedes comer papas?; ¿Qué engorda más, la patata o el pan?; ¿Cuánto engorda la patata cocida?; ¿Cómo comer la patata para que no engorde?
+  - **patata hervida o arroz para adelgazar**: ¿Qué es mejor para adelgazar, arroz o patata?; ¿Qué engorda menos, el arroz o la papa cocida?; ¿Qué es mejor, cenar patata cocida o arroz?; ¿Es bueno comer patata hervida para adelgazar?
+
+## 22. el arroz engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-14
+- **Italiano:** `content/blog/riso-fa-ingrassare.mdx`
+- **Slug spagnolo:** `arroz-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **el arroz engorda**: ¿Cómo se debe consumir el arroz para no engordar?; ¿Cuando estoy a dieta, ¿puedo comer arroz?; ¿Por qué los japoneses comen arroz y no engordan?; ¿Cuánto arroz debo comer si quiero bajar de peso?
+  - **arroz blanco o integral**: ¿Qué es más sano, arroz blanco o arroz integral?; ¿Qué tipo de arroz es el más sano?; ¿Quién no debe consumir arroz integral?; ¿Qué tipo de arroz es mejor para una dieta?
+
+## 23. la fruta engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-18
+- **Italiano:** `content/blog/frutta-fa-ingrassare.mdx`
+- **Slug spagnolo:** `fruta-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **la fruta engorda**: ¿Cómo se debe comer la fruta para no engordar?; ¿Qué pasa si uno come mucha fruta?; ¿Cuántas frutas se pueden comer al día para no engordar?; ¿Qué frutas aumentan el peso?
+  - **que fruta engorda mas**: ¿Cuál es la mejor fruta para subir de peso?; ¿Qué frutas son buenas para bajar de peso?; ¿Cuáles son los 5 alimentos que más engordan?; ¿Cuáles son las 3 frutas que menos engordan?
+
+## 24. el vino engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-21
+- **Italiano:** `content/blog/vino-fa-ingrassare.mdx`
+- **Slug spagnolo:** `vino-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **el vino engorda**: ¿Qué pasa si estoy a dieta y tomo vino?; ¿Qué tanto engorda el vino?; ¿Qué engorda más, vino o cerveza?; ¿El vino aumenta la grasa abdominal?
+  - **el vino tinto es bueno**: ¿Qué pasa si tomo todos los días vino tinto?; ¿Qué es más sano, beber vino blanco o vino tinto?; ¿Qué es más sano, cerveza o vino tinto?; ¿Cuál es el mejor vino para tomar a diario?
+
+## 25. el plátano engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-25
+- **Italiano:** `content/blog/banana-fa-ingrassare.mdx`
+- **Slug spagnolo:** `platano-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **el platano engorda**: ¿Cómo se debe comer el plátano para no engordar?; ¿Cuando estás a dieta, ¿puedes comer plátano?; ¿Cuántos plátanos debo comer al día para bajar de peso?; ¿Qué pasa si te comes un plátano todos los días?
+  - **platano todos los dias**: ¿Qué me pasa si como plátano todos los días?; ¿Qué pasa si me como 4 plátanos en un día?; ¿Cuántas veces a la semana se puede comer plátano?; ¿Cuál es la mejor hora del día para comer plátano?
+
+## 26. la cerveza engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-28
+- **Italiano:** `content/blog/birra-fa-ingrassare.mdx`
+- **Slug spagnolo:** `cerveza-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **la cerveza engorda**: ¿Qué tanto te engorda la cerveza?; ¿Cuántos kilos bajas al dejar la cerveza?; ¿Cuántas cervezas puedo tomar al día sin engordar?; ¿Por qué la cerveza hace panza?
+  - **barriga cervecera**: ¿Qué hacer para bajar la barriga cervecera?; ¿Qué produce la barriga cervecera?; ¿Cómo desinflamar la panza de cerveza?; ¿Qué ejercicios puedo hacer para eliminar la barriga cervecera?
+
+## 27. la avena engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-01
+- **Italiano:** `content/blog/avena-fa-ingrassare.mdx`
+- **Slug spagnolo:** `avena-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **la avena engorda**: ¿Cómo se debe comer la avena para no engordar?; ¿Qué pasa si tomo avena todos los días?; ¿Engorda la avena la barriga?; ¿Cómo es la avena para bajar de peso?
+  - **avena todos los dias**: ¿Qué le pasa a tu cuerpo cuando comes avena todos los días?; ¿Cuántas veces a la semana se puede comer avena?; ¿Qué marca de avena es más recomendable?; ¿Es mejor tomar avena por la mañana o por la noche?
+
+## 28. magnesio para qué sirve
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-04
+- **Italiano:** `content/blog/magnesio-a-cosa-serve.mdx`
+- **Slug spagnolo:** `magnesio-para-que-sirve`
+- **Domande Google** (22/12/2026, hl=es):
+  - **magnesio para que sirve**: ¿Qué le pasa a mi cuerpo si tomo magnesio todos los días?; ¿Cuándo se recomienda tomar magnesio?; ¿Quién no debe tomar magnesio?; ¿Cuáles son los síntomas de falta de magnesio?
+  - **que magnesio tomar**: ¿Cuál es el mejor tipo de magnesio?; ¿Qué magnesio es el más indicado?; ¿Cómo saber qué magnesio debo tomar?; ¿Cuál es el mejor magnesio para las mujeres?
+
+## 29. chocolate negro engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-08
+- **Italiano:** `content/blog/cioccolato-fondente-fa-ingrassare.mdx`
+- **Slug spagnolo:** `chocolate-negro-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **chocolate negro engorda**: ¿Qué chocolate puedo comer si estoy a dieta?; ¿Qué cantidad de chocolate negro puedo comer al día?; ¿Puedo comer chocolate negro si estoy a dieta?; ¿Cómo tomar chocolate negro para bajar de peso?
+  - **chocolate negro beneficios**: ¿Qué pasa si como chocolate negro todos los días?; ¿Cuál es la mejor hora para consumir chocolate negro?; ¿Qué cantidad de chocolate negro se puede comer al día?; ¿Cuántas veces a la semana es recomendable comer chocolate negro?
+
+## 30. el café es malo
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-11
+- **Italiano:** `content/blog/caffe-fa-male.mdx`
+- **Slug spagnolo:** `cafe-es-malo`
+- **Domande Google** (22/12/2026, hl=es):
+  - **el cafe es malo**: ¿Qué pasa si te tomas un café todos los días?; ¿A qué órganos afecta el tomar café?; ¿Cuáles son los beneficios de dejar de tomar café?; ¿Qué es mejor, tomar o no tomar café?
+
+## 31. aceite de oliva engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-15
+- **Italiano:** `content/blog/olio-extravergine-fa-ingrassare.mdx`
+- **Slug spagnolo:** `aceite-de-oliva-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **aceite de oliva engorda**: ¿Cuánto engorda el aceite de oliva?; ¿Qué pasa si consumo aceite de oliva todos los días?; ¿Cómo consumir aceite de oliva para bajar de peso?; ¿Puedo consumir aceite de oliva si estoy a dieta?
+  - **aceite de oliva en ayunas**: ¿Qué pasa si tomo aceite de oliva en ayunas todos los días?; ¿Cuánto tiempo tarda en hacer efecto el aceite de oliva?; ¿Cuáles son las contraindicaciones de tomar aceite de oliva en ayunas?; ¿Qué desinflama el aceite de oliva?
+
+## 32. proteína en polvo es mala
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-18
+- **Italiano:** `content/blog/proteine-in-polvere-fanno-male.mdx`
+- **Slug spagnolo:** `proteina-en-polvo-es-mala`
+- **Domande Google** (22/12/2026, hl=es):
+  - **proteina en polvo es mala**: ¿Cuáles son las consecuencias de consumir proteína en polvo?; ¿Qué tan recomendable es consumir proteína en polvo?; ¿Quién no debe tomar proteína en polvo?; ¿Es malo tomar mucha proteína en polvo?
+  - **proteina en polvo efectos secundarios**: ¿Qué pasa si tomo proteína en polvo todos los días?; ¿Quién no debe tomar proteína en polvo?; ¿Qué contraindicaciones tiene tomar proteína?; ¿Vale la pena tomar proteína en polvo?
+
+## 33. jamón serrano engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-22
+- **Italiano:** `content/blog/prosciutto-crudo-fa-ingrassare.mdx`
+- **Slug spagnolo:** `jamon-serrano-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **jamon serrano engorda**: ¿El jamón serrano es bueno para adelgazar?; ¿Qué jamón puedo comer si estoy a dieta?; ¿Cuánto jamón serrano se puede comer al día?; ¿Cuál es el embutido que más engorda?
+  - **jamon serrano es malo**: ¿Cuántas veces a la semana se puede comer jamón serrano?; ¿Cuál es el peor embutido para la salud?; ¿Qué pasa si comes jamón serrano todos los días?; ¿Qué es más sano, jamón serrano o cocido?
+
+## 34. edulcorantes son malos
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-25
+- **Italiano:** `content/blog/dolcificanti-fanno-male.mdx`
+- **Slug spagnolo:** `edulcorantes-son-malos`
+- **Domande Google** (22/12/2026, hl=es):
+  - **edulcorantes son malos**: ¿Qué tiene de malo el edulcorante?; ¿Qué es peor, el azúcar o los edulcorantes?; ¿Cuál es el edulcorante más sano?; ¿Cuáles son los edulcorantes más perjudiciales?
+  - **edulcorantes cual es el mejor**: ¿Qué edulcorante es el más sano para la salud?; ¿Qué edulcorantes hay que evitar?; ¿Cuál es el endulzante menos dañino para la salud?; ¿Qué es más sano, el eritritol o la stevia?
+
+## 35. las legumbres engordan
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-01
+- **Italiano:** `content/blog/legumi-fanno-ingrassare.mdx`
+- **Slug spagnolo:** `legumbres-engordan`
+- **Domande Google** (22/12/2026, hl=es):
+  - **las legumbres engordan**: ¿Cuál es la mejor legumbre para adelgazar?; ¿Puedo comer legumbres si estoy a dieta?; ¿Qué legumbres engordan más?; ¿Cuáles son 5 alimentos que engordan?
+  - **lentejas todos los dias**: ¿Qué pasa en mi cuerpo si como lentejas todos los días?; ¿Cuántas veces a la semana se puede comer la lenteja?; ¿Qué beneficios tiene comer lentejas a diario?; ¿Cuándo no es recomendable comer lentejas?
+
+## 36. los frutos secos engordan
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-04
+- **Italiano:** `content/blog/mandorle-frutta-secca-quante-al-giorno.mdx`
+- **Slug spagnolo:** `frutos-secos-engordan`
+- **Domande Google** (22/12/2026, hl=es):
+  - **frutos secos engordan**: ¿Qué frutos secos son buenos para bajar de peso?; ¿Qué frutos secos engordan más?; ¿Cuántos frutos secos comer al día para adelgazar?; ¿Cuál es el mejor fruto seco para una dieta?
+  - **cuantas almendras al dia**: ¿Cuál es la mejor hora del día para comer almendras?; ¿Qué pasa si como 100 gramos de almendras al día?; ¿Es recomendable comer 10 almendras al día?; ¿Cuántas almendras son 30 gramos?
+
+## 37. la miel engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-08
+- **Italiano:** `content/blog/miele-fa-ingrassare.mdx`
+- **Slug spagnolo:** `miel-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **la miel engorda**: ¿Cuánto engorda una cucharada de miel?; ¿Qué le pasa a tu cuerpo si comes miel todos los días?; ¿Cómo consumir miel para bajar de peso?; ¿Qué engorda más, azúcar o miel?
+  - **miel o azucar**: ¿Qué es mejor, la miel o el azúcar?; ¿Qué pasa si consumo miel en vez de azúcar?; ¿Qué es más sano, endulzar con azúcar o miel?; ¿Es bueno comer miel todos los días?
+
+## 38. el aguacate engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-18
+- **Italiano:** `content/blog/avocado-fa-ingrassare.mdx`
+- **Slug spagnolo:** `aguacate-engorda`
+- **Domande Google** (22/12/2026, hl=es):
+  - **el aguacate engorda**: ¿Cuánto aguacate puedo comer si estoy a dieta?; ¿Cómo consumir aguacate para bajar de peso?; ¿Qué pasa si me como un aguacate todos los días?; ¿Engorda el abdomen comer aguacates?
+  - **aguacate todos los dias**: ¿Qué pasa si me como un aguacate todos los días?; ¿Cuántas veces a la semana se puede comer aguacate?; ¿A qué hora del día es mejor comer aguacate?; ¿Cuándo no se debe consumir el aguacate?
