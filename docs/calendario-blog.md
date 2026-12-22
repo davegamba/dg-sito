@@ -32,7 +32,7 @@ Stati: `da scrivere` · `in scrittura <AAAA-MM-GG HH:MM>` · `bozza pronta` · `
 | 2027-02-05 | 10 | Olio extravergine | `olio-extravergine-fa-ingrassare` | sì | bozza pronta |
 | 2027-02-09 | 24 | Dolcificanti | `dolcificanti-fanno-male` | sì | bozza pronta |
 | 2027-02-12 | 11 | Pizza | `pizza-a-dieta` | sì | bozza pronta |
-| 2027-02-16 | 25 | Prosciutto crudo | `prosciutto-crudo-fa-ingrassare` | sì | da scrivere |
+| 2027-02-16 | 25 | Prosciutto crudo | `prosciutto-crudo-fa-ingrassare` | sì | bozza pronta |
 | 2027-02-19 | 12 | Legumi | `legumi-fanno-ingrassare` | sì | da scrivere |
 | 2027-02-23 | 26 | Zucchero | `zucchero-fa-male` | sì | da scrivere |
 | 2027-02-26 | 13 | Mandorle e frutta secca | `mandorle-frutta-secca-quante-al-giorno` | sì | da scrivere |

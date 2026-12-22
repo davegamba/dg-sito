@@ -370,7 +370,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 25. Prosciutto crudo
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `prosciutto-crudo-fa-ingrassare`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** prosciutto crudo fa ingrassare; prosciutto crudo a dieta; prosciutto crudo o cotto; prosciutto crudo sale pressione
