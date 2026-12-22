@@ -23,7 +23,8 @@ Modello di tono e struttura: `content/pt/iogurte-grego-beneficios-faz-mal-engord
 ## 0. Prima di tutto
 
 1. `git pull --rebase` (sul repository lavorano anche altre sessioni).
-2. Leggi `docs/coda-pt.md`. Prendi la **prima voce con stato `da fare` che ha già le domande
+2. Leggi `docs/coda-pt.md`. **Prima di tutto cerca una bozza da far uscire** (sezione 0a).
+   Solo se non ce n'è una valida oggi, prendi la **prima voce con stato `da fare` che ha già le domande
    di Google** (riga `- **Domande Google** (<data>, hl=..):` con l'elenco).
    - Mai un'uscita saltata: se nessuna voce `da fare` ha le domande, prendi comunque la prima
      `da fare` e segui il ripiego della sezione 1. Scrivilo nella mail.
@@ -35,9 +36,27 @@ Modello di tono e struttura: `content/pt/iogurte-grego-beneficios-faz-mal-engord
    articoli già pubblicati in `content/pt/` per tono e formato.
 4. Leggi `AGENTS.md`: questa è una versione di Next.js diversa da quella che conosci.
 
+## 0a. Bozze già pronte (scritte in anticipo il 23/12/2026)
+
+Alcune voci hanno stato `bozza pronta` e una `Data uscita`. L'articolo esiste già in
+`content/pt/<slug>.mdx` con `published: false`: **non si riscrive**.
+
+Prendi la bozza con la `Data uscita` più vecchia tra quelle con data **uguale o precedente a oggi**
+e con la **gemella italiana già uscita** (nel file `content/blog/<slug-it>.mdx`: `published: true` e
+`date` non futura). Una sola per esecuzione, anche se ce ne sono due arretrate. Poi:
+1. nel file portoghese: `published: true` e `date:` di oggi;
+2. `pt: "<slug-pt>"` nella riga del gruppo in `PAIRS` di `lib/translations.ts` (sezione 4). Se la riga
+   con quell'italiano non esiste ancora, creala. Mai prima del giorno di uscita;
+3. se l'italiano o lo spagnolo sono stati corretti dopo il 23/12/2026 (`git log` sui file), riporta la correzione;
+4. build e controlli (sezione 5), pubblicazione (sezione 6), mail (sezione 7). Salta le sezioni 1-3.
+
+Se la gemella italiana non è ancora uscita, lascia la bozza com'è, scrivilo nella mail e prova la
+bozza successiva con data valida. Nessuna bozza valida → prima voce `da fare`, come al solito.
+Mai far uscire una bozza prima della sua data. Stato `fermo` = Dave ha bloccato l'uscita: non toccarla.
+
 ## 0b. Coda che si riempie da sola
 
-Dopo aver scelto la voce del giorno, conta le altre voci `da fare` in `docs/coda-pt.md`.
+Dopo aver scelto la voce del giorno, conta le altre voci `da fare` **e `bozza pronta`** in `docs/coda-pt.md`.
 **Se sono meno di 3**, aggiungi in fondo alla coda **4 voci nuove**, scelte dall'alto di `docs/classifica-it.json` (articoli italiani in ordine di clic e impressioni, aggiornata ogni lunedì dal Mac di Dave), **prendendo prima quelli già pubblicati in spagnolo** (in `lib/translations.ts` hanno `es:` ma non `pt:`): il portoghese parte dall'italiano e dallo spagnolo già controllato. Solo se non ne restano, prendi anche articoli senza versione spagnola (allora parti solo dall'italiano).
 
 Salta un articolo se:

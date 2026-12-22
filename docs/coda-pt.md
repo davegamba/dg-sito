@@ -3,7 +3,7 @@
 Uno a settimana (mercoledì, dal 11/11/2026), dall'alto in basso. La skill `articolo-pt` prende la prima
 voce `da fare` e la aggiorna nello stesso commit dell'articolo.
 
-Stati: `da fare` · `fatto AAAA-MM-GG` · `saltato AAAA-MM-GG: motivo`.
+Stati: `da fare` · `bozza pronta` (articolo già scritto e nascosto, esce alla `Data uscita`) · `fermo` · `fatto AAAA-MM-GG` · `saltato AAAA-MM-GG: motivo`.
 Le domande di Google sono raccolte in anticipo dal Mac di Dave (`hl=pt-BR&gl=br`, routine
 `domande-google-giornaliere`) e copiate qui così come le scrive la gente. Ordine approvato da Dave il 10/11/2026.
 
@@ -99,7 +99,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **café da manhã para emagrecer**: Qual é o melhor café da manhã para quem quer perder peso?; O que devo comer para perder 10 kg?; Tem como perder 5 kg em 1 semana?; O que acelera a perda de peso?
 
 ## 7. proteínas e rins
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2026-12-23
 - **Italiano:** `content/blog/proteine-fanno-male-ai-reni.mdx`
 - **Spagnolo:** `content/es/proteinas-danan-rinones.mdx`
 - **Slug portoghese proposto:** `proteina-faz-mal-para-os-rins`
@@ -112,7 +113,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **proteína e creatinina**: Qual o valor normal da proteína e creatina?; Qual o valor normal da relação proteína-creatinina?; Qual o valor da creatinina é preocupante?; Qual é o nível normal de proteína na urina e creatinina?
 
 ## 8. colágeno
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2026-12-30
 - **Italiano:** `content/blog/integratori-collagene.mdx`
 - **Spagnolo:** `content/es/colageno-para-que-sirve.mdx`
 - **Slug portoghese proposto:** `colageno-para-que-serve`
@@ -163,7 +165,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **kefir de leite ou de água**: Qual o melhor kefir de leite ou kefir de água?; É saudável comer kefir todos os dias?; O kefir pode causar inchaço na barriga?; Qual o tempo máximo que o kefir pode ficar no leite?
 
 ## 12. atum em lata
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-27
 - **Italiano:** `content/blog/tonno-in-scatola-fa-male.mdx`
 - **Spagnolo:** quando sarà pubblicato (`content/es/atun-en-lata-es-malo.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `atum-em-lata-faz-mal`
@@ -175,7 +178,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **atum ao natural ou no óleo**: Qual é o tipo de atum mais saudável?; Qual a melhor forma de consumir atum?; O atum ralado ao natural é saudável?; Quantas vezes por semana é bom comer atum?
 
 ## 13. quanta proteína por dia
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-03
 - **Italiano:** `content/blog/quante-proteine-al-giorno.mdx`
 - **Spagnolo:** quando sarà pubblicato (`content/es/cuantas-proteinas-al-dia.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `quanta-proteina-por-dia`
@@ -188,7 +192,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Note:** nell'articolo `proteina-faz-mal-para-os-rins` c'è già il calcolo g/kg: link e non ripetizione. Mai prescrizioni al singolo lettore.
 
 ## 14. creatina para mulheres
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-10
 - **Italiano:** `content/blog/creatina-donne.mdx`
 - **Spagnolo:** quando sarà pubblicato (`content/es/creatina-mujeres.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `creatina-para-mulheres`
@@ -201,7 +206,8 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Note:** link a `/pt/creatina-para-que-serve`.
 
 ## 15. pasta de amendoim
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-17
 - **Italiano:** `content/blog/burro-di-arachidi-fa-ingrassare.mdx`
 - **Spagnolo:** quando sarà pubblicato (`content/es/mantequilla-de-cacahuete-engorda.mdx`); se non esiste ancora, parti solo dall'italiano
 - **Slug portoghese proposto:** `pasta-de-amendoim-engorda`
