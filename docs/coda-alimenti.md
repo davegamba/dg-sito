@@ -200,7 +200,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 14. Avocado
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `avocado-fa-ingrassare`
 - **Ricerche:** l'avocado fa ingrassare; avocado a dieta; avocado controindicazioni; mezzo avocado al giorno
 - **Domande Google** (18/12/2026, hl=it):
