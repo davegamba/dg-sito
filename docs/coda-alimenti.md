@@ -185,7 +185,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 13. Mandorle e frutta secca
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `mandorle-frutta-secca-quante-al-giorno`
 - **Note:** includi i pistacchi ("pistacchi fanno ingrassare": salati, tostati, quanti al giorno), deciso il 22/12/2026.
 - **Ricerche:** quante mandorle al giorno; la frutta secca fa ingrassare; mandorle controindicazioni; frutta secca a dieta
