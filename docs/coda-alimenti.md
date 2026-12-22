@@ -290,12 +290,16 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 20. Magnesio
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `magnesio-a-cosa-serve`
 - **Pagina hub:** no · **Categoria:** Nutrizione
 - **Ricerche:** magnesio a cosa serve; magnesio quando prenderlo; integratori magnesio e potassio; carenza di magnesio sintomi
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **magnesio a cosa serve**: Chi non deve assumere il magnesio?; Come si fa a capire se ti manca il magnesio?; Qual è l'alimento più ricco di magnesio?; Quando è consigliato prendere il magnesio?
+  - **magnesio quando prenderlo**: Quando non si deve assumere magnesio?; Cosa non assumere insieme al magnesio?; Come capire se hai bisogno di magnesio?; Quando prendere il magnesio, mattina o la sera?
+  - **integratori magnesio e potassio**: Quando è consigliato prendere magnesio e potassio?; A cosa servono gli integratori di magnesio e potassio?; Chi non deve assumere magnesio e potassio?; Quali sono i sintomi di una carenza di magnesio e potassio?
+  - **carenza di magnesio sintomi**: Qual è il cibo più ricco di magnesio?; Cosa fa calare il magnesio?; Come far salire il magnesio?; Cosa può provocare la mancanza di magnesio e potassio?
+- **Copertina:** pronta
 - **Prompt copertina:** Foods rich in magnesium on a kitchen counter: a bowl of pumpkin seeds, almonds, spinach leaves, a banana and dark chocolate squares, with a glass of water. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Integratore: link a quali-integratori-prendere, come-dormire-meglio, fibre o alimenti vicini. Dosi: limiti EFSA, niente prescrizioni al lettore, rimando al medico per farmaci e reni.
 
