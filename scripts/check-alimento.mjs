@@ -2,17 +2,27 @@
 // Controlli automatici su un articolo italiano della coda alimenti, DOPO `npx next build`.
 // Se un controllo fallisce l'articolo NON si pubblica (exit code 1).
 //
-// Uso: node scripts/check-alimento.mjs <slug>
+// Uso: node scripts/check-alimento.mjs <slug> [--bozza] [--no-hub]
+//   --bozza   articolo scritto in anticipo (piano del 22/12/2026): non controlla la
+//             riga nella pagina hub, che si aggiunge solo il giorno dell'uscita, né
+//             `published` (per la prova la bozza è visibile solo sul Mac, poi torna
+//             `published: false` prima del commit: vedi docs/scrivi-bozza.md)
+//   --no-hub  articolo che non parla di un alimento (integratori, allenamento, dieta):
+//             niente riga "→ Tutti gli alimenti" e niente pagina hub
 //
-// Usato dalla routine del martedì (skill articolo-alimento).
+// Usato dalla routine di pubblicazione (skill articolo-alimento) e dalla routine
+// che scrive le bozze (docs/scrivi-bozza.md).
 // Regole: .claude/skills/articolo-alimento/SKILL.md
 
 import fs from "node:fs";
 import path from "node:path";
 
-const slug = process.argv[2];
+const args = process.argv.slice(2);
+const slug = args.find((a) => !a.startsWith("--"));
+const BOZZA = args.includes("--bozza");
+const NO_HUB = args.includes("--no-hub");
 if (!slug) {
-  console.error("Uso: node scripts/check-alimento.mjs <slug>");
+  console.error("Uso: node scripts/check-alimento.mjs <slug> [--bozza] [--no-hub]");
   process.exit(2);
 }
 
@@ -49,8 +59,8 @@ const image = fm.match(/^image:\s*(\S+)/m)?.[1] ?? "";
 if (!image.startsWith("/images/blog/")) fail("copertina mancante o esterna");
 else if (!fs.existsSync(path.join(root, "public", image))) fail(`il file della copertina non esiste: public${image}`);
 if (!/^imageAi:\s*true/m.test(fm)) fail("manca imageAi: true (copertina generata con AI)");
-if (!/^published:\s*true/m.test(fm)) fail("published non è true");
-if (!/^category:\s*Nutrizione/m.test(fm)) warn("categoria diversa da Nutrizione");
+if (!BOZZA && !/^published:\s*true/m.test(fm)) fail("published non è true");
+if (!NO_HUB && !/^category:\s*Nutrizione/m.test(fm)) warn("categoria diversa da Nutrizione");
 
 // --- Contenuto ---
 for (const line of mdx.split("\n")) {
@@ -66,23 +76,32 @@ if (!/^## FAQ/m.test(mdx)) fail('manca la sezione "## FAQ: Domande Frequenti"');
 if (!/^## Riferimenti Scientifici/m.test(mdx)) fail('manca "## Riferimenti Scientifici"');
 if (!/\*\*Sali di livello,\*\*/.test(mdx) || !/\*\*Dave\.\*\*/.test(mdx)) fail('manca la firma "Sali di livello, Dave."');
 if (!/<ClubCta \/>/.test(mdx)) fail("manca <ClubCta />");
-if (!mdx.includes(`](/blog/${HUB})`)) fail('manca la riga "→ Tutti gli alimenti:" verso la pagina hub');
+if (!NO_HUB && !mdx.includes(`](/blog/${HUB})`)) fail('manca la riga "→ Tutti gli alimenti:" verso la pagina hub');
 const tables = (mdx.match(/^\|.*\|\s*\n\|[-| :]+\|/gm) || []).length;
 if (tables < 2) fail(`solo ${tables} tabelle (minimo 2)`);
 const lists = (mdx.match(/(^|\n)\n(\s*[-*] |\d+\. )/g) || []).length;
 if (lists < 3) warn(`poche liste (${lists}), il minimo è 3`);
 
-// Link interni /blog/ esistenti
+// Link interni /blog/: devono esistere ED essere già pubblicati (mai link verso bozze)
+const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
 for (const m of mdx.matchAll(/\]\(\/blog\/([^)#\s]+)/g)) {
-  if (!fs.existsSync(path.join(root, "content/blog", `${m[1]}.mdx`))) fail(`link a /blog/${m[1]} che non esiste`);
+  const t = path.join(root, "content/blog", `${m[1]}.mdx`);
+  if (!fs.existsSync(t)) { fail(`link a /blog/${m[1]} che non esiste`); continue; }
+  const tfm = fs.readFileSync(t, "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  const tdate = tfm.match(/^date:\s*["']?([0-9-]{10})/m)?.[1];
+  const nascosto = /^published:\s*false/m.test(tfm) || (tdate && new Date(tdate) > oggi);
+  if (nascosto && m[1] !== slug) fail(`link a /blog/${m[1]} che è ancora una bozza o ha una data futura`);
 }
 
-// --- Pagina hub aggiornata ---
+// --- Pagina hub aggiornata (solo il giorno dell'uscita, solo per gli alimenti) ---
+if (!BOZZA && !NO_HUB) hubCheck();
+function hubCheck() {
 if (!hub.includes(`](/blog/${slug})`)) fail("la pagina hub non ha il link a questo articolo (tabella e risposta breve)");
 const hubTitleN = Number(hub.match(/^title:.*?(\d+) Alimenti/m)?.[1] ?? 0);
 const hubRows = (hub.split("## La Tabella")[1]?.split("\n---")[0].match(/^\| \[/gm) || []).length;
 if (!hubTitleN) fail('titolo della pagina hub senza "N Alimenti"');
 else if (hubTitleN !== hubRows) fail(`il titolo della pagina hub dice ${hubTitleN} alimenti ma la tabella ne ha ${hubRows}`);
+}
 
 // --- Pagina compilata (HTML) ---
 const url = `${BASE}/blog/${slug}`;

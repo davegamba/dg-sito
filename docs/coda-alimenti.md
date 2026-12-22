@@ -1,4 +1,4 @@
-# Coda articoli alimenti (1 a settimana, martedì)
+# Coda articoli alimenti (2 a settimana, martedì e venerdì, dal 22/12/2026)
 
 Decisa il 06/12/2026, automazione approvata da Dave lo stesso giorno. Ordine dall'alto in basso.
 
@@ -6,7 +6,9 @@ Decisa il 06/12/2026, automazione approvata da Dave lo stesso giorno. Ordine dal
 - **Mac di Dave** (routine locale `domande-google-giornaliere`, punto 7d, ogni mattina): per le prime voci senza domande raccoglie le domande Google (`hl=it&gl=it`) e genera la copertina con `bash strumenti/copertina_alimento.sh <slug> "<prompt copertina>"`. Max 2 voci per giro.
 - **Cloud** (routine "Blog IT: alimento del martedì", skill `.claude/skills/articolo-alimento/`): ogni martedì 9:00 scrive e pubblica la prima voce `da fare` che ha domande e copertina, aggiorna la pagina hub e questa coda nello stesso commit, manda la mail.
 
-Stati: `da fare` · `fatto AAAA-MM-GG` · `saltato AAAA-MM-GG: motivo`. Copertina: `da fare` · `pronta` (file in `public/images/blog/<slug>-davegamba.jpeg`).
+**Dal 22/12/2026 (deciso da Dave):** gli articoli si scrivono in anticipo come bozze nascoste e si pubblicano il martedì e il venerdì secondo `docs/calendario-blog.md`. La voce passa a `bozza pronta` quando la bozza è salvata. Le voci 17-28 sono temi nuovi: quelle segnate `Pagina hub: no` (integratori, allenamento, dieta) non vanno nella pagina hub degli alimenti.
+
+Stati: `da fare` · `bozza pronta` · `fatto AAAA-MM-GG` · `saltato AAAA-MM-GG: motivo`. Copertina: `da fare` · `pronta` (file in `public/images/blog/<slug>-davegamba.jpeg`).
 
 Come è nata la classifica: varianti di dubbio nell'autocompletamento Google (fa male, fa ingrassare, controindicazioni, tutti i giorni, la sera, a dieta) + Search Console (skyr già visibile con la pagina dello yogurt) + stagione (a gennaio si cerca "a dieta"). Volumi esatti non verificati: Trends e Ahrefs erano bloccati il 06/12.
 
@@ -185,6 +187,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ## 13. Mandorle e frutta secca
 - **Stato:** da fare
 - **Slug:** `mandorle-frutta-secca-quante-al-giorno`
+- **Note:** includi i pistacchi ("pistacchi fanno ingrassare": salati, tostati, quanti al giorno), deciso il 22/12/2026.
 - **Ricerche:** quante mandorle al giorno; la frutta secca fa ingrassare; mandorle controindicazioni; frutta secca a dieta
 - **Domande Google** (18/12/2026, hl=it):
   - **quante mandorle al giorno**: Cosa fanno 10 mandorle al giorno?; Qual è il momento migliore per mangiare le mandorle?; Cosa è meglio mangiare, mandorle o noci?; Cosa comporta mangiare mandorle tutti i giorni?
@@ -235,3 +238,147 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
   - **mozzarella a dieta**: Quando si è a dieta si può mangiare la mozzarella?; Quante mozzarelle si possono mangiare a dieta?; Con cosa si può mangiare la mozzarella quando si è a dieta?; Quale mozzarella non fa ingrassare?
 - **Copertina:** pronta
 - **Prompt copertina:** A fresh mozzarella ball torn open on a plate with cherry tomatoes and basil, caprese style, on a linen tablecloth. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+
+---
+
+## 17. Dieta dopo le feste
+- **Stato:** da fare
+- **Slug:** `dieta-dopo-le-feste`
+- **Pagina hub:** no · **Categoria:** Dimagrimento
+- **Ricerche:** dieta dopo le feste; dieta dopo le feste menù settimanale; come smaltire le abbuffate delle feste; quanti chili si prendono a natale
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A simple balanced lunch on a light wooden table: grilled chicken, a big mixed salad and a slice of wholegrain bread, with a glass of water, in a bright kitchen with leftover festive decorations softly blurred in the background. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Pagina di gennaio: si aggancia a Restart (iscrizioni dall'1/1 nel Club). Link a sgarro-abbuffata, dieta-detox, come-non-ingrassare-a-natale, deficit-calorico. Niente detox, niente digiuni punitivi. Esce SUBITO appena scritta (non aspetta martedì o venerdì).
+
+---
+
+## 18. Camminare per dimagrire
+- **Stato:** da fare
+- **Slug:** `camminare-per-dimagrire`
+- **Pagina hub:** no · **Categoria:** Dimagrimento
+- **Ricerche:** camminare per dimagrire; camminare per dimagrire quanto; camminare per dimagrire la pancia; camminare per dimagrire programma
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A woman and a man in their forties walking briskly on a tree-lined city path in the morning, sportswear, seen from the side, mid stride. Realistic editorial lifestyle photography, 16:9, natural light, warm tones with a subtle turquoise accent. No text, no logos, no labels, no brand marks, no readable writing.
+- **Note:** Diverso da quanti-passi-al-giorno (numero di passi) e camminata-giapponese (un metodo): qui quanto camminare, a che ritmo e un programma. Link a entrambi, a deficit-calorico e al Club.
+
+---
+
+## 19. Vino
+- **Stato:** da fare
+- **Slug:** `vino-fa-ingrassare`
+- **Pagina hub:** sì · **Categoria:** Nutrizione
+- **Ricerche:** vino fa ingrassare; il vino fa ingrassare la pancia; vino rosso o bianco calorie; bere vino a dieta
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Two glasses of red and white wine on a dinner table next to a plate of grilled fish and vegetables, evening light. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Su alcol e salute: nessuna dose 'che fa bene' (posizione OMS). Mai incoraggiare a bere.
+
+---
+
+## 20. Magnesio
+- **Stato:** da fare
+- **Slug:** `magnesio-a-cosa-serve`
+- **Pagina hub:** no · **Categoria:** Nutrizione
+- **Ricerche:** magnesio a cosa serve; magnesio quando prenderlo; integratori magnesio e potassio; carenza di magnesio sintomi
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Foods rich in magnesium on a kitchen counter: a bowl of pumpkin seeds, almonds, spinach leaves, a banana and dark chocolate squares, with a glass of water. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Integratore: link a quali-integratori-prendere, come-dormire-meglio, fibre o alimenti vicini. Dosi: limiti EFSA, niente prescrizioni al lettore, rimando al medico per farmaci e reni.
+
+---
+
+## 21. Birra
+- **Stato:** da fare
+- **Slug:** `birra-fa-ingrassare`
+- **Pagina hub:** sì · **Categoria:** Nutrizione
+- **Ricerche:** birra fa ingrassare; la birra fa ingrassare la pancia; birra analcolica fa ingrassare; birra a dieta
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A glass of beer with foam on a wooden pub table next to a small bowl of olives, warm evening light. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** La 'pancia da birra': cosa dicono gli studi davvero. Birra analcolica a confronto. Mai incoraggiare a bere.
+
+---
+
+## 22. Proteine in polvere
+- **Stato:** da fare
+- **Slug:** `proteine-in-polvere-fanno-male`
+- **Pagina hub:** no · **Categoria:** Nutrizione
+- **Ricerche:** proteine in polvere fanno male; proteine in polvere fanno male ai reni; proteine in polvere a cosa servono; proteine in polvere per dimagrire
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A plain unbranded shaker with a protein shake next to a scoop of powder, a banana and a bowl of oats on a kitchen counter. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Non ripetere proteine-fanno-male-ai-reni: lì il tema reni è già trattato, qui un paragrafo e il link. Link a quante-proteine-al-giorno, creatina-a-cosa-serve, quali-integratori-prendere. Nessun marchio.
+
+---
+
+## 23. Caffè
+- **Stato:** da fare
+- **Slug:** `caffe-fa-male`
+- **Pagina hub:** sì · **Categoria:** Nutrizione
+- **Ricerche:** caffè fa male; quanti caffè al giorno; caffè fa male al fegato; caffè a stomaco vuoto
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** An Italian espresso cup on a saucer with a moka pot on a marble kitchen counter, morning light. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Limiti di caffeina EFSA (adulti, gravidanza). Rimando al medico per pressione, aritmie, gravidanza.
+
+---
+
+## 24. Dolcificanti
+- **Stato:** da fare
+- **Slug:** `dolcificanti-fanno-male`
+- **Pagina hub:** sì · **Categoria:** Nutrizione
+- **Ricerche:** dolcificanti fanno male; aspartame fa male; dolcificanti fanno ingrassare; stevia o zucchero
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A cup of coffee with small bowls of white sugar, stevia leaves and plain sweetener tablets beside it on a light table. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Aspartame: classificazione IARC 2023 e dose giornaliera accettabile JECFA/EFSA, spiegate senza allarmismi. Eritritolo: studi recenti con i loro limiti.
+
+---
+
+## 25. Prosciutto crudo
+- **Stato:** da fare
+- **Slug:** `prosciutto-crudo-fa-ingrassare`
+- **Pagina hub:** sì · **Categoria:** Nutrizione
+- **Ricerche:** prosciutto crudo fa ingrassare; prosciutto crudo a dieta; prosciutto crudo o cotto; prosciutto crudo sale pressione
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Thin slices of prosciutto crudo on a wooden board with melon slices and a few breadsticks. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Carni lavorate: classificazione IARC gruppo 1, spiegata in proporzione. Sale e pressione.
+
+---
+
+## 26. Zucchero
+- **Stato:** da fare
+- **Slug:** `zucchero-fa-male`
+- **Pagina hub:** sì · **Categoria:** Nutrizione
+- **Ricerche:** zucchero fa male; quanto zucchero al giorno; zucchero fa male al fegato; smettere di mangiare zucchero
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** A spoon of white sugar over a cup of coffee next to a bowl of sugar cubes and a few strawberries. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Zuccheri liberi: soglia OMS 10% e 5%. Differenza tra zucchero aggiunto e zucchero della frutta (link a frutta-fa-ingrassare se già uscito).
+
+---
+
+## 27. Bresaola
+- **Stato:** da fare
+- **Slug:** `bresaola-fa-ingrassare`
+- **Pagina hub:** sì · **Categoria:** Nutrizione
+- **Ricerche:** bresaola fa ingrassare; bresaola a dieta; bresaola sale; bresaola proteine
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Thin slices of bresaola on a plate with rocket, shaved parmesan and a lemon wedge, carpaccio style. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Molte proteine e poco grasso, ma sale e carne lavorata: tutte e due le facce.
+
+---
+
+## 28. Gelato
+- **Stato:** da fare
+- **Slug:** `gelato-fa-ingrassare`
+- **Pagina hub:** sì · **Categoria:** Nutrizione
+- **Ricerche:** gelato fa ingrassare; gelato la sera; gelato a dieta; gelato calorie
+- **Domande Google:** (da raccogliere dal Mac)
+- **Copertina:** da fare
+- **Prompt copertina:** Two scoops of artisanal gelato, pistachio and lemon, in a small cup on a café table. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
+- **Note:** Gelato artigianale vs industriale, frutta vs creme. Nessun marchio.
