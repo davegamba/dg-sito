@@ -209,7 +209,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Note:** nell'articolo `proteinas-danan-rinones` c'è già il calcolo g/kg: link e non ripetizione. Mai prescrizioni al singolo lettore.
 
 ## 16. creatina mujeres
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2026-12-24
 - **Italiano:** `content/blog/creatina-donne.mdx`
 - **Slug spagnolo proposto:** `creatina-mujeres`
 - **Ricerche:** creatina mujeres; creatina mujeres beneficios; creatina menopausia; creatina mujeres engorda
@@ -221,7 +222,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Note:** link a `/es/creatina-para-que-sirve`.
 
 ## 17. mantequilla de cacahuete
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2026-12-28
 - **Italiano:** `content/blog/burro-di-arachidi-fa-ingrassare.mdx`
 - **Slug spagnolo proposto:** `mantequilla-de-cacahuete-engorda`
 - **Ricerche:** mantequilla de cacahuete engorda; mantequilla de cacahuete es mala; mantequilla de cacahuete colesterol; mantequilla de cacahuete cuál elegir
@@ -233,7 +235,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Note:** in Spagna "mantequilla de cacahuete", in America Latina anche "mantequilla de maní": spiegalo una volta.
 
 ## 18. requesón
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2026-12-31
 - **Italiano:** `content/blog/ricotta-fa-ingrassare.mdx`
 - **Slug spagnolo proposto:** `requeson-engorda`
 - **Ricerche:** requesón engorda; requesón o queso fresco; requesón colesterol; requesón para adelgazar
@@ -245,7 +248,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Note:** verifica con le domande se in Spagna/LatAm la gente cerca "requesón", "ricota" o "cuajada"; scegli il termine più cercato.
 
 ## 19. queso cottage
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-04
 - **Italiano:** `content/blog/fiocchi-di-latte-fanno-male.mdx`
 - **Slug spagnolo proposto:** `queso-cottage-es-malo`
 - **Ricerche:** queso cottage es malo; queso cottage engorda; queso cottage beneficios; queso cottage o yogur griego
@@ -256,7 +260,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
   - **queso cottage o yogur griego**: ¿Qué es mejor, el yogur griego o el queso cottage?; ¿Es bueno comer queso cottage todos los días?; ¿Qué queso reemplaza el queso cottage?; ¿Cómo se le llama al queso cottage en España?
 
 ## 20. queso parmesano
-- **Stato:** da fare
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-01-07
 - **Italiano:** `content/blog/parmigiano-colesterolo.mdx`
 - **Slug spagnolo proposto:** `queso-parmesano-colesterol`
 - **Ricerche:** queso parmesano colesterol; queso parmesano engorda; queso parmesano lactosa; queso parmesano todos los días
