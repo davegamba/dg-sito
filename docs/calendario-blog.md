@@ -23,7 +23,7 @@ Stati: `da scrivere` · `in scrittura <AAAA-MM-GG HH:MM>` · `bozza pronta` · `
 | 2027-01-05 | 19 | Vino | `vino-fa-ingrassare` | sì | bozza pronta |
 | 2027-01-08 | 6 | Riso | `riso-fa-ingrassare` | sì | bozza pronta |
 | 2027-01-12 | 20 | Magnesio | `magnesio-a-cosa-serve` | no | bozza pronta |
-| 2027-01-15 | 7 | Banana | `banana-fa-ingrassare` | sì | da scrivere |
+| 2027-01-15 | 7 | Banana | `banana-fa-ingrassare` | sì | bozza pronta |
 | 2027-01-19 | 21 | Birra | `birra-fa-ingrassare` | sì | da scrivere |
 | 2027-01-22 | 8 | Avena | `avena-fa-ingrassare` | sì | da scrivere |
 | 2027-01-26 | 22 | Proteine in polvere | `proteine-in-polvere-fanno-male` | no | da scrivere |

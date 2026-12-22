@@ -101,7 +101,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 7. Banana
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `banana-fa-ingrassare`
 - **Ricerche:** la banana fa ingrassare; banana a dieta si o no; banana prima dell'allenamento; banana controindicazioni
 - **Domande Google** (11/12/2026, hl=it):
