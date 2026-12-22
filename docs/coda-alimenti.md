@@ -115,7 +115,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 8. Avena
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `avena-fa-ingrassare`
 - **Ricerche:** l'avena fa ingrassare; fiocchi d'avena a colazione; avena controindicazioni; quanta avena al giorno
 - **Domande Google** (12/12/2026, hl=it):
