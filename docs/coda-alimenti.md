@@ -171,7 +171,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 12. Legumi
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `legumi-fanno-ingrassare`
 - **Ricerche:** i legumi fanno ingrassare; legumi a cena; legumi quante volte a settimana; legumi gonfiore
 - **Domande Google** (16/12/2026, hl=it):
@@ -390,8 +390,12 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Slug:** `zucchero-fa-male`
 - **Pagina hub:** sì · **Categoria:** Nutrizione
 - **Ricerche:** zucchero fa male; quanto zucchero al giorno; zucchero fa male al fegato; smettere di mangiare zucchero
-- **Domande Google:** (da raccogliere dal Mac)
-- **Copertina:** da fare
+- **Domande Google** (22/12/2026, hl=it):
+  - **zucchero fa male**: Quali sono i danni dello zucchero?; Quanto zucchero al giorno non fa male?; Cosa succede al corpo se elimino lo zucchero?; Quali sono i segnali che stai assumendo troppi zuccheri?
+  - **quanto zucchero al giorno**: Quanto zucchero al giorno non fa male?; Quanto zucchero c'è in 100 grammi di pasta?; Quali sono i segnali che stai assumendo troppi zuccheri?; Quanti cucchiaini di zucchero si possono mangiare in un giorno?
+  - **zucchero fa male al fegato**: Qual è la cosa che fa più male al fegato?; Le patate lesse sono dannose per il fegato?; Quali dolci non fanno male al fegato?; Cosa mangiare per risanare il fegato?
+  - **smettere di mangiare zucchero**: Cosa succede al corpo se si smette di mangiare zucchero?; Quanti kg si perdono togliendo lo zucchero?; Cosa succede dopo 30 giorni senza zucchero?; Quanto tempo ci mette il corpo a smaltire lo zucchero?
+- **Copertina:** pronta
 - **Prompt copertina:** A spoon of white sugar over a cup of coffee next to a bowl of sugar cubes and a few strawberries. Realistic editorial food photography, 16:9, natural window light, warm tones with a subtle turquoise accent in the props or background. No text, no logos, no labels, no brand marks, no packaging writing.
 - **Note:** Zuccheri liberi: soglia OMS 10% e 5%. Differenza tra zucchero aggiunto e zucchero della frutta (link a frutta-fa-ingrassare se già uscito).
 
