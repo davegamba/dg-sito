@@ -73,7 +73,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 5. Frutta
-- **Stato:** da fare
+- **Stato:** bozza pronta
 - **Slug:** `frutta-fa-ingrassare`
 - **Ricerche:** la frutta fa ingrassare; frutta la sera fa ingrassare; quale frutta a dieta; frutta dopo i pasti
 - **Domande Google** (10/12/2026, hl=it):
@@ -262,7 +262,11 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 - **Slug:** `camminare-per-dimagrire`
 - **Pagina hub:** no · **Categoria:** Dimagrimento
 - **Ricerche:** camminare per dimagrire; camminare per dimagrire quanto; camminare per dimagrire la pancia; camminare per dimagrire programma
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (22/12/2026, hl=it):
+  - **camminare per dimagrire**: Quanto tempo si deve camminare per dimagrire?; Quando si iniziano a vedere i risultati della camminata?; Quanto devo camminare per perdere 1 kg a settimana?; Quanti kg si perdono camminando tutti i giorni?
+  - **camminare per dimagrire quanto**: Quanto camminare per perdere 1 kg a settimana?; È possibile perdere 2 kg in un mese camminando?; Quanti minuti di camminata fare al giorno per dimagrire?; Quanti kg si perdono camminando 30 minuti al giorno?
+  - **camminare per dimagrire la pancia**: Camminare fa sgonfiare la pancia?; Quanti minuti bisogna camminare al giorno per avere la pancia piatta?; Camminare 3 volte a settimana aiuta a dimagrire?; Quanti minuti al giorno si deve camminare per dimagrire?
+  - **camminare per dimagrire programma**: Quanti minuti di camminata fare al giorno per dimagrire?; Quanto tempo ci vuole per perdere peso con la camminata?; Quanto devo camminare per perdere 1 kg al mese?; Quanto bisogna camminare al giorno per perdere 5 kg?
 - **Copertina:** da fare
 - **Prompt copertina:** A woman and a man in their forties walking briskly on a tree-lined city path in the morning, sportswear, seen from the side, mid stride. Realistic editorial lifestyle photography, 16:9, natural light, warm tones with a subtle turquoise accent. No text, no logos, no labels, no brand marks, no readable writing.
 - **Note:** Diverso da quanti-passi-al-giorno (numero di passi) e camminata-giapponese (un metodo): qui quanto camminare, a che ritmo e un programma. Link a entrambi, a deficit-calorico e al Club.
