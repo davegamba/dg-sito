@@ -45,7 +45,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 3. Skyr
-- **Stato:** da fare
+- **Stato:** fatto 2026-12-22 · https://www.davegamba.com/blog/skyr-cos-e
 - **Slug:** `skyr-cos-e`
 - **Ricerche:** skyr cos'è; skyr o yogurt greco; skyr fa ingrassare; skyr controindicazioni
 - **Domande Google** (07/12/2026, hl=it):
