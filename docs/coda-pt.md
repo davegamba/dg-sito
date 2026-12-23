@@ -221,3 +221,73 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **pasta de amendoim colesterol**: Quem tem colesterol alto pode comer pasta de amendoim?; É saudável comer pasta de amendoim todos os dias?; Qual o maior vilão do colesterol?; A banana faz mal para triglicerídeos altos?
   - **qual pasta de amendoim escolher**: Qual a pasta de amendoim mais recomendada?; Quais são as melhores marcas de pasta de amendoim saudável?; Como escolher uma pasta de amendoim?; É saudável comer pasta de amendoim todos os dias?
 - **Note:** in Brasile "pasta de amendoim" (a volte "manteiga de amendoim"): scegli il termine più cercato.
+
+## 16. batata engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-02-24
+- **Italiano:** `content/blog/patate-fanno-ingrassare.mdx`
+- **Portoghese:** `content/pt/batata-engorda.mdx`
+- **Slug portoghese proposto:** `batata-engorda`
+- **Ricerche:** batata engorda; batata inglesa ou batata doce; batata cozida calorias; batata à noite engorda
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
+
+## 17. arroz engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-03
+- **Italiano:** `content/blog/riso-fa-ingrassare.mdx`
+- **Portoghese:** `content/pt/arroz-engorda.mdx`
+- **Slug portoghese proposto:** `arroz-engorda`
+- **Ricerche:** arroz engorda; arroz e feijão engorda; arroz branco ou integral; arroz à noite engorda
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
+
+## 18. banana engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-10
+- **Italiano:** `content/blog/banana-fa-ingrassare.mdx`
+- **Portoghese:** `content/pt/banana-engorda.mdx`
+- **Slug portoghese proposto:** `banana-engorda`
+- **Ricerche:** banana engorda; banana à noite engorda; quantas bananas por dia; banana com aveia engorda
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
+
+## 19. cerveja engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-24
+- **Italiano:** `content/blog/birra-fa-ingrassare.mdx`
+- **Portoghese:** `content/pt/cerveja-engorda.mdx`
+- **Slug portoghese proposto:** `cerveja-engorda`
+- **Ricerche:** cerveja engorda; barriga de cerveja; cerveja sem álcool engorda; quantas calorias tem uma lata de cerveja
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
+
+## 20. magnésio para que serve
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-31
+- **Italiano:** `content/blog/magnesio-a-cosa-serve.mdx`
+- **Portoghese:** `content/pt/magnesio-para-que-serve.mdx`
+- **Slug portoghese proposto:** `magnesio-para-que-serve`
+- **Ricerche:** magnésio para que serve; magnésio dimalato para que serve; magnésio para dormir; magnésio e cãibras
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. ricontrollare il limite Anvisa (350 mg, IN 28/2018) prima dell'uscita.
+
+## 21. whey protein faz mal
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-04-07
+- **Italiano:** `content/blog/proteine-in-polvere-fanno-male.mdx`
+- **Portoghese:** `content/pt/whey-protein-faz-mal.mdx`
+- **Slug portoghese proposto:** `whey-protein-faz-mal`
+- **Ricerche:** whey protein faz mal; whey engorda; whey faz mal para o fígado; whey dá espinha
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. aggiungere il link a /pt/proteina-faz-mal-para-os-rins (online dal 23/12/2026).
+
+## 22. déficit calórico
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-04-14
+- **Italiano:** `content/blog/deficit-calorico.mdx`
+- **Portoghese:** `content/pt/deficit-calorico.mdx`
+- **Slug portoghese proposto:** `deficit-calorico`
+- **Ricerche:** déficit calórico o que é; como calcular déficit calórico; déficit calórico quantas calorias; déficit calórico quantos quilos por mês
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
