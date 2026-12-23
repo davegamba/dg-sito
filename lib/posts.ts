@@ -10,11 +10,14 @@ const POSTS_DIR = path.join(process.cwd(), "content/blog");
 // references/regole_sito_multilingua.md (regola 11).
 export const ES_POSTS_DIR = path.join(process.cwd(), "content/es");
 export const PT_POSTS_DIR = path.join(process.cwd(), "content/pt");
+export const EN_POSTS_DIR = path.join(process.cwd(), "content/en");
 
 /** Cartella dei .mdx di una lingua straniera (vedi lib/locales.ts) */
 // Mappa fissa e non path.join(process.cwd(), variabile): un percorso dinamico
 // fa tracciare alla build l'intero progetto (avviso "NFT list").
-const FOREIGN_DIRS: Record<string, string> = { "content/es": ES_POSTS_DIR, "content/pt": PT_POSTS_DIR };
+const FOREIGN_DIRS: Record<string, string> = {
+  "content/es": ES_POSTS_DIR, "content/pt": PT_POSTS_DIR, "content/en": EN_POSTS_DIR,
+};
 export const postsDirFor = (locale: { contentDir: string }) => FOREIGN_DIRS[locale.contentDir];
 
 export type FaqItem = { question: string; answer: string };
@@ -144,10 +147,10 @@ export function getPostBySlug(slug: string, dir: string = POSTS_DIR): Post | nul
 
 /** Estrae coppie domanda/risposta dalla sezione FAQ dell'articolo.
  *  Cerca un H2 contenente "FAQ", "Domande Frequenti" o (articoli spagnoli)
- *  "Preguntas frecuentes" / "Perguntas frequentes", poi raccoglie ### titolo + paragrafo. */
+ *  "Preguntas frecuentes" / "Perguntas frequentes" / "Frequently Asked Questions", poi raccoglie ### titolo + paragrafo. */
 export function extractFaq(content: string): FaqItem[] {
   const faqMatch =
-    content.match(/^## .*(FAQ|Domande Frequenti|Preguntas frecuentes|Perguntas frequentes).*/im) ??
+    content.match(/^## .*(FAQ|Domande Frequenti|Preguntas frecuentes|Perguntas frequentes|Frequently Asked Questions).*/im) ??
     // Articoli vecchi senza una sezione FAQ vera e propria
     content.match(/^## .*Domande che la Gente Fa.*/im);
   if (!faqMatch || faqMatch.index === undefined) return [];

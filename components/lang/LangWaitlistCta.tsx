@@ -32,6 +32,9 @@ export default function LangWaitlistCta({ locale, slug }: { locale: LocaleConfig
     }
   }
 
+  // Lingua senza lista d'attesa (inglese): nessun box
+  if (!t) return null;
+
   return (
     <div
       className="not-prose my-8 overflow-hidden rounded-[20px]"

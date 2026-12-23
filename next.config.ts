@@ -1,4 +1,21 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
 import type { NextConfig } from "next";
+
+/** true quando almeno un articolo inglese è pubblicato (stessa regola di
+ *  isPublished in lib/posts.ts). Fino ad allora /en resta chiusa. */
+function ingleseOnline(): boolean {
+  const dir = path.join(process.cwd(), "content/en");
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".mdx")).some((f) => {
+    try {
+      const { data } = matter(fs.readFileSync(path.join(dir, f), "utf8"), {});
+      return data.published !== false && new Date(String(data.date)).setHours(0, 0, 0, 0) <= new Date().setHours(0, 0, 0, 0);
+    } catch {
+      return false;
+    }
+  });
+}
 
 const nextConfig: NextConfig = {
   // L'unica pagina che può leggere gli articoli anche dopo la build: uno slug
@@ -30,6 +47,7 @@ const nextConfig: NextConfig = {
       // /pt-virtuale → /coaching non deve ricevere questa intestazione.
       { source: "/pt", headers: [{ key: "Content-Language", value: "pt-BR" }] },
       { source: "/pt/:path*", headers: [{ key: "Content-Language", value: "pt-BR" }] },
+      { source: "/en/:path*", headers: [{ key: "Content-Language", value: "en" }] },
     ];
   },
   async redirects() {
@@ -295,9 +313,11 @@ const nextConfig: NextConfig = {
       // Endpoint di sistema Podia ancora indicizzati
       { source: "/posts/:id*", destination: "/blog", permanent: true },
       { source: "/registration/new", destination: "/", permanent: true },
-      // Versione inglese di Podia, mai esistita nel nuovo sito → homepage. Quella
-      // spagnola no: /es è una sezione vera e un indirizzo sbagliato dà 404.
-      { source: "/en/:path*", destination: "/", permanent: true },
+      // Vecchi indirizzi inglesi di Podia → homepage, finché la sezione /en non
+      // ha articoli. Dal primo articolo pubblicato il redirect sparisce da solo e
+      // un indirizzo sbagliato dà 404, come in /es. Temporaneo: uno permanente
+      // resterebbe nella memoria dei browser anche dopo l'apertura.
+      ...(ingleseOnline() ? [] : [{ source: "/en/:path*", destination: "/", permanent: false }]),
     ];
   },
   images: {

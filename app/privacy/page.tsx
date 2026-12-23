@@ -1,3 +1,4 @@
+import { langOnline } from "@/lib/gruppi";
 import { metaPagina } from "@/lib/metadata";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -270,6 +271,22 @@ const RIASSUNTI = [
       "O texto completo é o italiano, mais acima nesta página.",
     ],
   },
+  // Compare quando esce il primo articolo in inglese
+  ...(langOnline("en")
+    ? [{
+        id: "en",
+        lang: "en",
+        titolo: "Privacy: summary in English",
+        testi: [
+          "Data controller: Dave Gamba (P.IVA 09230900962), Via della Moscova 50, 20100 Milano, Italy. Email: info@davegamba.com.",
+          "The articles in English don't ask for your email or any other personal data.",
+          "Cookies: Google Analytics and Meta Pixel load only if you accept them. You can change your mind at any time with the “Cookie preferences” link at the bottom of every page.",
+          "Hosting and images: Vercel and Cloudflare receive your IP address so they can show you the page. Some providers may process data outside the EU, with the safeguards set out in Articles 44 and following of the GDPR.",
+          "Your rights: access, correction, deletion, restriction, portability, objection and withdrawal of consent. Write to info@davegamba.com and we'll reply within 30 days. You can also complain to the data protection authority in your country.",
+          "The full text is the Italian one, higher up on this page.",
+        ],
+      }]
+    : []),
 ];
 
 export default function PrivacyPage() {
@@ -295,6 +312,12 @@ export default function PrivacyPage() {
             <a href="#es" lang="es" hrefLang="es" className="text-[#00BEDB] hover:underline">Resumen en español</a>
             {" · "}
             <a href="#pt" lang="pt-BR" hrefLang="pt-BR" className="text-[#00BEDB] hover:underline">Resumo em português</a>
+            {langOnline("en") && (
+              <>
+                {" · "}
+                <a href="#en" lang="en" hrefLang="en" className="text-[#00BEDB] hover:underline">Summary in English</a>
+              </>
+            )}
           </p>
 
           {/* Warning sanitaria */}

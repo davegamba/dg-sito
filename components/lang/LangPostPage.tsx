@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -12,10 +12,11 @@ import { getAllPosts, getAllSlugs, getPostBySlug, postsDirFor, splitContent } fr
 import { BASE_URL } from "@/lib/site";
 import { accorcia } from "@/lib/metadata";
 import { LOCALES, slugifyHeading, type LangCode, type LocaleConfig } from "@/lib/locales";
-import { groupFor, itUrl, langUrl, languageAlternates } from "@/lib/translations";
+import { itUrl, langUrl, languageAlternates, type TranslationGroup } from "@/lib/translations";
+import { groupOnline, isOnline } from "@/lib/gruppi";
 
 // Articolo in lingua straniera (/es/<slug> dal 06/10/2026, /pt/<slug> dal
-// 27/10/2026). app/es/[slug] e app/pt/[slug] passano solo la lingua.
+// 27/10/2026, /en/<slug>). Le pagine in app/<lingua>/[slug] passano solo la lingua.
 //
 // Pagina separata da app/blog/[slug] di proposito: su questa pagina NON deve
 // comparire niente in italiano. Niente Header/Footer del sito, niente quiz,
@@ -57,7 +58,17 @@ function ScrollableTable({ children }: { children: ReactNode }) {
 // Solo componenti neutri: le CTA (quiz, Club, calcolatore) portano a pagine in
 // italiano e qui non esistono. Se un .mdx spagnolo le usa, la build fallisce.
 function mdxComponentsFor(locale: LocaleConfig) {
-  return { h2: makeH2(locale.references), table: ScrollableTable };
+  return { h2: makeH2(locale.references), table: ScrollableTable, a: makeLink(locale) };
+}
+
+/** Un link a un articolo della stessa lingua ancora in bozza diventa testo
+ *  semplice, e torna link da solo alla prima build dopo l'uscita. */
+function makeLink(locale: LocaleConfig) {
+  return function CustomLink({ href, children, ...props }: ComponentProps<"a">) {
+    const slug = href?.startsWith(`${locale.base}/`) ? href.slice(locale.base.length + 1).split("#")[0] : null;
+    if (slug && !isOnline(locale.code, slug)) return <>{children}</>;
+    return <a href={href} {...props}>{children}</a>;
+  };
 }
 
 const AUTHOR_IMAGE = "https://pub-7d3698aed8524dc8aa7cc9808575f501.r2.dev/atletico-sbarra-spiaggia.jpg";
@@ -76,7 +87,7 @@ export function langPostMetadata(lang: LangCode, slug: string): Metadata {
   const post = getPostBySlug(slug, postsDirFor(locale));
   if (!post) return {};
   const pageUrl = langUrl(lang, slug);
-  const group = groupFor(lang, slug);
+  const group = groupOnline(lang, slug);
   const image = absoluteImageFor(post.image);
   const description = accorcia(post.excerpt);
   return {
@@ -118,7 +129,7 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
 
   const { succo, body } = splitContent(post.content);
   const pageUrl = langUrl(lang, slug);
-  const group = groupFor(lang, slug);
+  const group = groupOnline(lang, slug);
   const itSlug = group?.it ?? null;
   const mdxComponents = mdxComponentsFor(locale);
   // Altri articoli nella stessa lingua: unici link interni ammessi (mai verso l'italiano)
@@ -320,7 +331,7 @@ export function LangPostPage({ lang, slug }: { lang: LangCode; slug: string }) {
 }
 
 /** og:locale delle altre versioni del gruppo */
-function alternateLocales(group: NonNullable<ReturnType<typeof groupFor>>, current: LangCode): string[] {
+function alternateLocales(group: TranslationGroup, current: LangCode): string[] {
   return [
     "it_IT",
     ...(Object.keys(LOCALES) as LangCode[]).filter((l) => l !== current && group[l]).map((l) => LOCALES[l].ogLocale),

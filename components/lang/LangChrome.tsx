@@ -89,10 +89,10 @@ export function LangHeader({ locale, links = [] }: { locale: LocaleConfig; links
   );
 }
 
-const PREFERENZE_COOKIE = { es: "Preferencias de cookies", pt: "Preferências de cookies" };
+const PREFERENZE_COOKIE = { es: "Preferencias de cookies", pt: "Preferências de cookies", en: "Cookie preferences" };
 
 /** Piè di pagina minimo. La privacy policy completa è in italiano, con un riassunto
- *  in spagnolo e portoghese in fondo: il link porta lì. */
+ *  in spagnolo, portoghese e inglese in fondo: il link porta lì. */
 export function LangFooter({ locale }: { locale: LocaleConfig }) {
   return (
     <footer className="border-t border-[#1e1e2e] bg-[#0b0d1a]">

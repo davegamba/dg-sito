@@ -1,9 +1,10 @@
-// Lingue straniere del blog (/es dal 06/10/2026, /pt dal 27/10/2026).
+// Lingue straniere del blog (/es dal 06/10/2026, /pt dal 27/10/2026, /en pronta
+// dal 23/12/2026 ma chiusa finché non esce il primo articolo: vedi next.config.ts).
 // Tutto quello che cambia da una lingua all'altra sta qui: le pagine di
 // app/es e app/pt usano gli stessi componenti (components/lang/).
 // Regole: references/regole_sito_multilingua.md
 
-export type LangCode = "es" | "pt";
+export type LangCode = "es" | "pt" | "en";
 
 export type LocaleConfig = {
   code: LangCode;
@@ -31,8 +32,9 @@ export type LocaleConfig = {
   t: {
     /** Testata (components/lang/LangNav.tsx) */
     nav: { freebie: string; articles: string; menu: string };
-    /** Box lista d'attesa negli articoli (components/lang/LangWaitlistCta.tsx) */
-    waitlist: {
+    /** Box lista d'attesa negli articoli (components/lang/LangWaitlistCta.tsx).
+     *  Senza, il box non compare: in inglese non è previsto nessun programma. */
+    waitlist?: {
       title: string; text: string; placeholder: string; button: string;
       consent: string; ok: string; error: string; imageAlt: string;
     };
@@ -144,13 +146,50 @@ export const LOCALES: Record<LangCode, LocaleConfig> = {
       },
     },
   },
+  en: {
+    code: "en",
+    base: "/en",
+    contentDir: "content/en",
+    hreflang: "en",
+    ogLocale: "en_US",
+    dateLocale: "en-US",
+    name: "English",
+    flag: "🇺🇸",
+    versionLabel: "English version",
+    references: "references",
+    defaultKeywords: [],
+    freebieUrl: "",
+    t: {
+      nav: { freebie: "Free workout", articles: "Articles", menu: "Menu" },
+      toc: "Contents",
+      readingTime: "min read",
+      aiCover: "Cover image generated with artificial intelligence",
+      share: "Share this article",
+      moreArticles: "More articles",
+      footerArticles: "Articles in English",
+      privacy: "Privacy (in Italian, with an English summary)",
+      jobTitle: "Online personal trainer",
+      authorDescription:
+        "Online personal trainer since 2009, creator of the Brief-Intense-Targeted method. Over 3,000 clients.",
+      index: {
+        title: "Articles in English",
+        h1: "Dave Gamba's Articles in English",
+        description:
+          "Italian food, nutrition and training explained by an Italian trainer, with studies and without myths.",
+        intro:
+          "I'm an Italian trainer, and I've coached people online since 2009. Here I use studies to answer the questions people search for most about food and training: what works, what doesn't, and for whom.",
+        keywords: ["Dave Gamba", "nutrition", "training", "Italian food", "articles in English"],
+      },
+    },
+  },
 };
 
-/** true per /es, /es/<...>, /pt, /pt/<...>: le pagine in lingua straniera.
+/** true per /es, /es/<...>, /pt, /pt/<...>, /en, /en/<...>: le pagine in lingua straniera.
  *  Confronto esatto sul prefisso: startsWith("/pt") prenderebbe anche il
  *  redirect /pt-virtuale, startsWith("/es") gli /esercizi-*. */
-export const isForeignPath = (pathname: string) =>
-  Object.values(LOCALES).some((l) => pathname === l.base || pathname.startsWith(`${l.base}/`));
+export const langOfPath = (pathname: string): LangCode | null =>
+  Object.values(LOCALES).find((l) => pathname === l.base || pathname.startsWith(`${l.base}/`))?.code ?? null;
+export const isForeignPath = (pathname: string) => langOfPath(pathname) !== null;
 
 /** Ancora di una categoria nell'indice (/es#nutricion): senza accenti, come
  *  la scrive chi copia il link. */

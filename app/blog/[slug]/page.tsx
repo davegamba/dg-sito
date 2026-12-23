@@ -19,7 +19,8 @@ import { VideoYoutube } from "@/components/VideoYoutube";
 import type { Metadata } from "next";
 import { BASE_URL } from "@/lib/site";
 import { accorcia } from "@/lib/metadata";
-import { groupFor, languageAlternates } from "@/lib/translations";
+import { languageAlternates } from "@/lib/translations";
+import { groupOnline } from "@/lib/gruppi";
 import { LOCALES, slugifyHeading, type LangCode } from "@/lib/locales";
 import { LangSwitch, otherVersions } from "@/components/lang/LangChrome";
 
@@ -112,7 +113,7 @@ export async function generateMetadata({
       : `${BASE_URL}${post.image}`
     : undefined;
   // hreflang solo sugli articoli che hanno una versione tradotta
-  const group = groupFor("it", slug);
+  const group = groupOnline("it", slug);
   return {
     // Il nome solo se ci sta: oltre 65 caratteri Google taglia il titolo.
     title: post.title.length <= 52 ? `${post.title} — Dave Gamba` : post.title,
@@ -152,7 +153,7 @@ export default async function PostPage({
   if (!post) notFound();
 
   const related = getRelatedPosts(slug, post.category);
-  const group = groupFor("it", slug);
+  const group = groupOnline("it", slug);
   const { succo, body } = splitContent(post.content);
   const mdxComponents = makeMdxComponents(post.toc.map((t) => t.id));
   const pageUrl = `${BASE_URL}/blog/${slug}`;

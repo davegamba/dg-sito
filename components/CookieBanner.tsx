@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isForeignPath } from "@/lib/translations";
+import { isForeignPath, langOfPath } from "@/lib/locales";
 import { CONSENT_KEY, CONSENT_AT_KEY, CONSENT_EVENT, CONSENT_REOPEN_EVENT, GA_ID, PIXEL_ID, cancellaCookieTracciamento, readConsent } from "@/lib/consent";
 
 let caricato = false;
@@ -70,6 +70,12 @@ const TESTI = {
     privacy: "Política de privacidade (em italiano)",
     rifiuta: "Só os essenciais",
     accetta: "Aceitar todos",
+  },
+  en: {
+    testo: "This site uses technical and profiling cookies (Meta Pixel, Google Analytics) to improve your experience and show relevant content.",
+    privacy: "Privacy policy (in Italian)",
+    rifiuta: "Essential only",
+    accetta: "Accept all",
   },
 };
 
@@ -141,8 +147,7 @@ export default function CookieBanner() {
 
   if (!visible) return null;
 
-  const lingua = isForeignPath(pathname) ? (pathname.startsWith("/pt") ? "pt" : "es") : "it";
-  const t = TESTI[lingua];
+  const t = TESTI[langOfPath(pathname) ?? "it"];
 
   return (
     <div

@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
         email: mail,
         lang,
         pagina: typeof pagina === "string" ? pagina.slice(0, 200) : null,
-        consenso: LOCALES[lang as LangCode].t.waitlist.consent,
+        consenso: LOCALES[lang as LangCode].t.waitlist?.consent,
       },
       "email,lang"
     );
