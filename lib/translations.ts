@@ -20,7 +20,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "omega-3", es: "omega-3-beneficios-efectos-secundarios", pt: "omega-3-para-que-serve" },
   { it: "quante-uova-al-giorno", es: "cuantos-huevos-al-dia", pt: "quantos-ovos-por-dia" },
   { it: "latte-fa-male", es: "la-leche-es-mala", pt: "leite-faz-mal" },
-  { it: "proteine-fanno-male-ai-reni", es: "proteinas-danan-rinones" },
+  { it: "proteine-fanno-male-ai-reni", es: "proteinas-danan-rinones", pt: "proteina-faz-mal-para-os-rins" },
   { it: "integratori-collagene", es: "colageno-para-que-sirve" },
   { it: "vitamina-d", es: "vitamina-d-sintomas-deficit" },
   { it: "digiuno-intermittente", es: "ayuno-intermitente" },

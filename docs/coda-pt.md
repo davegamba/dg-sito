@@ -99,7 +99,7 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **café da manhã para emagrecer**: Qual é o melhor café da manhã para quem quer perder peso?; O que devo comer para perder 10 kg?; Tem como perder 5 kg em 1 semana?; O que acelera a perda de peso?
 
 ## 7. proteínas e rins
-- **Stato:** bozza pronta
+- **Stato:** fatto 2026-12-23 · https://www.davegamba.com/pt/proteina-faz-mal-para-os-rins
 - **Data uscita:** 2026-12-23
 - **Italiano:** `content/blog/proteine-fanno-male-ai-reni.mdx`
 - **Spagnolo:** `content/es/proteinas-danan-rinones.mdx`
