@@ -290,4 +290,14 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Slug portoghese proposto:** `deficit-calorico`
 - **Ricerche:** déficit calórico o que é; como calcular déficit calórico; déficit calórico quantas calorias; déficit calórico quantos quilos por mês
 - **Domande Google:** (da raccogliere dal Mac)
-- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita.
+
+## 23. aveia engorda
+- **Stato:** bozza pronta
+- **Data uscita:** 2027-03-17
+- **Italiano:** `content/blog/avena-fa-ingrassare.mdx`
+- **Portoghese:** `content/pt/aveia-engorda.mdx`
+- **Slug portoghese proposto:** `aveia-engorda`
+- **Ricerche:** aveia engorda; aveia à noite engorda; quantas colheres de aveia por dia; mingau de aveia engorda
+- **Domande Google:** (da raccogliere dal Mac)
+- **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita.
