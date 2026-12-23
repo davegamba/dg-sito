@@ -100,7 +100,7 @@ console.log("\nFonti (titolo vero da Crossref: confrontalo con la citazione nel 
 for (const doi of dois) {
   try {
     const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, {
-      headers: { "User-Agent": "davegamba-check-pt (mailto:davept.info@gmail.com)" },
+      headers: { "User-Agent": "check-pt/1.0" },
     });
     if (!r.ok) { fail(`DOI inesistente: ${doi} (HTTP ${r.status})`); continue; }
     const m = (await r.json()).message;
