@@ -209,7 +209,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Note:** nell'articolo `proteinas-danan-rinones` c'è già il calcolo g/kg: link e non ripetizione. Mai prescrizioni al singolo lettore.
 
 ## 16. creatina mujeres
-- **Stato:** bozza pronta
+- **Stato:** fatto 2026-12-24
+- **URL:** https://www.davegamba.com/es/creatina-mujeres
 - **Data uscita:** 2026-12-24
 - **Italiano:** `content/blog/creatina-donne.mdx`
 - **Slug spagnolo proposto:** `creatina-mujeres`
