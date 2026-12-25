@@ -229,7 +229,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Portoghese:** `content/pt/batata-engorda.mdx`
 - **Slug portoghese proposto:** `batata-engorda`
 - **Ricerche:** batata engorda; batata inglesa ou batata doce; batata cozida calorias; batata à noite engorda
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (25/12/2026, hl=pt-BR):
+  - **batata engorda**: Quem está de dieta pode comer batata?; O que engorda mais, o arroz ou a batata?; Quantas batatas pode comer por dia?; Quais são os 3 alimentos que mais engordam?
+  - **batata inglesa ou batata doce**: Qual é mais saudável, batata-doce ou inglesa?; Qual é a melhor batata para ganhar massa muscular?; 1 kg de batata-doce equivale a quantas batatas?; O que é melhor para o diabético, batata inglesa ou batata-doce?
+  - **batata cozida calorias**: Quantas kcal tem 100 g de batata cozida?; Pode comer batata cozida para emagrecer?; Quantas calorias tem 200 g de batata cozida?; O que engorda mais, o arroz ou a batata?
+  - **batata à noite engorda**: É ruim comer batata à noite?; Quem quer perder barriga pode comer batata?; O que mais engorda à noite?; O que não comer à noite para perder barriga?
 - **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
 
 ## 17. arroz engorda
@@ -239,7 +243,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Portoghese:** `content/pt/arroz-engorda.mdx`
 - **Slug portoghese proposto:** `arroz-engorda`
 - **Ricerche:** arroz engorda; arroz e feijão engorda; arroz branco ou integral; arroz à noite engorda
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (25/12/2026, hl=pt-BR):
+  - **arroz engorda**: Quem está de dieta pode comer arroz?; O que engorda mais, o feijão ou arroz?; Porque o arroz dá barriga?; Quantas colheres de arroz devo comer para não engordar?
+  - **arroz e feijão engorda**: Quem está de dieta pode comer arroz e feijão?; Qual o maior vilão para engordar?; Quem quer perder barriga pode comer arroz?; O que engorda mais, comer arroz ou feijão?
+  - **arroz branco ou integral**: Qual a desvantagem do arroz integral?; Qual o melhor arroz para perder peso?; O arroz integral ajuda a ganhar massa muscular?; Quais são 3 alimentos que devemos comer todos os dias?
+  - **arroz à noite engorda**: É melhor comer pão ou arroz à noite?; O que comer à noite para matar a fome e não engordar?; Quem quer emagrecer pode comer arroz à noite?; O que evitar comer à noite para perder barriga?
 - **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
 
 ## 18. banana engorda
