@@ -257,7 +257,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Portoghese:** `content/pt/banana-engorda.mdx`
 - **Slug portoghese proposto:** `banana-engorda`
 - **Ricerche:** banana engorda; banana à noite engorda; quantas bananas por dia; banana com aveia engorda
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (26/12/2026, hl=pt-BR):
+  - **banana engorda**: Comer 2 bananas por dia engorda?; O que engorda mais, banana ou pão?; Porque banana incha a barriga?; Quantas bananas pode comer por dia para emagrecer?
+  - **banana à noite engorda**: O que acontece se eu comer uma banana à noite?; O que comer à noite para perder a barriga?; Qual é a melhor fruta para se comer à noite?; Comer 2 bananas à noite engorda?
+  - **quantas bananas por dia**: Como 2 bananas por dia?; Qual o efeito de comer banana todos os dias?; Pode comer banana 2 horas da manhã?; Como 4 bananas por dia?
+  - **banana com aveia engorda**: O que acontece se eu comer banana com aveia todos os dias?; Como comer aveia para perder barriga?; Qual é o melhor horário para comer banana com aveia?; Por que a aveia incha a barriga?
 - **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
 
 ## 19. cerveja engorda
@@ -267,7 +271,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Portoghese:** `content/pt/cerveja-engorda.mdx`
 - **Slug portoghese proposto:** `cerveja-engorda`
 - **Ricerche:** cerveja engorda; barriga de cerveja; cerveja sem álcool engorda; quantas calorias tem uma lata de cerveja
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (26/12/2026, hl=pt-BR):
+  - **cerveja engorda**: Quantos quilos a cerveja engorda?; Quem quer emagrecer pode tomar cerveja?; Porque a cerveja cresce a barriga?; Quantas cervejas para ganhar 1 kg?
+  - **barriga de cerveja**: Quanto tempo leva para desinchar a barriga de cerveja?; O que fazer para perder barriga de cerveja?; O que é barriga de cerveja?; Porque quando bebo não gozo?
+  - **cerveja sem álcool engorda**: Quem está de dieta pode beber cerveja sem álcool?; Quais os males que a cerveja sem álcool causa?; A cerveja Heineken 0.0 engorda?; Qual a vantagem de beber cerveja zero álcool?
+  - **quantas calorias tem uma lata de cerveja**: Quantas calorias tem uma latinha de cerveja de 350 ml?; Quantas latinhas de cerveja engordam?; Quantas calorias tem uma latinha de cerveja de 473 ml?; Qual é a cerveja que engorda menos?
 - **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. 
 
 ## 20. magnésio para que serve
