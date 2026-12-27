@@ -285,7 +285,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Portoghese:** `content/pt/magnesio-para-que-serve.mdx`
 - **Slug portoghese proposto:** `magnesio-para-que-serve`
 - **Ricerche:** magnésio para que serve; magnésio dimalato para que serve; magnésio para dormir; magnésio e cãibras
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (27/12/2026, hl=pt-BR):
+  - **magnésio para que serve**: Quais são os sintomas de falta de magnésio no corpo?; Qual é o melhor magnésio para tomar?; Quando é necessário tomar magnésio?; O magnésio ajuda a desinchar a barriga?
+  - **magnésio dimalato para que serve**: Qual é o melhor horário para se tomar o magnésio dimalato?; Quem não deve tomar magnésio dimalato?; Quando o magnésio dimalato começa a fazer efeito?; Qual o melhor magnésio para idosos?
+  - **magnésio para dormir**: Qual o melhor tipo de magnésio para dormir?; O magnésio ajuda na insônia?; Posso tomar magnésio dimalato à noite?; É bom tomar magnésio antes de dormir?
+  - **magnésio e cãibras**: Qual é o magnésio mais indicado para câimbras?; O que acontece se eu tomar magnésio todos os dias?; Qual vitamina diminui a cãibra?; O que corta câimbras na hora?
 - **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. ricontrollare il limite Anvisa (350 mg, IN 28/2018) prima dell'uscita.
 
 ## 21. whey protein faz mal
@@ -295,7 +299,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Portoghese:** `content/pt/whey-protein-faz-mal.mdx`
 - **Slug portoghese proposto:** `whey-protein-faz-mal`
 - **Ricerche:** whey protein faz mal; whey engorda; whey faz mal para o fígado; whey dá espinha
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (27/12/2026, hl=pt-BR):
+  - **whey protein faz mal**: Porque não tomar whey?; É saudável tomar whey protein?; É melhor tomar creatina ou whey?; O whey protein é inflamatório?
+  - **whey engorda**: O que acontece se tomar whey todos os dias?; O que acontece se tomar proteína e não malhar?; Quem quer emagrecer pode comer whey?; Porque o whey incha a barriga?
+  - **whey faz mal para o fígado**: O que a creatina faz no fígado?; Quem tem gordura no fígado grau 3 pode tomar whey?; Qual é a marca de whey mais confiável?; O que acontece se eu tomar whey todos os dias?
+  - **whey dá espinha**: O que fazer para o whey não dar espinhas?; O que dá espinha, whey ou creatina?; Qual o whey que dá espinhas?; Quais são as 3 melhores marcas de whey?
 - **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita. aggiungere il link a /pt/proteina-faz-mal-para-os-rins (online dal 23/12/2026).
 
 ## 22. déficit calórico
