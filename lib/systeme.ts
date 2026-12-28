@@ -22,7 +22,8 @@ type Contatto = {
   tags?: { id: number }[];
 };
 
-export type EsitoSysteme = { ok: true } | { ok: false; errore: string };
+/** `nuovo` = contatto creato adesso, non già in lista. */
+export type EsitoSysteme = { ok: true; nuovo: boolean } | { ok: false; errore: string };
 
 /** Una chiamata a Systeme, con tempo massimo e un secondo tentativo se è un
  *  intoppo passeggero. La creazione si ripete solo se Systeme l'ha rifiutata per
@@ -108,7 +109,7 @@ export async function aggiungiASysteme(
       if (!res.ok) falliti.push(`${tagId} (${res.status})`);
     }
     if (falliti.length) throw new Error(`contatto salvato, ma tag non assegnati: ${falliti.join(", ")}`);
-    return { ok: true };
+    return { ok: true, nuovo };
   } catch (e) {
     console.error("[systeme] errore:", e);
     return { ok: false, errore: e instanceof Error ? e.message : String(e) };

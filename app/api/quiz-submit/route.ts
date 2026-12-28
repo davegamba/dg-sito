@@ -2,6 +2,7 @@ import { after, NextRequest, NextResponse } from "next/server";
 import { rateLimit, DIECI_MINUTI } from "@/lib/rate-limit";
 import { determineProfile } from "@/lib/quiz";
 import { notificaDave } from "@/lib/notify";
+import { apriOffertaBenvenuto } from "@/lib/offerta-benvenuto";
 import { inserisci } from "@/lib/supabase-rest";
 import { aggiungiASysteme, TAG_NURTURE_ATTIVO, TAG_PROFILO_FISICO } from "@/lib/systeme";
 import { dominioEsiste, leggiEmail, leggiJson, leggiNome, leggiTesto } from "@/lib/validazione";
@@ -74,7 +75,18 @@ export async function POST(req: NextRequest) {
       tagSoloSeNuovo: [TAG_NURTURE_ATTIVO],
       intero: true,
     });
-    if (!erroreDb && systeme.ok) return;
+    // Chi è nuovo riceve le stesse mail della Scheda Start, offerta 149 € compresa:
+    // la sua finestra va aperta adesso, altrimenti il checkout la rifiuta.
+    let erroreOfferta = "";
+    if (systeme.ok && systeme.nuovo) {
+      try {
+        await apriOffertaBenvenuto(email);
+      } catch (e) {
+        erroreOfferta = String(e);
+        console.error("[quiz-submit] offerta di benvenuto non aperta:", e);
+      }
+    }
+    if (!erroreDb && !erroreOfferta && systeme.ok) return;
     await notificaDave("⚠️ Contatto del quiz da sistemare a mano", {
       text: [
         "Una persona ha finito il quiz, ma qualcosa non si è salvato.",
@@ -85,6 +97,7 @@ export async function POST(req: NextRequest) {
         "",
         `Database: ${erroreDb ? "NON salvato" : "salvato"}`,
         `Systeme: ${systeme.ok ? "salvato" : `problema (${systeme.errore})`}`,
+        ...(erroreOfferta ? ["Offerta 149 €: NON aperta, il pagamento scontato non gli funzionerà"] : []),
         ...(systeme.ok ? [] : ["", "Cosa fare: apri Systeme, cerca il contatto (o crealo) e aggiungi i tag profilo-fisico e, se è nuovo, nurture-attivo."]),
       ].join("\n"),
     });
