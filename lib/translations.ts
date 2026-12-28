@@ -33,6 +33,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "tonno-in-scatola-fa-male", es: "atun-en-lata-es-malo" },
   { it: "quante-proteine-al-giorno", es: "cuantas-proteinas-al-dia" },
   { it: "creatina-donne", es: "creatina-mujeres" },
+  { it: "burro-di-arachidi-fa-ingrassare", es: "mantequilla-de-cacahuete-engorda" },
 ];
 
 /** true per /es e /es/<qualsiasi>: le pagine in spagnolo. Non usare
