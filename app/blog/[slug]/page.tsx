@@ -13,7 +13,6 @@ import { ClubCta } from "@/components/ClubCta";
 import { QuizCta } from "@/components/QuizCta";
 import { QuizCtaMid } from "@/components/QuizCtaMid";
 import { SchedaStartCta } from "@/components/SchedaStartCta";
-import { schedaStart } from "@/lib/scheda-start";
 import { ClubCtaMid } from "@/components/ClubCtaMid";
 import { CalcCtaMid } from "@/components/CalcCtaMid";
 import { VideoYoutube } from "@/components/VideoYoutube";
@@ -327,7 +326,7 @@ export default async function PostPage({
                    Senza Succo il banner finirebbe incollato al titolo, cioe'
                    proprio in quello slot: in quel caso scende sotto l'indice,
                    che fa da blocco di valore al suo posto (vedi sotto). */}
-              {succo && <SchedaStartCta />}
+              {succo && <SchedaStartCta da="blog-alto" />}
 
               {/* 3. INDICE — dopo il succo, prima del corpo */}
               {/* Niente card bianca: l'indice e' navigazione, non contenuto.
@@ -358,7 +357,7 @@ export default async function PostPage({
                   (come-dormire-meglio, creatina-a-cosa-serve,
                   esercizi-addominali, esercizi-pettorali, pancake-proteici):
                   il banner va dopo l'indice, non prima. */}
-              {!succo && <SchedaStartCta />}
+              {!succo && <SchedaStartCta da="blog-alto" />}
 
               {/* 4. CORPO ARTICOLO */}
               <div className="mdx-content">
@@ -433,22 +432,9 @@ export default async function PostPage({
         </article>
 
         {/* CTA — Scheda Start (al posto del quiz fisico, nascosto dal 28/12/2026) */}
-        <section className="py-16" style={{ background: "linear-gradient(135deg, #00BEDB 0%, #008FA8 100%)" }}>
-          <div className="max-w-md mx-auto px-4 sm:px-6 text-center">
-            <div className="text-3xl mb-4">⚡</div>
-            <h2 className="font-serif text-2xl sm:text-3xl text-white mb-3">
-              Inizia dalla Scheda Start
-            </h2>
-            <p className="text-white/80 text-sm mb-8">
-              Allenamenti brevi e intensi, per casa e per palestra. Il mio metodo Breve-Intenso-Mirato, da provare subito.
-            </p>
-            <a
-              href={schedaStart("blog-fondo")}
-              className="inline-flex items-center gap-2 bg-[#F0C040] hover:bg-[#e0b030] text-black font-bold px-8 py-4 rounded-[12px] transition-colors duration-200 text-base"
-            >
-              Ricevi la Scheda →
-            </a>
-            <p className="text-white/50 text-xs mt-4">Gratis · Senza carta</p>
+        <section className="pb-12">
+          <div className="max-w-xl mx-auto px-4 sm:px-6">
+            <SchedaStartCta da="blog-fondo" />
           </div>
         </section>
       </main>

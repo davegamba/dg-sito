@@ -109,13 +109,13 @@ export default function Hero() {
           `}</style>
           <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 w-full sm:w-auto">
             <a href={schedaStart("sito-home-alto")} className="btn-quiz-hero">
-              Ricevi la Scheda Start <ArrowRight size={18} />
+              Scarica la tua Scheda Start <ArrowRight size={18} />
             </a>
             <a href="https://club.davegamba.com/entra-nel-club" className="hero-link-secondario self-start sm:self-auto">
               Entra nel DG Athletic Club
             </a>
           </div>
-          <p className="text-white/40 text-xs tracking-wide mt-4">Scheda Start: gratis, senza carta</p>
+          <p className="text-white/40 text-xs tracking-wide mt-4">La Scheda Start è gratis.</p>
         </div>
 
       </div>

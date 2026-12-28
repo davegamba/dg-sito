@@ -1,13 +1,17 @@
-// Freebie in cima a ogni articolo del blog: la Scheda Start gratuita.
+// Riquadro unico della Scheda Start: in cima, a metà e in fondo agli articoli, in home,
+// in Allenamento e nel pop-up. Testi di Dave: non riscriverli.
+// `da` = punto del sito da cui arriva l'iscritto (vedi lib/scheda-start.ts).
+// `subito` = carica l'immagine senza attendere lo scorrimento (serve nel pop-up).
 // Sostituisce il vecchio banner quiz.
 // Il titolo e' un <p> e non un <h1>/<h2> per non toccare la gerarchia dei titoli dell'articolo.
 // Per aggiornare il messaggio ovunque, modifica solo questo file.
 import { schedaStart } from "@/lib/scheda-start";
 
-export function SchedaStartCta() {
+export function SchedaStartCta({ da, onClick, subito = false }: { da: string; onClick?: () => void; subito?: boolean }) {
   return (
     <a
-      href={schedaStart("blog-alto")}
+      href={schedaStart(da)}
+      onClick={onClick}
       className="scheda-start-cta not-prose group my-8 block overflow-hidden rounded-[20px] no-underline"
       style={{
         background: "linear-gradient(180deg, #0c1a22 0%, #080C0F 100%)",
@@ -21,7 +25,7 @@ export function SchedaStartCta() {
           alt="La Scheda Start di Dave Gamba sul telefono"
           width={1176}
           height={602}
-          loading="lazy"
+          loading={subito ? "eager" : "lazy"}
           className="block w-full h-auto"
         />
         {/* Sfumatura: il telefono scivola nel fondo del riquadro */}
