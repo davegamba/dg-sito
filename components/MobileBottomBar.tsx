@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isForeignPath } from "@/lib/translations";
+import { schedaStart } from "@/lib/scheda-start";
 
 const STANDALONE_PAGES = ["/links"];
 const STANDALONE_PREFIXES = ["/quiz", "/protocollo"];
@@ -12,12 +13,12 @@ const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Ciao Dave,
 
 const items = [
   {
-    label: "Quiz",
-    href: "/quiz",
+    label: "Scheda",
+    href: schedaStart("sito-barra"),
     color: "white",
     icon: (
       <svg viewBox="0 0 24 24" fill="white" width="22" height="22">
-        <path d="M12 2a10 10 0 1 1 0 20A10 10 0 0 1 12 2zm0 15a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm0-10c-1.9 0-3.5 1.6-3.5 3.5h2C10.5 9.7 11.2 9 12 9s1.5.7 1.5 1.5c0 .6-.3 1-.8 1.4L11.5 13c-.3.3-.5.8-.5 1.5h2c0-.4.1-.6.3-.8l1.2-1.1c.9-.8 1.5-1.8 1.5-3.1C16 7.6 14.2 7 12 7z"/>
+        <path d="M3 9h2v6H3zM6 6h3v12H6zM15 6h3v12h-3zM19 9h2v6h-2zM9 11h6v2H9z"/>
       </svg>
     ),
   },

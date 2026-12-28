@@ -2,10 +2,12 @@
 // Sostituisce il vecchio banner quiz.
 // Il titolo e' un <p> e non un <h1>/<h2> per non toccare la gerarchia dei titoli dell'articolo.
 // Per aggiornare il messaggio ovunque, modifica solo questo file.
+import { schedaStart } from "@/lib/scheda-start";
+
 export function SchedaStartCta() {
   return (
     <a
-      href="https://club.davegamba.com/scheda-start"
+      href={schedaStart("blog-alto")}
       className="scheda-start-cta not-prose group my-8 block overflow-hidden rounded-[20px] no-underline"
       style={{
         background: "linear-gradient(180deg, #0c1a22 0%, #080C0F 100%)",

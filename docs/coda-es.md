@@ -223,7 +223,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Note:** link a `/es/creatina-para-que-sirve`.
 
 ## 17. mantequilla de cacahuete
-- **Stato:** bozza pronta
+- **Stato:** fatto 2026-12-28
+- **URL:** https://www.davegamba.com/es/mantequilla-de-cacahuete-engorda
 - **Data uscita:** 2026-12-28
 - **Italiano:** `content/blog/burro-di-arachidi-fa-ingrassare.mdx`
 - **Slug spagnolo proposto:** `mantequilla-de-cacahuete-engorda`

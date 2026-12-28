@@ -12,7 +12,7 @@ I contenuti si possono leggere, indicizzare e citare con il link alla pagina. ©
 
 - [Home](https://www.davegamba.com): chi è Dave e da dove partire
 - [Blog](https://www.davegamba.com/blog): tutti gli articoli in italiano
-- [Quiz del profilo fisico](https://www.davegamba.com/quiz-fisico): gratuito, 6 domande
+- [Scheda Start](https://club.davegamba.com/scheda-start): gratuita, senza carta, allenamenti brevi e intensi per casa e palestra
 - [Allenamento per zona muscolare](https://www.davegamba.com/allenamento): le guide agli esercizi
 - [Chi è Dave Gamba](https://www.davegamba.com/autore/dave-gamba)
 

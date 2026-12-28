@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { schedaStart } from "@/lib/scheda-start";
 import { Mail } from "lucide-react";
 import CookiePrefsLink from "@/components/CookiePrefsLink";
 
@@ -27,7 +28,7 @@ const footerLinks = {
   Contenuti: [
     { href: "/blog", label: "Blog & Guide" },
     { href: "https://www.youtube.com/@DaveGambaFitness", label: "Canale YouTube", external: true },
-    { href: "/quiz-fisico", label: "Quiz Profilo Fisico" },
+    { href: schedaStart("sito-footer"), label: "Scheda Start", external: true },
     { href: "https://club.davegamba.com/calcolatore-fabbisogno", label: "Calcolo Fabbisogno", external: true },
     { href: "https://club.davegamba.com/optin-conta-calorie", label: "App Conta Calorie", external: true },
   ],

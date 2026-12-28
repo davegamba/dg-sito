@@ -1,5 +1,6 @@
 import { metaPagina } from "@/lib/metadata";
 import Link from "next/link";
+import { schedaStart } from "@/lib/scheda-start";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -112,15 +113,15 @@ export default function AllenamentoPage() {
               Meno di mezz&apos;ora. 3 volte a settimana.
             </h2>
             <p className="text-[#888] text-base mb-8 max-w-lg mx-auto">
-              Scopri il tuo profilo fisico e ricevi il programma giusto per te — con la tecnica corretta per ogni zona muscolare.
+              Comincia gratis con la Scheda Start: allenamenti brevi e intensi, per casa e per palestra.
             </p>
-            <Link
-              href="/quiz-fisico"
+            <a
+              href={schedaStart("sito-allenamento")}
               className="inline-block font-bold text-black px-8 py-3 rounded-[12px] transition-all duration-200 hover:opacity-90"
               style={{ background: "linear-gradient(135deg, #00BEDB, #00A3CF)" }}
             >
-              Scopri il tuo Profilo Fisico →
-            </Link>
+              Ricevi la Scheda Start →
+            </a>
           </div>
         </section>
 
