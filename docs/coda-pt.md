@@ -313,7 +313,11 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Portoghese:** `content/pt/deficit-calorico.mdx`
 - **Slug portoghese proposto:** `deficit-calorico`
 - **Ricerche:** déficit calórico o que é; como calcular déficit calórico; déficit calórico quantas calorias; déficit calórico quantos quilos por mês
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (28/12/2026, hl=pt-BR):
+  - **déficit calórico o que é**: Como se faz o déficit calórico?; Quantos dias de déficit calórico para perder 1 kg?; O que comer no déficit calórico?; Quanto maior o déficit calórico, mais emagrece.?
+  - **como calcular déficit calórico**: O que seria 1.200 calorias por dia?; Quanto de déficit calórico para perder 1 kg?; Como posso simular o meu déficit calórico?; Estou consumindo 700 calorias por dia.?
+  - **déficit calórico quantas calorias**: É bom perder 250 calorias por dia?; Perder 500 calorias por dia é muito?; Estou consumindo 700 calorias por dia.?; Quanto posso perder se perder 1500 calorias por dia?
+  - **déficit calórico quantos quilos por mês**: Qual o déficit calórico para perder 1 kg por mês?; É possível perder 7kg em 1 mês?; Estou consumindo 700 calorias por dia.?; Quanto posso perder se perder 1500 calorias por dia?
 - **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita.
 
 ## 23. aveia engorda
@@ -323,5 +327,9 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
 - **Portoghese:** `content/pt/aveia-engorda.mdx`
 - **Slug portoghese proposto:** `aveia-engorda`
 - **Ricerche:** aveia engorda; aveia à noite engorda; quantas colheres de aveia por dia; mingau de aveia engorda
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (28/12/2026, hl=pt-BR):
+  - **aveia engorda**: Por que aveia incha a barriga?; O que acontece comer aveia todos os dias?; Qual engorda mais, aveia ou arroz?; Quem quer perder peso pode comer aveia?
+  - **aveia à noite engorda**: Quem quer emagrecer pode comer aveia à noite?; O que engorda mais, arroz ou aveia?; A aveia ajuda a desinchar a barriga?; Como preparar aveia para comer à noite?
+  - **quantas colheres de aveia por dia**: Qual o limite de aveia por dia?; É bom comer aveia todos os dias?; Quantas calorias têm 3 colheres de sopa de aveia?; Qual é o melhor horário para comer aveia?
+  - **mingau de aveia engorda**: O que acontece se eu tomar mingau de aveia todo dia?; Quem quer emagrecer pode comer mingau de aveia?; É bom tomar mingau de aveia à noite?; Por que aveia incha a barriga?
 - **Note:** bozza del 23/12/2026; build e check-pt non ancora eseguiti, si fanno all'uscita.
