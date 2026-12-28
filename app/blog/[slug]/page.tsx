@@ -13,6 +13,7 @@ import { ClubCta } from "@/components/ClubCta";
 import { QuizCta } from "@/components/QuizCta";
 import { QuizCtaMid } from "@/components/QuizCtaMid";
 import { SchedaStartCta } from "@/components/SchedaStartCta";
+import { schedaStart } from "@/lib/scheda-start";
 import { ClubCtaMid } from "@/components/ClubCtaMid";
 import { CalcCtaMid } from "@/components/CalcCtaMid";
 import { VideoYoutube } from "@/components/VideoYoutube";
@@ -431,23 +432,23 @@ export default async function PostPage({
           </div>{/* fine bg-sabbia */}
         </article>
 
-        {/* CTA — Quiz Profilo Fisico */}
+        {/* CTA — Scheda Start (al posto del quiz fisico, nascosto dal 28/12/2026) */}
         <section className="py-16" style={{ background: "linear-gradient(135deg, #00BEDB 0%, #008FA8 100%)" }}>
           <div className="max-w-md mx-auto px-4 sm:px-6 text-center">
             <div className="text-3xl mb-4">⚡</div>
             <h2 className="font-serif text-2xl sm:text-3xl text-white mb-3">
-              Scopri il tuo Profilo Fisico
+              Inizia dalla Scheda Start
             </h2>
             <p className="text-white/80 text-sm mb-8">
-              7 domande per capire dove sei adesso e qual è il piano giusto per il tuo fisico. Gratuito.
+              Allenamenti brevi e intensi, per casa e per palestra. Il mio metodo Breve-Intenso-Mirato, da provare subito.
             </p>
-            <Link
-              href="/quiz"
+            <a
+              href={schedaStart("blog-fondo")}
               className="inline-flex items-center gap-2 bg-[#F0C040] hover:bg-[#e0b030] text-black font-bold px-8 py-4 rounded-[12px] transition-colors duration-200 text-base"
             >
-              Fai il quiz gratuito →
-            </Link>
-            <p className="text-white/50 text-xs mt-4">2 minuti · Nessuno spam · Risultati personalizzati</p>
+              Ricevi la Scheda →
+            </a>
+            <p className="text-white/50 text-xs mt-4">Gratis · Senza carta</p>
           </div>
         </section>
       </main>

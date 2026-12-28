@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import { schedaStart } from "@/lib/scheda-start";
 
 function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -108,14 +108,14 @@ export default function Hero() {
             .hero-link-secondario:hover { color: #00BEDB; }
           `}</style>
           <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 w-full sm:w-auto">
-            <Link href="/quiz" className="btn-quiz-hero">
-              Scopri il tuo Profilo Fisico <ArrowRight size={18} />
-            </Link>
+            <a href={schedaStart("sito-home-alto")} className="btn-quiz-hero">
+              Ricevi la Scheda Start <ArrowRight size={18} />
+            </a>
             <a href="https://club.davegamba.com/entra-nel-club" className="hero-link-secondario self-start sm:self-auto">
               Entra nel DG Athletic Club
             </a>
           </div>
-          <p className="text-white/40 text-xs tracking-wide mt-4">Gratuito · 2 minuti</p>
+          <p className="text-white/40 text-xs tracking-wide mt-4">Scheda Start: gratis, senza carta</p>
         </div>
 
       </div>

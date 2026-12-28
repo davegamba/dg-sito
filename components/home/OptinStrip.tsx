@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { schedaStart } from "@/lib/scheda-start";
 
 export default function OptinStrip() {
   return (
@@ -50,24 +50,24 @@ export default function OptinStrip() {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
 
         <span className="text-[#00BEDB] text-xs font-semibold tracking-widest uppercase mb-4 block">
-          Smetti di aspettare<br />Inizia dal tuo piano gratuito basato sulle tue caratteristiche
+          Smetti di aspettare<br />Inizia gratis ad allenarti con me
         </span>
 
         <h2 className="font-serif text-3xl sm:text-4xl text-white mb-4">
-          Scopri il tuo{" "}
-          <em className="not-italic text-[#00BEDB]">Profilo Fisico</em>
+          Ricevi la tua{" "}
+          <em className="not-italic text-[#00BEDB]">Scheda Start</em>
         </h2>
 
         <p className="text-white/60 text-base mb-8 max-w-md mx-auto">
-          Un quiz gratuito in 2 minuti per capire qual è il piano giusto per il tuo fisico.
+          Allenamenti brevi e intensi, per casa e per palestra. Il mio metodo Breve-Intenso-Mirato, da provare subito.
         </p>
 
-        <Link href="/quiz" className="btn-quiz-optin">
-          <ArrowRight size={16} /> Fai il quiz
-        </Link>
+        <a href={schedaStart("sito-home-fondo")} className="btn-quiz-optin">
+          <ArrowRight size={16} /> Ricevi la Scheda
+        </a>
 
         <p className="text-white/40 text-xs mt-4">
-          Gratuito · 2 minuti · Risultati personalizzati
+          Gratis · Senza carta
         </p>
       </div>
     </section>
