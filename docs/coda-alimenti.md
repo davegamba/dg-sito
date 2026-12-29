@@ -258,7 +258,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 18. Camminare per dimagrire
-- **Stato:** bozza pronta
+- **Stato:** fatto 2026-12-29 · https://www.davegamba.com/blog/camminare-per-dimagrire
 - **Slug:** `camminare-per-dimagrire`
 - **Pagina hub:** no · **Categoria:** Dimagrimento
 - **Ricerche:** camminare per dimagrire; camminare per dimagrire quanto; camminare per dimagrire la pancia; camminare per dimagrire programma
