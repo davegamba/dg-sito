@@ -21,7 +21,7 @@ const PAIRS: TranslationGroup[] = [
   { it: "quante-uova-al-giorno", es: "cuantos-huevos-al-dia", pt: "quantos-ovos-por-dia" },
   { it: "latte-fa-male", es: "la-leche-es-mala", pt: "leite-faz-mal" },
   { it: "proteine-fanno-male-ai-reni", es: "proteinas-danan-rinones", pt: "proteina-faz-mal-para-os-rins" },
-  { it: "integratori-collagene", es: "colageno-para-que-sirve" },
+  { it: "integratori-collagene", es: "colageno-para-que-sirve", pt: "colageno-para-que-serve" },
   { it: "vitamina-d", es: "vitamina-d-sintomas-deficit" },
   { it: "digiuno-intermittente", es: "ayuno-intermitente" },
   { it: "fibre-solubili-insolubili", es: "fibra-soluble-insoluble" },

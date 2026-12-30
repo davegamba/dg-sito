@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { notificaDave } from "@/lib/notify";
 import { inserisci, supabase } from "@/lib/supabase-rest";
+import { aggiungiASysteme, TAG_COACHING_ACQUIRENTE } from "@/lib/systeme";
 
 // Webhook Stripe del sito (riscritto il 22/12/2026).
 //
@@ -44,6 +45,13 @@ const IMPORTI_COACHING = new Set([42000, 65000, 110000]);
 // Le stesse vendite a rate (3 da 140 €, 5 da 130 €, 10 da 110 €): se Stripe le
 // incassa come abbonamento, qui arriva solo la prima rata.
 const RATE_COACHING = new Set([14000, 13000, 11000]);
+// Payment Link di /regala-coaching (3, 6 e 12 mesi). Chi regala non è il cliente:
+// niente tag coaching a lui. A chi riceve il regalo lo mette Dave (avviso del questionario).
+const LINK_GIFT_CARD = new Set([
+  "plink_1Uke8RIyNONJea71tvDoPZ3F",
+  "plink_1Uke9OIyNONJea71ShAdWTJo",
+  "plink_1UkeADIyNONJea712eNIOjqf",
+]);
 
 const euro = (centesimi: number | null | undefined) =>
   `${((centesimi ?? 0) / 100).toFixed(2).replace(".", ",")} €`;
@@ -92,10 +100,22 @@ async function acquistoCompletato(stripe: Stripe, evento: Stripe.Event, session:
     // La riga in `purchases` è quella che permette al questionario coaching di
     // riconoscere chi ha pagato.
     if (email) await registraAcquisto(email, ["coaching"]);
+    // Il tag parte al pagamento e non dal questionario: su Systeme toglie subito
+    // il cliente dalle mail che vendono il Club (regola 2616197). Se non riesce
+    // non si risponde 500: lo si scrive a Dave, e il questionario ci riprova.
+    const regalo = LINK_GIFT_CARD.has(idDi(session.payment_link) ?? "");
+    let notaTag = "";
+    if (email && !regalo) {
+      const nome = (session.customer_details?.name ?? "").trim();
+      const systeme = await aggiungiASysteme(email, nome, [TAG_COACHING_ACQUIRENTE]);
+      if (!systeme.ok) {
+        notaTag = "\n\n⚠️ Su Systeme non sono riuscito a mettere il tag coaching-acquirente: aggiungilo a mano, altrimenti continua a ricevere le mail che vendono il Club.";
+      }
+    }
     await avvisa(
       evento,
-      `🎯 Coaching pagato: ${euro(session.amount_total)}${aRate ? " (prima rata)" : ""}`,
-      `${email || "Un cliente senza email"} ha pagato ${euro(session.amount_total)} di coaching.\n\nSe è per sé: aspetta il suo questionario.\nSe è una Gift Card: il questionario arriverà da un'altra persona, con un'altra email.\n\nSessione: ${session.id}`
+      `🎯 ${regalo ? "Gift Card coaching pagata" : "Coaching pagato"}: ${euro(session.amount_total)}${aRate ? " (prima rata)" : ""}`,
+      `${email || "Un cliente senza email"} ha pagato ${euro(session.amount_total)} di coaching.\n\nSe è per sé: aspetta il suo questionario.\nSe è una Gift Card: il questionario arriverà da un'altra persona, con un'altra email.${notaTag}\n\nSessione: ${session.id}`
     );
     return;
   }
