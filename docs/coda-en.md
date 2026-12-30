@@ -18,7 +18,11 @@ Le altre 86 bozze di `content/en/` restano nascoste finché non si leggono i dat
 - **Italiano:** `content/blog/ricotta-fa-ingrassare.mdx`
 - **Inglese:** `content/en/is-ricotta-cheese-fattening.mdx`
 - **Ricerche:** is ricotta cheese fattening; is ricotta cheese healthy; ricotta cheese weight loss; ricotta vs cottage cheese
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (30/12/2026, hl=en):
+  - **is ricotta cheese fattening**: Is ricotta cheese healthy for weight loss?; What are the disadvantages of ricotta cheese?; What is the healthiest cheese for weight loss?; Is it okay to eat ricotta every day?
+  - **is ricotta cheese healthy**: Which is healthier for you, cottage cheese or ricotta?; What are the disadvantages of ricotta cheese?; Is ricotta healthy for weight loss?; What's healthier, ricotta or feta cheese?
+  - **ricotta cheese weight loss**: What are the disadvantages of ricotta cheese?; Which is healthier, cottage cheese or ricotta?; Is it okay to eat ricotta every day?; How to eat ricotta cheese as a snack for weight loss?
+  - **ricotta vs cottage cheese**: Which one is healthier, ricotta cheese or cottage cheese?; Can I substitute ricotta with cottage cheese?; Why do people use cottage cheese instead of ricotta?; Is ricotta good in scrambled eggs?
 
 ## 2. parmesan-cheese-cholesterol
 - **Stato:** bozza pronta
@@ -26,7 +30,11 @@ Le altre 86 bozze di `content/en/` restano nascoste finché non si leggono i dat
 - **Italiano:** `content/blog/parmigiano-colesterolo.mdx`
 - **Inglese:** `content/en/parmesan-cheese-cholesterol.mdx`
 - **Ricerche:** is parmesan cheese healthy; parmesan cheese cholesterol; is parmesan cheese lactose free; parmesan cheese every day
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (30/12/2026, hl=en):
+  - **is parmesan cheese healthy**: Is Parmesan the healthiest cheese?; Is Parmesan cheese ok for weight loss?; Can I eat Parmesan cheese daily?; Is Parmesan cheese bad for cholesterol?
+  - **parmesan cheese cholesterol**: What cheese can I eat if I have high cholesterol?; Which is healthier, cheddar or Parmesan?; What are the 10 worst foods to avoid if you have high cholesterol?; Which type of cottage cheese is best for people with high cholesterol?
+  - **is parmesan cheese lactose free**: Can I eat Parmesan cheese if lactose intolerant?; What cheeses are naturally lactose free?; What are the worst cheeses for lactose intolerance?; What are the top 10 worst foods for lactose intolerance?
+  - **parmesan cheese every day**: Is it okay to eat Parmesan cheese every day?; Why do bodybuilders eat Parmesan cheese?; Is Parmesan a superfood?; Is 4 slices of cheese a day too much?
 
 ## 3. greek-yogurt-benefits-side-effects
 - **Stato:** bozza pronta
