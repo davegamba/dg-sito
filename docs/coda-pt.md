@@ -113,7 +113,7 @@ pubblicati in spagnolo. Entra tutto, allenamento compreso; fuori solo stagionali
   - **proteína e creatinina**: Qual o valor normal da proteína e creatina?; Qual o valor normal da relação proteína-creatinina?; Qual o valor da creatinina é preocupante?; Qual é o nível normal de proteína na urina e creatinina?
 
 ## 8. colágeno
-- **Stato:** bozza pronta
+- **Stato:** fatto 2026-12-30 · https://www.davegamba.com/pt/colageno-para-que-serve
 - **Data uscita:** 2026-12-30
 - **Italiano:** `content/blog/integratori-collagene.mdx`
 - **Spagnolo:** `content/es/colageno-para-que-sirve.mdx`
