@@ -237,7 +237,8 @@ farmaci (Ozempic) e pagine-raccolta. Si pubblica la prima voce che ha già le do
 - **Note:** in Spagna "mantequilla de cacahuete", in America Latina anche "mantequilla de maní": spiegalo una volta.
 
 ## 18. requesón
-- **Stato:** bozza pronta
+- **Stato:** fatto 2026-12-31
+- **URL:** https://www.davegamba.com/es/requeson-engorda
 - **Data uscita:** 2026-12-31
 - **Italiano:** `content/blog/ricotta-fa-ingrassare.mdx`
 - **Slug spagnolo proposto:** `requeson-engorda`
