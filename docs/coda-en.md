@@ -42,7 +42,11 @@ Le altre 86 bozze di `content/en/` restano nascoste finché non si leggono i dat
 - **Italiano:** `content/blog/yogurt-greco-proprieta-valori.mdx`
 - **Inglese:** `content/en/greek-yogurt-benefits-side-effects.mdx`
 - **Ricerche:** greek yogurt benefits; greek yogurt side effects; does greek yogurt make you gain weight; greek yogurt every day
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (01/01/2027, hl=en):
+  - **greek yogurt benefits**: Is Greek yogurt healthy to eat daily?; What's the best time to eat Greek yogurt?; What does Greek yogurt do for ladies?; Is there a downside to Greek yogurt?
+  - **greek yogurt side effects**: Is there a downside to Greek yogurt?; What does Greek yogurt do for your bowels?; What happens if I take Greek yogurt every day?; What should you not mix with Greek yogurt?
+  - **does greek yogurt make you gain weight**: Does Greek yogurt increase belly fat?; Is it okay to eat Greek yogurt every day?; Is Greek yogurt good for weight loss?; What is the downside of eating Greek yogurt?
+  - **greek yogurt every day**: Is there a downside to Greek yogurt?; Is Greek yogurt good for losing belly fat?; What does Greek yogurt do for ladies?; Is 2 Greek yogurts a day too much?
 
 ## 4. does-pasta-make-you-gain-weight
 - **Stato:** bozza pronta
@@ -50,7 +54,11 @@ Le altre 86 bozze di `content/en/` restano nascoste finché non si leggono i dat
 - **Italiano:** `content/blog/pasta-fa-ingrassare.mdx`
 - **Inglese:** `content/en/does-pasta-make-you-gain-weight.mdx`
 - **Ricerche:** does pasta make you gain weight; can you eat pasta and lose weight; eating pasta at night; eating pasta every day
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (01/01/2027, hl=en):
+  - **does pasta make you gain weight**: Is pasta good for weight loss?; Is it OK to eat pasta everyday?; Does pasta increase belly fat?; How do Italians eat so much pasta and not gain weight?
+  - **can you eat pasta and lose weight**: Is pasta good for losing belly fat?; What meal is best to skip?; What 3 foods to drop to lose weight?; Is it okay if I eat pasta every day?
+  - **eating pasta at night**: Can I eat pasta if I want to lose belly fat?; What's the safest thing to eat before bed?; Should I eat at 3am if I'm hungry?; Is eating at 11pm unhealthy?
+  - **eating pasta every day**: What happens if I eat pasta every day?; Is pasta healthy to eat every day?; Is pasta safe to eat daily?; Can I eat pasta if I want to lose belly fat?
 
 ## 5. does-bread-make-you-gain-weight
 - **Stato:** bozza pronta
