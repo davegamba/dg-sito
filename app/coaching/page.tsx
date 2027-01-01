@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import Link from "next/link";
-import Testimonials from "@/components/home/Testimonials";
+import ResultsStrip from "@/components/coaching/ResultsStrip";
 import { fbqTrack } from "@/lib/analytics";
 import { onConsent } from "@/lib/consent";
 import CookiePrefsLink from "@/components/CookiePrefsLink";
@@ -19,20 +19,16 @@ const HERO_FEATURES = [
 ];
 
 const PER_CHI = [
-  "Chi si allena da tempo con risultati altalenanti, ma vuole fare il salto di qualità definitivo.",
-  "Chi si impegna ma rimane in stallo, senza vedere una vera differenza.",
+  "Chi si allena e si impegna, ma resta in stallo o va a fasi alterne.",
   "Chi vuole un riferimento accanto per mantenere la rotta e la costanza nel tempo.",
-  "Chi non vuole più perdere tempo e vuole arrivare al risultato migliore nel tempo più breve.",
-  "Chi vuole raggiungere la propria migliore forma fisica di sempre, definitiva, non temporanea.",
   "Chi vuole un metodo di allenamento breve e mirato, che dà più risultati in meno tempo.",
-  "Chi vuole un'alimentazione su misura — flessibile, senza rinunce inutili.",
+  "Chi vuole un'alimentazione su misura, flessibile, senza rinunce inutili.",
   "Chi vuole ritrovare l'energia e la lucidità che credeva di aver perso con gli anni.",
-  "Chi vuole, finalmente, la certezza di essere sulla strada giusta.",
 ];
 
 const STEPS = [
   { n: "1", title: "Candidatura", text: "Compili il questionario. Mi racconti dove sei e dove vuoi arrivare. Lo leggo io, personalmente." },
-  { n: "2", title: "La call", text: "Ci sentiamo. Capisco i tuoi blocchi, il tuo tempo, la tua vita reale. Se non sei adatto te lo dico." },
+  { n: "2", title: "La call", text: "Una call conoscitiva di circa 20 minuti, gratuita e senza impegno. Capisco i tuoi blocchi, il tuo tempo, la tua vita reale. Se non sei adatto te lo dico." },
   { n: "3", title: "Il tuo piano", text: "Costruisco allenamento Breve-Intenso-Mirato + alimentazione su misura. Niente schede copia-incolla. Niente diete da fame." },
   { n: "4", title: "Affiancamento", text: "Ti seguo fino all'obiettivo. WhatsApp diretto, check ogni settimana, correzioni in corsa. Non molli perché non sei solo." },
 ];
@@ -43,7 +39,7 @@ const FAQ = [
   { q: "Devo andare in palestra?", a: "Come preferisci. Adatto il piano a casa o palestra. Lavoro con entrambi da 15 anni: i risultati non cambiano." },
   { q: "E l'alimentazione?", a: "La costruiamo con una biologa nutrizionista. Flessibile, reale, niente diete da fame. L'obiettivo è che tu mangi bene per sempre, non per un mese." },
   { q: "Non ho tempo.", a: "È esattamente il motivo per cui esiste questo metodo. Meno di mezz'ora, 3 volte a settimana. Se non hai questo, non hai tempo per stare in salute — e dobbiamo parlarne." },
-  { q: "Quanto dura il percorso?", a: "L'affiancamento è di 6 mesi. Il tempo che serve per costruire qualcosa che poi resta tuo." },
+  { q: "Quanto dura il percorso?", a: "Puoi scegliere 3, 6 o 12 mesi. In call ti consiglio il percorso più adatto al tuo punto di partenza e al tuo obiettivo." },
 ];
 
 const FORMULE = [
@@ -90,9 +86,6 @@ export default function CoachingPage() {
            lascia vedere la foto sopra e taglia lo spazio morto sotto la CTA. */
         .ch-hero-content{position:relative;z-index:2;padding:110px 40px 0;width:100%;max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr;align-items:center;animation:chFadeUp 0.7s ease 0.1s both}
         .ch-hero-left{display:flex;flex-direction:column;align-items:center;text-align:center}
-        /* Le sezioni si alternano tra il nero di base del body e questo grigio
-           appena più chiaro: dà il ritmo senza uscire dalla palette scura. */
-        .ch-alt{position:relative;z-index:1;background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
         .ch-perchi-block{position:relative;z-index:1;padding:56px 24px 64px}
         .ch-perchi-inner{max-width:720px;margin:0 auto}
         .ch-perchi-list{display:flex;flex-direction:column;gap:14px;margin-top:36px}
@@ -108,10 +101,11 @@ export default function CoachingPage() {
         .ch-hero-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(36px,4.5vw,64px);line-height:1.05;letter-spacing:-0.02em;color:var(--white);margin-bottom:18px;font-weight:700}
         .ch-hero-title em{font-style:italic;color:var(--accent)}
         .ch-hero-sub{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,0.85);font-weight:600;max-width:520px;margin:0 0 28px;line-height:1.65}
+        .ch-hero-note{font-size:13px;color:rgba(255,255,255,0.7);margin-top:12px}
         .ch-btn-gold{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(to bottom,#F7E27A 0%,#F0C040 100%);color:#000;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:800;padding:18px 40px;border-radius:14px;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s;letter-spacing:0.04em;text-transform:uppercase}
         .ch-btn-gold:hover{filter:brightness(1.06);transform:translateY(-1px)}
         .ch-section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:80px 24px}
-        .ch-section-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(30px,4vw,50px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:14px;text-align:center}
+        .ch-section-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(30px,4vw,50px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:14px;text-align:center;font-weight:700}
         .ch-section-title em{font-style:italic;color:var(--accent)}
         .ch-section-sub{font-size:16px;color:var(--gray-4);font-weight:300;line-height:1.7;max-width:580px;text-align:center;margin-left:auto;margin-right:auto}
         .ch-steps{display:flex;flex-direction:column;gap:16px}
@@ -135,6 +129,10 @@ export default function CoachingPage() {
         .ch-invest-features li .hl{color:var(--gold);font-weight:600}
         .ch-invest-buy{display:block;margin-top:22px;text-align:center;background:linear-gradient(to bottom,#4ADE80 0%,#16A34A 100%);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;letter-spacing:0.02em;transition:filter 0.2s,transform 0.2s}
         .ch-invest-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
+        .ch-paths{max-width:620px;margin:0 auto 36px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;color:var(--gray-4);text-align:center}
+        .ch-terms{max-width:620px;margin:24px auto;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.6;color:var(--gray-4);text-align:left}
+        .ch-paths strong,.ch-terms strong{color:var(--white)}
+        .ch-paths a,.ch-terms a{color:var(--accent);text-decoration:underline}
         .ch-invest-cta{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:8px}
         .ch-invest-scarcity{font-size:14px;color:var(--gray-4);line-height:1.7;max-width:560px;text-align:center;margin:8px auto 32px}
         .ch-invest-scarcity strong{color:var(--gold)}
@@ -152,6 +150,15 @@ export default function CoachingPage() {
         .ch-footer{position:relative;z-index:1;text-align:center;padding:28px 24px;border-top:1px solid var(--border);font-size:11px;color:var(--gray-6)}
         .ch-footer a,.ch-cookie{color:var(--gray-4);text-decoration:none;margin:0 8px}
         .ch-cookie{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+        /* Sezioni chiare (sabbia), alternate a quelle scure. Si ridefiniscono i
+           colori qui dentro; il ciano è più scuro per restare leggibile. */
+        .ch-light{position:relative;z-index:1;background:#F5F1EB;color:#14181b;--accent:#00869b;--white:#14181b;--gray-3:#33383b;--gray-4:#5c6164;--cyan-card:#fff}
+        .ch-light .ch-badge-gold{background:rgba(160,118,10,0.08);color:#8a6508;border-color:rgba(160,118,10,0.3)}
+        .ch-light .ch-perchi-item,.ch-light .rs-cap,.ch-light .ch-faq-item{background:#fff;border:1px solid #e6dfd3;box-shadow:0 8px 24px rgba(40,30,10,0.05)}
+        .ch-light .rs-cap{color:#33383b}
+        .ch-light .ch-faq-item.open{background:#fff;border-color:rgba(0,134,155,0.5)}
+        .ch-light .ch-faq-icon{border-color:#d8d0c2}
+        .ch-light .ch-faq-item.open .ch-faq-icon{border-color:var(--accent)}
         .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
         .reveal.in{opacity:1;transform:translateY(0)}
         @keyframes chFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -161,7 +168,7 @@ export default function CoachingPage() {
           .ch-hero-content{grid-template-columns:1fr;gap:0;padding:22vh 16px 0}
         }
         @media(max-width:900px){.ch-invest-grid{grid-template-columns:1fr;max-width:400px}}
-        @media(max-width:600px){.ch-section{padding:56px 20px}}
+        @media(max-width:600px){.ch-section{padding:56px 20px}.ch-btn-gold{font-size:14px;padding:17px 22px;text-align:center}}
       `}</style>
 
       <div className="ch-body">
@@ -197,34 +204,15 @@ export default function CoachingPage() {
                 Il percorso costruito su misura su di te per scolpire un fisico atletico asciutto e scolpito, seguito personalmente da Dave.
               </p>
               <a href="/coaching/candidati" className="ch-btn-gold">
-                Candidati al coaching →
+                Richiedi l'analisi gratuita →
               </a>
+              <p className="ch-hero-note">Questionario e call di 20 minuti, senza impegno.</p>
             </div>
           </div>
         </section>
 
-        {/* IL COACHING È PER CHI */}
-        <div className="ch-alt ch-perchi-block">
-          <div className="ch-perchi-inner reveal">
-            <div style={{ textAlign: "center", marginBottom: 8 }}>
-              <div className="ch-badge ch-badge-gold" style={{ display: "inline-flex" }}>
-                <span className="ch-badge-dot" />
-                La trasformazione
-              </div>
-            </div>
-            <h2 className="ch-section-title">Il coaching è <em>per chi</em></h2>
-            <div className="ch-perchi-list">
-              {PER_CHI.map((t) => (
-                <div key={t} className="ch-perchi-item">
-                  <div className="ch-cambio-icon">
-                    <svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  </div>
-                  <p className="ch-perchi-text">{t}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* TESTIMONIANZE — stessa striscia della landing del Club */}
+        <ResultsStrip />
 
         {/* COME FUNZIONA — 4 step */}
         <div className="ch-section reveal">
@@ -249,8 +237,28 @@ export default function CoachingPage() {
           </div>
         </div>
 
-        {/* TESTIMONIANZE — strip dinamica dalla home */}
-        <Testimonials variant="dark" />
+        {/* IL COACHING È PER CHI */}
+        <div className="ch-light ch-perchi-block">
+          <div className="ch-perchi-inner reveal">
+            <div style={{ textAlign: "center", marginBottom: 8 }}>
+              <div className="ch-badge ch-badge-gold" style={{ display: "inline-flex" }}>
+                <span className="ch-badge-dot" />
+                La trasformazione
+              </div>
+            </div>
+            <h2 className="ch-section-title">Il coaching è <em>per chi</em></h2>
+            <div className="ch-perchi-list">
+              {PER_CHI.map((t) => (
+                <div key={t} className="ch-perchi-item">
+                  <div className="ch-cambio-icon">
+                    <svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7L10 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </div>
+                  <p className="ch-perchi-text">{t}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
         {/* INVESTIMENTO & TRASPARENZA */}
         <div className="ch-section reveal">
@@ -262,8 +270,12 @@ export default function CoachingPage() {
           </div>
           <h2 className="ch-section-title">Scegli il <em>piano per te</em></h2>
           <p className="ch-invest-lead">
-            Per iniziare subito scegli il piano ideale per te.
+            Hai due strade, vanno bene entrambe.
           </p>
+          <div className="ch-paths">
+            <p><strong>Vuoi prima parlare con me?</strong> <a href="/coaching/candidati">Richiedi l'analisi gratuita</a>: compili il questionario e facciamo la call.</p>
+            <p><strong>Hai già deciso?</strong> Acquista qui sotto: questionario e call di avvio li fai subito dopo.</p>
+          </div>
           <div className="ch-invest-grid">
             {FORMULE.map((f) => (
               <div key={f.dur} className={`ch-invest-card${f.best ? " best" : ""}`}>
@@ -285,18 +297,24 @@ export default function CoachingPage() {
               </div>
             ))}
           </div>
+          <div className="ch-terms">
+            <p><strong>Metodi di pagamento:</strong> carta, Apple Pay, Google Pay, Satispay e Klarna, tramite Stripe.</p>
+            <p><strong>Pagamento:</strong> unico. Eventuali rate sono offerte da Klarna al checkout, se disponibili e approvate.</p>
+            <p><strong>Rinnovo automatico:</strong> no. Alla scadenza il percorso finisce e non ti viene addebitato altro.</p>
+            <p><strong>Recesso e rimborso:</strong> se chiedi di iniziare subito e recedi entro 14 giorni, ti rimborso quanto hai pagato meno la parte già ricevuta. Tutti i dettagli nei <a href="/termini">Termini e Condizioni</a>.</p>
+          </div>
           <p className="ch-invest-scarcity">
             <strong>Posti limitati</strong> — seguo solo 2 persone nuove al mese perché seguo ogni persona personalmente.
           </p>
           <div className="ch-invest-cta">
             <a href="/coaching/candidati" className="ch-btn-gold">
-              Candidati al coaching →
+              Richiedi l'analisi gratuita →
             </a>
           </div>
         </div>
 
         {/* FAQ */}
-        <div className="ch-alt">
+        <div className="ch-light">
           <div className="ch-section reveal">
             <div style={{ textAlign: "center", marginBottom: 8 }}>
               <div className="ch-badge ch-badge-gold" style={{ display: "inline-flex" }}>
@@ -329,8 +347,8 @@ export default function CoachingPage() {
           <h2 className="ch-section-title">
             Compila il <em>questionario</em>
           </h2>
-          <a href="/coaching/candidati" className="ch-btn-gold" style={{ fontSize: 16, padding: "18px 44px" }}>
-            Candidati al coaching →
+          <a href="/coaching/candidati" className="ch-btn-gold">
+            Richiedi l'analisi gratuita →
           </a>
           <div className="ch-cta-firma">Sali di livello, Dave</div>
         </div>
