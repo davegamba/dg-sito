@@ -73,7 +73,7 @@ Riserve (da aggiungere in fondo quando la coda sta finendo): semi di chia, gelat
 ---
 
 ## 5. Frutta
-- **Stato:** bozza pronta
+- **Stato:** fatto 2027-01-01 · https://www.davegamba.com/blog/frutta-fa-ingrassare
 - **Slug:** `frutta-fa-ingrassare`
 - **Ricerche:** la frutta fa ingrassare; frutta la sera fa ingrassare; quale frutta a dieta; frutta dopo i pasti
 - **Domande Google** (10/12/2026, hl=it):
