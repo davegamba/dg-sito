@@ -200,7 +200,7 @@ export default function RegalaCoachingPage() {
               ))}
             </div>
             <p className="gc-note">
-              🔐 Pagamento sicuro con Stripe, anche a rate.<br />
+              🔐 Pagamento sicuro con Stripe, anche a rate con Klarna.<br />
               Dopo il pagamento scarichi subito la card regalo in PDF, pronta da stampare.
             </p>
           </div>

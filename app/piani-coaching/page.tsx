@@ -5,7 +5,7 @@ import CookiePrefsLink from "@/components/CookiePrefsLink";
 export const metadata = metaPagina({
   percorso: "/piani-coaching",
   titolo: "Prezzi del coaching online: 3, 6 o 12 mesi | Dave Gamba",
-  descrizione: "Allenamento e alimentazione costruiti su di te, check ogni settimana e supporto su WhatsApp. Tre durate, da 420 €, anche a rate.",
+  descrizione: "Allenamento e alimentazione costruiti su di te, check ogni settimana e supporto su WhatsApp. Tre durate, da 420 €, anche a rate con Klarna.",
 });
 
 const PIANI = [
@@ -13,19 +13,19 @@ const PIANI = [
     badge: "Per iniziare", badgeFeatured: false,
     duration: "Coaching da 3 mesi", name: "Starter",
     features: ["Consulenza personale con Dave", "Analisi completa: blocchi, obiettivi, stile di vita", "Piano Strategico su misura", "Piano d'Allenamento Breve-Intenso-Mirato stilato da Dave", "Piano Alimentare con biologa nutrizionista", "Video esecuzione per ogni esercizio", "Check settimanale con Dave", { text: "Supporto WhatsApp per ", hl: "3 mesi" }, "Affiancamento fino all'obiettivo"],
-    price: "420€", priceSub: "/ 3 mesi", monthly: "≈ 140€/mese", rate: "oppure 3 rate da 140€ con Stripe 🔒", stripe: "https://buy.stripe.com/fZu3cw01gc5E1Vo6pm1Nu09",
+    price: "420€", priceSub: "/ 3 mesi", monthly: "≈ 140€/mese", rate: "anche a rate con Klarna 🔒", stripe: "https://buy.stripe.com/fZu3cw01gc5E1Vo6pm1Nu09",
   },
   {
     badge: "Più scelto", badgeFeatured: true,
     duration: "Coaching da 6 mesi", name: "Accelerator",
     features: ["Consulenza personale con Dave", "Analisi completa: blocchi, obiettivi, stile di vita", "Piano Strategico su misura", "Piano d'Allenamento Breve-Intenso-Mirato stilato da Dave", "Piano Alimentare con biologa nutrizionista", "Video esecuzione per ogni esercizio", "Check settimanale con Dave", { text: "Supporto WhatsApp per ", hl: "6 mesi" }, "Affiancamento fino all'obiettivo"],
-    price: "650€", priceSub: "/ 6 mesi", monthly: "≈ 108€/mese", rate: "oppure 5 rate da 130€ con Stripe 🔒", stripe: "https://buy.stripe.com/3cI8wQdS6c5EarU6pm1Nu0a",
+    price: "650€", priceSub: "/ 6 mesi", monthly: "≈ 108€/mese", rate: "anche a rate con Klarna 🔒", stripe: "https://buy.stripe.com/3cI8wQdS6c5EarU6pm1Nu0a",
   },
   {
     badge: "Il definitivo", badgeFeatured: false,
     duration: "Coaching da 12 mesi", name: "Exclusive",
     features: ["Consulenza personale con Dave", "Analisi completa: blocchi, obiettivi, stile di vita", "Piano Strategico su misura", "Piano d'Allenamento Breve-Intenso-Mirato stilato da Dave", "Piano Alimentare con biologa nutrizionista", "Video esecuzione per ogni esercizio", "Check settimanale con Dave", { text: "Supporto WhatsApp per ", hl: "12 mesi" }, "Affiancamento fino all'obiettivo"],
-    price: "1.100€", priceSub: "/ 12 mesi", monthly: "≈ 92€/mese", rate: "oppure 10 rate da 110€ con Stripe 🔒", stripe: "https://buy.stripe.com/14AbJ29BQedMdE62961Nu0b",
+    price: "1.100€", priceSub: "/ 12 mesi", monthly: "≈ 92€/mese", rate: "anche a rate con Klarna 🔒", stripe: "https://buy.stripe.com/14AbJ29BQedMdE62961Nu0b",
   },
 ];
 
