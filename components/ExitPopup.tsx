@@ -49,49 +49,26 @@ export default function ExitPopup() {
       if (Date.now() - ts < COOLDOWN_DAYS * 24 * 60 * 60 * 1000) return;
     }
 
+    // All'arrivo: 20 secondi sugli articoli (prima si lascia leggere la risposta), 6 altrove.
+    let triggered = false;
+    const mostra = () => {
+      if (triggered || esclusa(paginaAttuale.current)) return;
+      triggered = true;
+      setVisible(true);
+    };
+    const timer = setTimeout(mostra, paginaAttuale.current.startsWith("/blog/") ? 20000 : 6000);
+
+    // Desktop: anche exit intent, il mouse che esce dalla finestra verso l'alto.
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 10) mostra();
+    };
     const isMobile = window.matchMedia("(pointer: coarse)").matches;
+    if (!isMobile) document.addEventListener("mouseleave", handleMouseLeave);
 
-    if (!isMobile) {
-      // Desktop: exit intent — mouse che esce dalla finestra verso l'alto
-      let triggered = false;
-      const handleMouseLeave = (e: MouseEvent) => {
-        if (triggered || e.clientY > 10 || esclusa(paginaAttuale.current)) return;
-        triggered = true;
-        setVisible(true);
-      };
-      document.addEventListener("mouseleave", handleMouseLeave);
-      return () => document.removeEventListener("mouseleave", handleMouseLeave);
-    } else {
-      // Mobile: timer 30s + scroll minimo 25%
-      let triggered = false;
-      let timerReady = false;
-      let scrollReady = false;
-
-      const tryTrigger = () => {
-        if (triggered || !timerReady || !scrollReady || esclusa(paginaAttuale.current)) return;
-        triggered = true;
-        setVisible(true);
-      };
-
-      const timer = setTimeout(() => {
-        timerReady = true;
-        tryTrigger();
-      }, 30000);
-
-      const handleScroll = () => {
-        const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-        if (scrolled >= 0.25) {
-          scrollReady = true;
-          tryTrigger();
-        }
-      };
-      window.addEventListener("scroll", handleScroll, { passive: true });
-
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener("scroll", handleScroll);
-      };
-    }
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+    };
   }, []);
 
   const dismiss = (converted = false) => {
