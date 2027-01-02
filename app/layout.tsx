@@ -5,6 +5,7 @@ import MobileBottomBar from "@/components/MobileBottomBar";
 import CookieBanner from "@/components/CookieBanner";
 import { BASE_URL } from "@/lib/site";
 import "./globals.css";
+import VisitCounter from "@/components/VisitCounter";
 
 const dmSerif = localFont({
   src: [
@@ -75,6 +76,7 @@ export default function RootLayout({
         <ExitPopup />
         <MobileBottomBar />
         <CookieBanner />
+        <VisitCounter />
       </body>
     </html>
   );
