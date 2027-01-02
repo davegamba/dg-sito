@@ -6,7 +6,8 @@ import { isForeignPath } from "@/lib/translations";
 import { schedaStart } from "@/lib/scheda-start";
 
 const STANDALONE_PAGES = ["/links"];
-const STANDALONE_PREFIXES = ["/quiz", "/protocollo"];
+// Sul coaching niente barra (e niente popup): distrae e porta fuori dalla pagina.
+const STANDALONE_PREFIXES = ["/quiz", "/protocollo", "/coaching"];
 
 const WA_NUMBER = "393520433445";
 const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Ciao Dave, ho visto il tuo sito e volevo scriverti 👋")}`;
