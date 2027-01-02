@@ -27,10 +27,10 @@ const PER_CHI = [
 ];
 
 const STEPS = [
-  { n: "1", title: "Questionario", text: "Compili il questionario. Mi racconti dove sei e dove vuoi arrivare. Lo leggo io, personalmente." },
-  { n: "2", title: "La call", text: "Una call conoscitiva di circa 20 minuti, gratuita e senza impegno. Capisco i tuoi blocchi, il tuo tempo, la tua vita reale. Se non sei adatto te lo dico." },
-  { n: "3", title: "Il tuo piano", text: "Costruisco allenamento Breve-Intenso-Mirato + alimentazione su misura. Niente schede copia-incolla. Niente diete da fame." },
-  { n: "4", title: "Affiancamento", text: "Ti seguo fino all'obiettivo. WhatsApp diretto, check ogni settimana, correzioni in corsa. Non molli perché non sei solo." },
+  { n: "1", title: "Questionario", text: "Compili il questionario. Mi racconti dove sei e dove vuoi arrivare." },
+  { n: "2", title: "La call o la chat", text: "Una call conoscitiva di circa 20 minuti o una chat con me, gratuita e senza impegno. Per analizzare la tua situazione, capire i tuoi blocchi, il tuo tempo, la tua vita reale e dirti la strategia ideale per il tuo obiettivo." },
+  { n: "3", title: "Il tuo piano", text: "Costruiamo il tuo Allenamento Breve-Intenso-Mirato e l'Alimentazione su misura, per i mesi successivi. Tutto studiato nel dettaglio su di te." },
+  { n: "4", title: "Affiancamento", text: "Ti seguo personalmente fino all'obiettivo, con WhatsApp diretto, check ogni settimana e adeguando il percorso man mano che progrediamo. Per rimanere in traiettoria verso l'obiettivo e non mollare, perché non sei solo." },
 ];
 
 const FAQ = [
@@ -39,13 +39,13 @@ const FAQ = [
   { q: "Devo andare in palestra?", a: "Come preferisci. Adatto il piano a casa o palestra. Lavoro con entrambi da 15 anni: i risultati non cambiano." },
   { q: "E l'alimentazione?", a: "La costruiamo con una biologa nutrizionista. Flessibile, reale, niente diete da fame. L'obiettivo è che tu mangi bene per sempre, non per un mese." },
   { q: "Non ho tempo.", a: "È esattamente il motivo per cui esiste questo metodo. Meno di mezz'ora, 3 volte a settimana. Se non hai questo, non hai tempo per stare in salute — e dobbiamo parlarne." },
-  { q: "Quanto dura il percorso?", a: "Puoi scegliere 3, 6 o 12 mesi. In call ti consiglio il percorso più adatto al tuo punto di partenza e al tuo obiettivo." },
+  { q: "Quanto dura il percorso?", a: "Puoi scegliere 3, 6 o 12 mesi. In call o in chat ti consiglio il percorso più adatto al tuo punto di partenza e al tuo obiettivo." },
 ];
 
 const FORMULE = [
-  { dur: "3 mesi", price: "420€", hl: "3 mesi", stripe: "https://buy.stripe.com/fZu3cw01gc5E1Vo6pm1Nu09" },
-  { dur: "6 mesi", price: "650€", hl: "6 mesi", best: true, stripe: "https://buy.stripe.com/3cI8wQdS6c5EarU6pm1Nu0a" },
-  { dur: "12 mesi", price: "1.100€", hl: "12 mesi", stripe: "https://buy.stripe.com/14AbJ29BQedMdE62961Nu0b" },
+  { nome: "Avvio", dur: "3 mesi", price: "420€", hl: "3 mesi", stripe: "https://buy.stripe.com/fZu3cw01gc5E1Vo6pm1Nu09" },
+  { nome: "Trasformazione", dur: "6 mesi", price: "650€", hl: "6 mesi", best: true, stripe: "https://buy.stripe.com/3cI8wQdS6c5EarU6pm1Nu0a" },
+  { nome: "Élite", dur: "12 mesi", price: "1.100€", hl: "12 mesi", stripe: "https://buy.stripe.com/14AbJ29BQedMdE62961Nu0b" },
 ];
 
 export default function CoachingPage() {
@@ -119,23 +119,29 @@ export default function CoachingPage() {
         .ch-invest-card{background:var(--cyan-card);border:2px solid rgba(0,190,219,0.4);border-radius:18px;padding:32px 24px 28px;text-align:center;position:relative;display:flex;flex-direction:column}
         .ch-invest-card.best{background:var(--cyan-card-ft);border-color:rgba(0,190,219,0.7)}
         .ch-invest-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#000;background:var(--accent);border-radius:100px;padding:4px 12px;white-space:nowrap}
-        .ch-invest-testa{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:32px;font-weight:700;line-height:1.1;text-transform:uppercase}
+        .ch-invest-testa{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:33px;font-weight:400;line-height:1.1;text-transform:uppercase}
         .ch-invest-dur{color:var(--accent)}
         .ch-invest-price{color:var(--white)}
-        .ch-invest-divider{height:1px;background:rgba(255,255,255,0.08);margin:22px 0 18px}
+        .ch-invest-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(240,192,64,0.14),0 0 10px rgba(240,192,64,0.6);flex-shrink:0}
+        .ch-invest-nome{align-self:center;font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(240,192,64,0.45);background:rgba(240,192,64,0.08);border-radius:100px;padding:6px 16px;margin-bottom:14px}
+        .ch-invest-divider{height:2px;border-radius:2px;background:linear-gradient(to right,transparent,rgba(0,190,219,0.55),transparent);margin:22px 0 18px}
         .ch-invest-features{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;text-align:left;flex:1}
         .ch-invest-features li{display:flex;align-items:flex-start;gap:9px;font-size:15px;color:var(--gray-3);line-height:1.45}
-        .ch-invest-features li .ck{color:var(--accent);flex-shrink:0;margin-top:1px}
+        .ch-invest-features li .ck{color:var(--accent);flex-shrink:0;margin-top:1px;font-weight:900;-webkit-text-stroke:1px var(--accent)}
         .ch-invest-features li .hl{color:var(--gold);font-weight:600}
         .ch-invest-buy{display:block;margin-top:22px;text-align:center;background:linear-gradient(to bottom,#4ADE80 0%,#16A34A 100%);color:#fff;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:800;padding:16px 14px;border-radius:12px;text-decoration:none;letter-spacing:0.02em;transition:filter 0.2s,transform 0.2s}
+        .ch-invest-buy{position:relative;overflow:hidden;box-shadow:0 0 18px rgba(74,222,128,0.35)}
+        .ch-invest-buy::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.55),transparent);transform:skewX(-20deg);animation:chLuce 3.2s ease-in-out infinite;pointer-events:none}
+        @keyframes chLuce{0%{left:-60%}45%,100%{left:130%}}
+        @media(prefers-reduced-motion:reduce){.ch-invest-buy::after{animation:none;display:none}}
         .ch-invest-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
         .ch-paths{max-width:620px;margin:0 auto 36px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;color:var(--gray-4);text-align:center}
         .ch-terms{max-width:620px;margin:24px auto;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.6;color:var(--gray-4);text-align:left}
         .ch-paths strong,.ch-terms strong{color:var(--white)}
         .ch-paths a,.ch-terms a{color:var(--accent);text-decoration:underline}
         .ch-invest-cta{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:8px}
-        .ch-invest-scarcity{font-size:14px;color:var(--gray-4);line-height:1.7;max-width:560px;text-align:center;margin:8px auto 32px}
-        .ch-invest-scarcity strong{color:var(--gold)}
+        .ch-invest-scarcity{font-size:14px;color:var(--gray-4);line-height:1.7;max-width:560px;text-align:center;margin:36px auto 32px;color:var(--white);font-weight:700;font-size:15px}
+        .ch-invest-scarcity strong{display:block;color:var(--gold);font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:30px;font-weight:600;line-height:1.2;margin-bottom:8px}
         .ch-faq-list{display:flex;flex-direction:column;gap:8px;margin-top:48px}
         .ch-faq-item{background:var(--bg);border:1px solid var(--border-2);border-radius:14px;overflow:hidden;transition:border-color 0.2s}
         .ch-faq-item.open{border-color:rgba(0,190,219,0.4);background:#000}
@@ -197,17 +203,17 @@ export default function CoachingPage() {
           />
           <div className="ch-hero-content">
             <div className="ch-hero-left">
-              <div className="ch-hero-eyebrow">Coaching Online 1-1 con Dave</div>
+              <div className="ch-hero-eyebrow">Servizio premium</div>
               <h1 className="ch-hero-title">
-                Il servizio personale per il tuo salto di qualità fisico, definitivo.
+                COACHING PERSONALE 1-1
               </h1>
               <p className="ch-hero-sub">
-                Il percorso costruito su misura su di te per scolpire un fisico atletico asciutto e scolpito, seguito personalmente da Dave.
+                Il servizio premium più rapido e personalizzato per la tua trasformazione fisica, seguito personalmente da Dave.
               </p>
               <a href="/coaching/candidati" className="ch-btn-gold">
                 Richiedi l'analisi gratuita →
               </a>
-              <p className="ch-hero-note">Questionario e call di 20 minuti, senza impegno.</p>
+              <p className="ch-hero-note">Questionario per call o chat con Dave, senza impegno.</p>
             </div>
           </div>
         </section>
@@ -274,15 +280,17 @@ export default function CoachingPage() {
             Hai due strade, vanno bene entrambe.
           </p>
           <div className="ch-paths">
-            <p><strong>Vuoi prima parlare con me?</strong> <a href="/coaching/candidati">Richiedi l'analisi gratuita</a>: compili il questionario e facciamo la call.</p>
+            <p><strong>Vuoi prima parlare con me?</strong> <a href="/coaching/candidati">Richiedi l'analisi gratuita</a>: compili il questionario e ci sentiamo in call o in chat.</p>
             <p><strong>Hai già deciso?</strong> Acquista qui sotto: questionario e call di avvio li fai subito dopo.</p>
           </div>
           <div className="ch-invest-grid">
             {FORMULE.map((f) => (
               <div key={f.dur} className={`ch-invest-card${f.best ? " best" : ""}`}>
                 {f.best && <span className="ch-invest-badge">Più scelto</span>}
+                <span className="ch-invest-nome">{f.nome}</span>
                 <div className="ch-invest-testa">
                   <span className="ch-invest-dur">{f.dur}</span>
+                  <span className="ch-invest-dot" aria-hidden />
                   <span className="ch-invest-price">{f.price}</span>
                 </div>
                 <div className="ch-invest-divider" />
@@ -301,12 +309,12 @@ export default function CoachingPage() {
           </div>
           <div className="ch-terms">
             <p><strong>Metodi di pagamento:</strong> carta, Apple Pay, Google Pay, Satispay e Klarna, tramite Stripe.</p>
-            <p><strong>Pagamento:</strong> unico. Eventuali rate sono offerte da Klarna al checkout, se disponibili e approvate.</p>
+            <p><strong>Pagamento:</strong> unico. Eventuali rate sono offerte da Klarna al checkout.</p>
             <p><strong>Rinnovo automatico:</strong> no. Alla scadenza il percorso finisce e non ti viene addebitato altro.</p>
-            <p><strong>Recesso e rimborso:</strong> se chiedi di iniziare subito e recedi entro 14 giorni, ti rimborso quanto hai pagato meno la parte già ricevuta. Tutti i dettagli nei <a href="/termini">Termini e Condizioni</a>.</p>
           </div>
           <p className="ch-invest-scarcity">
-            <strong>Posti limitati</strong> — seguo solo 2 persone nuove al mese perché seguo ogni persona personalmente.
+            <strong>Posti limitati</strong>
+            Seguo solo 2 persone nuove al mese, perché seguo ogni persona personalmente.
           </p>
           <div className="ch-invest-cta">
             <a href="/coaching/candidati" className="ch-btn-gold">
