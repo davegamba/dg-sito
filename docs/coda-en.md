@@ -66,7 +66,11 @@ Le altre 86 bozze di `content/en/` restano nascoste finché non si leggono i dat
 - **Italiano:** `content/blog/pane-fa-ingrassare.mdx`
 - **Inglese:** `content/en/does-bread-make-you-gain-weight.mdx`
 - **Ricerche:** does bread make you gain weight; best bread for weight loss; eating bread every day; stop eating bread
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (02/01/2027, hl=en):
+  - **does bread make you gain weight**: Can I gain weight if I eat bread?; Will I lose weight if I stop eating bread?; What are the 5 worst foods for belly fat?; Is 2 slices of bread a day too much?
+  - **best bread for weight loss**: What bread is best when losing weight?; What's the healthiest bread you can eat?; What type of bread is best for weight loss?; Is sourdough bread good for losing belly fat?
+  - **eating bread every day**: What happens if I eat bread every day?; Can I lose belly fat and still eat bread?; Is 2 slices of bread a day too much?; What are the signs that I should stop eating bread for a week?
+  - **stop eating bread**: What will happen if you stop eating bread?; What can I eat if I stop eating bread?; What happens when you stop eating bread for 30 days?; What happens if you stop eating bread for 14 days after?
 
 ## 6. ghee-vs-butter
 - **Stato:** bozza pronta
@@ -74,7 +78,11 @@ Le altre 86 bozze di `content/en/` restano nascoste finché non si leggono i dat
 - **Italiano:** `content/blog/burro-chiarificato-proprieta.mdx`
 - **Inglese:** `content/en/ghee-vs-butter.mdx`
 - **Ricerche:** ghee vs butter; is ghee healthy; ghee cholesterol; ghee side effects
-- **Domande Google:** (da raccogliere dal Mac)
+- **Domande Google** (02/01/2027, hl=en):
+  - **ghee vs butter**: Is ghee actually healthier than butter?; Why do Indians use ghee instead of butter?; Is ghee healthier than olive oil?; Does ghee still taste like butter?
+  - **is ghee healthy**: Is ghee healthier than olive oil?; What are the cons of ghee?; What happens if we drink ghee daily?; Is ghee better than oil?
+  - **ghee cholesterol**: Is ghee good or bad for cholesterol?; What happens if we eat ghee daily?; What are the downsides of ghee?; What is better for cholesterol, butter or ghee?
+  - **ghee side effects**: What are the disadvantages of ghee?; Is it okay to eat ghee every day?; Who should not use ghee?; Is ghee more unhealthy than butter?
 
 ## 7. does-wine-make-you-gain-weight
 - **Stato:** bozza pronta
