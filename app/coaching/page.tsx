@@ -27,7 +27,7 @@ const PER_CHI = [
 ];
 
 const STEPS = [
-  { n: "1", title: "Candidatura", text: "Compili il questionario. Mi racconti dove sei e dove vuoi arrivare. Lo leggo io, personalmente." },
+  { n: "1", title: "Questionario", text: "Compili il questionario. Mi racconti dove sei e dove vuoi arrivare. Lo leggo io, personalmente." },
   { n: "2", title: "La call", text: "Una call conoscitiva di circa 20 minuti, gratuita e senza impegno. Capisco i tuoi blocchi, il tuo tempo, la tua vita reale. Se non sei adatto te lo dico." },
   { n: "3", title: "Il tuo piano", text: "Costruisco allenamento Breve-Intenso-Mirato + alimentazione su misura. Niente schede copia-incolla. Niente diete da fame." },
   { n: "4", title: "Affiancamento", text: "Ti seguo fino all'obiettivo. WhatsApp diretto, check ogni settimana, correzioni in corsa. Non molli perché non sei solo." },
@@ -43,9 +43,9 @@ const FAQ = [
 ];
 
 const FORMULE = [
-  { dur: "3 mesi", price: "420€", mese: "140€/mese", hl: "3 mesi", stripe: "https://buy.stripe.com/fZu3cw01gc5E1Vo6pm1Nu09" },
-  { dur: "6 mesi", price: "650€", mese: "108€/mese", hl: "6 mesi", best: true, stripe: "https://buy.stripe.com/3cI8wQdS6c5EarU6pm1Nu0a" },
-  { dur: "12 mesi", price: "1.100€", mese: "92€/mese", hl: "12 mesi", stripe: "https://buy.stripe.com/14AbJ29BQedMdE62961Nu0b" },
+  { dur: "3 mesi", price: "420€", hl: "3 mesi", stripe: "https://buy.stripe.com/fZu3cw01gc5E1Vo6pm1Nu09" },
+  { dur: "6 mesi", price: "650€", hl: "6 mesi", best: true, stripe: "https://buy.stripe.com/3cI8wQdS6c5EarU6pm1Nu0a" },
+  { dur: "12 mesi", price: "1.100€", hl: "12 mesi", stripe: "https://buy.stripe.com/14AbJ29BQedMdE62961Nu0b" },
 ];
 
 export default function CoachingPage() {
@@ -79,12 +79,12 @@ export default function CoachingPage() {
         .ch-body{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#fafaf8;overflow-x:hidden}
         .ch-body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.032) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0}
         :root{--accent:#00BEDB;--gold:#F0C040;--bg:#0a0a0a;--bg-1:#111;--bg-2:#161616;--bg-3:#1c1c1c;--bg-alt:#141414;--cyan-card:#0d1a1e;--cyan-card-ft:#0d2028;--white:#fafaf8;--gray-3:#c8c8c4;--gray-4:#9a9a94;--gray-6:#5a5a55;--border:#252525;--border-2:#333}
-        .ch-hero{position:relative;width:100%;height:82vh;max-height:660px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+        .ch-hero{position:relative;width:100%;height:70vh;min-height:520px;max-height:580px;overflow:hidden;display:flex;align-items:center;justify-content:center}
         .ch-hero img.bg{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;object-position:center top;display:block;transform:translateY(-3%)}
         .ch-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(10,10,10,0.78) 50%,rgba(10,10,10,0.15) 100%);pointer-events:none}
         /* Il padding superiore sposta il testo più in basso dentro la hero:
            lascia vedere la foto sopra e taglia lo spazio morto sotto la CTA. */
-        .ch-hero-content{position:relative;z-index:2;padding:110px 40px 0;width:100%;max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr;align-items:center;animation:chFadeUp 0.7s ease 0.1s both}
+        .ch-hero-content{position:relative;z-index:2;padding:80px 40px 0;width:100%;max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr;align-items:center;animation:chFadeUp 0.7s ease 0.1s both}
         .ch-hero-left{display:flex;flex-direction:column;align-items:center;text-align:center}
         .ch-perchi-block{position:relative;z-index:1;padding:56px 24px 64px}
         .ch-perchi-inner{max-width:720px;margin:0 auto}
@@ -102,10 +102,10 @@ export default function CoachingPage() {
         .ch-hero-title em{font-style:italic;color:var(--accent)}
         .ch-hero-sub{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,0.85);font-weight:600;max-width:520px;margin:0 0 28px;line-height:1.65}
         .ch-hero-note{font-size:13px;color:rgba(255,255,255,0.7);margin-top:12px}
-        .ch-btn-gold{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(to bottom,#F7E27A 0%,#F0C040 100%);color:#000;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:800;padding:18px 40px;border-radius:14px;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s;letter-spacing:0.04em;text-transform:uppercase}
+        .ch-btn-gold{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(to bottom,#F7E27A 0%,#F0C040 100%);color:#000;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:800;padding:18px 40px;border-radius:14px;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s;letter-spacing:0.04em;text-transform:uppercase}
         .ch-btn-gold:hover{filter:brightness(1.06);transform:translateY(-1px)}
         .ch-section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:80px 24px}
-        .ch-section-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(30px,4vw,50px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:14px;text-align:center;font-weight:700}
+        .ch-section-title{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:clamp(34px,4.4vw,56px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:14px;text-align:center;font-weight:700}
         .ch-section-title em{font-style:italic;color:var(--accent)}
         .ch-section-sub{font-size:16px;color:var(--gray-4);font-weight:300;line-height:1.7;max-width:580px;text-align:center;margin-left:auto;margin-right:auto}
         .ch-steps{display:flex;flex-direction:column;gap:16px}
@@ -119,15 +119,15 @@ export default function CoachingPage() {
         .ch-invest-card{background:var(--cyan-card);border:2px solid rgba(0,190,219,0.4);border-radius:18px;padding:32px 24px 28px;text-align:center;position:relative;display:flex;flex-direction:column}
         .ch-invest-card.best{background:var(--cyan-card-ft);border-color:rgba(0,190,219,0.7)}
         .ch-invest-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#000;background:var(--accent);border-radius:100px;padding:4px 12px;white-space:nowrap}
-        .ch-invest-dur{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-        .ch-invest-price{font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:34px;color:var(--white);line-height:1}
-        .ch-invest-mese{font-size:13px;color:var(--gray-4);margin-top:6px}
+        .ch-invest-testa{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap;font-family:var(--font-dm-serif,'DM Serif Display',serif);font-size:32px;font-weight:700;line-height:1.1;text-transform:uppercase}
+        .ch-invest-dur{color:var(--accent)}
+        .ch-invest-price{color:var(--white)}
         .ch-invest-divider{height:1px;background:rgba(255,255,255,0.08);margin:22px 0 18px}
         .ch-invest-features{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;text-align:left;flex:1}
-        .ch-invest-features li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--gray-3);line-height:1.45}
+        .ch-invest-features li{display:flex;align-items:flex-start;gap:9px;font-size:15px;color:var(--gray-3);line-height:1.45}
         .ch-invest-features li .ck{color:var(--accent);flex-shrink:0;margin-top:1px}
         .ch-invest-features li .hl{color:var(--gold);font-weight:600}
-        .ch-invest-buy{display:block;margin-top:22px;text-align:center;background:linear-gradient(to bottom,#4ADE80 0%,#16A34A 100%);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;letter-spacing:0.02em;transition:filter 0.2s,transform 0.2s}
+        .ch-invest-buy{display:block;margin-top:22px;text-align:center;background:linear-gradient(to bottom,#4ADE80 0%,#16A34A 100%);color:#fff;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:800;padding:16px 14px;border-radius:12px;text-decoration:none;letter-spacing:0.02em;transition:filter 0.2s,transform 0.2s}
         .ch-invest-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
         .ch-paths{max-width:620px;margin:0 auto 36px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;color:var(--gray-4);text-align:center}
         .ch-terms{max-width:620px;margin:24px auto;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.6;color:var(--gray-4);text-align:left}
@@ -164,11 +164,12 @@ export default function CoachingPage() {
         @keyframes chFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
         @keyframes chPulse{0%,100%{opacity:1}50%{opacity:0.4}}
         @media(max-width:768px){
-          .ch-hero{height:auto;min-height:92vh;max-height:none;padding:0 0 32px}
-          .ch-hero-content{grid-template-columns:1fr;gap:0;padding:22vh 16px 0}
+          .ch-hero{height:auto;min-height:0;max-height:none;padding:0 0 24px}
+          .ch-hero img.bg{transform:translateY(-7%)}
+          .ch-hero-content{grid-template-columns:1fr;gap:0;padding:20vh 16px 0}
         }
         @media(max-width:900px){.ch-invest-grid{grid-template-columns:1fr;max-width:400px}}
-        @media(max-width:600px){.ch-section{padding:56px 20px}.ch-btn-gold{font-size:14px;padding:17px 22px;text-align:center}}
+        @media(max-width:600px){.ch-section{padding:56px 20px}.ch-btn-gold{font-size:15.5px;padding:17px 20px;text-align:center}}
       `}</style>
 
       <div className="ch-body">
@@ -219,7 +220,7 @@ export default function CoachingPage() {
           <div style={{ textAlign: "center", marginBottom: 8 }}>
             <div className="ch-badge ch-badge-gold" style={{ display: "inline-flex" }}>
               <span className="ch-badge-dot" />
-              Il percorso
+              Il coaching
             </div>
           </div>
           <h2 className="ch-section-title">Come <em>funziona</em></h2>
@@ -280,9 +281,10 @@ export default function CoachingPage() {
             {FORMULE.map((f) => (
               <div key={f.dur} className={`ch-invest-card${f.best ? " best" : ""}`}>
                 {f.best && <span className="ch-invest-badge">Più scelto</span>}
-                <div className="ch-invest-dur">{f.dur}</div>
-                <div className="ch-invest-price">{f.price}</div>
-                <div className="ch-invest-mese">≈ {f.mese}</div>
+                <div className="ch-invest-testa">
+                  <span className="ch-invest-dur">{f.dur}</span>
+                  <span className="ch-invest-price">{f.price}</span>
+                </div>
                 <div className="ch-invest-divider" />
                 <ul className="ch-invest-features">
                   {HERO_FEATURES.map((feat, i) =>
